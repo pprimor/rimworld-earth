@@ -25,6 +25,8 @@ def hub_spacing(pop):
     joining towns s tiles apart puts a road on roughly 1/s of the land, so spacing sets density:
     these give ~10-12% in Europe, China and the eastern US."""
     return 8 if pop >= 1_000_000 else 10 if pop >= 200_000 else 13
+MIN_ISLAND = 15                # tiles: a landmass this big keeps at least two hub towns...
+ISLAND_SPACING = 3             # ... even closer than hub_spacing() (Dublin-Belfast, Cagliari-Sassari)
 MAX_LINK = 16                  # tiles: longer gaps get no road (oceans, empty deserts)
 MAX_OFF_ROAD = 0.3             # share of a link's steps allowed off the real roads
 LINK_GRADE_SHARE = 0.6         # a town link takes the best class covering this share of its route
@@ -120,6 +122,35 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
             if d >= reach: continue
             for u in nbrs[a]:
                 if dist[u] > d: dist[u] = d; q.append(u)
+
+    # 2b) islands: wide spacing leaves a mid-sized island one hub and so no road at all; give every
+    # landmass of MIN_ISLAND+ tiles at least two, its biggest towns, ISLAND_SPACING apart
+    comp = np.full(n, -1, np.int64); sizes = []
+    for t0 in land_ids:
+        if comp[t0] >= 0: continue
+        c = len(sizes); comp[t0] = c; q = deque([t0]); k = 0
+        while q:
+            a = q.popleft(); k += 1
+            for u in nbrs[a]:
+                if is_land[u] and comp[u] < 0: comp[u] = c; q.append(u)
+        sizes.append(k)
+    per = {}
+    for t in hub_tiles: per[comp[t]] = per.get(comp[t], 0) + 1
+    added = 0
+    for x, y, name, pop in hubs:
+        _, i = tree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
+        t = int(land_ids[i])
+        c = comp[t]
+        if sizes[c] < MIN_ISLAND or per.get(c, 0) >= 2: continue
+        near, q = {t}, deque([(t, 0)])                    # tiles within ISLAND_SPACING - 1 steps
+        while q:
+            a, d = q.popleft()
+            if d + 1 >= ISLAND_SPACING: continue
+            for u in nbrs[a]:
+                if u not in near: near.add(u); q.append((u, d + 1))
+        if near & set(hub_tiles): continue
+        hub_tiles.append(t); hub_names.append(name); hub_pop.append(pop); per[c] = per.get(c, 0) + 1; added += 1
+    print(f"roads: {added} extra hub towns on islands")
 
     # 3) links: relative neighbourhood graph of the hubs (a-b unless some c is closer to both)
     step = float(np.median([np.linalg.norm(tile_xyz[a] - tile_xyz[nbrs[a][0]]) for a in land_ids[:2000]]))

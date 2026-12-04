@@ -1,6 +1,6 @@
 # Real Earth
 
-A RimWorld 1.6/1.7 world built from real data: a Worldbuilder preset ("Real Earth") plus a companion
+A RimWorld 1.7 world built from real data: a Worldbuilder preset ("Real Earth") plus a companion
 mod (`mod/`, packageId `primor.realearth`) that loads the per-tile climate ranges and stone types,
 places the map labels, and adds tile features after Worldbuilder restores the terrain.
 
@@ -23,9 +23,10 @@ exists). The build prints river checks (each named river must reach its real mou
 `uv run tools/render_preset.py "Real Earth" out.png lonmin,lonmax,latmin,latmax` draws a region.
 
 Mod: `cd mod/Source && dotnet build -c Release` builds `mod/1.7/Assemblies/RealEarth.dll` (.NET 10,
-against the 1.7 game in `RimWorld.app/Contents/MacOS`). Copy `mod/About`, `mod/1.6` and `mod/1.7` into
+against the 1.7 game in `RimWorld.app/Contents/MacOS`). Copy `mod/About` and `mod/1.7` into
 `<RimWorld>/Mods/RealEarth/` (1.7 reads local mods there, no longer inside the app; copies, not
-links; restart the game). The 1.6 DLL is an older .NET 4.8 build without the biome layer.
+links; restart the game). 1.6 is not supported: its DLL was a .NET 4.8 build that the current
+source no longer targets.
 
 ## Data
 
