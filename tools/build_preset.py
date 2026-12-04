@@ -911,9 +911,11 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
     if eco in FOREST_SAVANNA and rain >= 1300: return "TropicalRainforest"
     if kind == "savanna":
         if have("RRP_Savanna"): return "RRP_Savanna"
-        # subtropical grassland with a cool season and plenty of rain (Uruguayan savanna, ~1200 mm,
-        # Espinal) is temperate country; the tropical savannas stay shrubland
-        if cold_q < 18 and rain >= 500 and rain >= 27.0 * (temp + 10.0): return "TemperateForest"
+        # subtropical grassland that is humid all year (Koppen Cf: Uruguayan savanna and the campos of
+        # Rio Grande do Sul, 1300-1600 mm; Espinal; humid Chaco) is temperate country. Savannas with a
+        # dry season stay shrubland: the miombo of Angola and Zambia (Cw/Aw) has as much rain, but
+        # none for half the year
+        if k.startswith("Cf") and rain >= 500 and rain >= 27.0 * (temp + 10.0): return "TemperateForest"
         return "AridShrubland"
     if kind == "dry_tropical":
         if have("RRP_Savanna"): return "RRP_Savanna"
