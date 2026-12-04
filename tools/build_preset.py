@@ -445,6 +445,12 @@ def build_rivers_hydro(paths, lon, lat, nbrs, is_water, elev, rain, in_region, l
         if f >= 6000: return "River"
         return "Creek"
     MIN_FLOW, MIN_FLOW_ON_REAL_RIVER = 9000, 2500
+    # inland Australia: the most variable rivers on Earth (Cooper, Diamantina, Georgina, Finke) run
+    # for weeks after a big wet season and are chains of waterholes otherwise, so in the dry
+    # interior they are creeks; the Murray and Darling (300-500k) keep their size
+    def ephemeral(t, f):
+        return (AUSTRALIA[0] <= lon[t] <= AUSTRALIA[1] and AUSTRALIA[2] <= lat[t] <= AUSTRALIA[3]
+                and rain[t] < 300 and f < 100000)
     edges, dist = {}, np.zeros(len(lon), np.int32)
     for t in order:
         if t in lakes_thru: continue                # no river inside a lake; its outlet carries the flow
@@ -453,9 +459,17 @@ def build_rivers_hydro(paths, lon, lat, nbrs, is_water, elev, rain, in_region, l
         if f < MIN_FLOW and not (on_real and f >= MIN_FLOW_ON_REAL_RIVER):
             continue
         r = receiver[t]
-        edges[(min(t, r), max(t, r))] = size(f)
+        edges[(min(t, r), max(t, r))] = "Creek" if ephemeral(t, f) else size(f)
         dist[t] = min(255, up[t] + 1)
     print(f"  drainage: {len(order)} land tiles routed, {len(edges)} river links")
+    if os.environ.get("FLOW_PROBE"):                     # "name:lon,lat;..." -> biggest flow within 2 rings
+        tt_ = cKDTree(xyz[list(land)]); ll_ = list(land)
+        for item in os.environ["FLOW_PROBE"].split(";"):
+            nm, pt = item.split(":"); lo, la = map(float, pt.split(","))
+            _, k_ = tt_.query(lonlat_to_xyz(np.array([lo]), np.array([la]))[0]); t_ = ll_[k_]
+            ring = {t_} | {u for v in nbrs[t_] for u in [v] + list(nbrs[v]) if u in land}
+            t_ = max(ring, key=lambda u: acc.get(u, 0))
+            print(f"   flow {nm}: {acc.get(t_, 0):.0f} ({size(acc.get(t_, 0))}), rain {rain[t_]:.0f}, real line {burn[t_] > 600}")
     tt = cKDTree(xyz[list(land)]); landl = list(land)
     for town, lo, la in REGION["checks"]:
         _, k = tt.query(lonlat_to_xyz(np.array([lo]), np.array([la]))[0]); t = landl[k]; path = []
@@ -957,7 +971,10 @@ def refine_biome(name, temp, wet, eco, have, cold_q=0.0, rain=1000.0, flood=None
     # counts there: GLWD's seasonally saturated Tigris floodplain (Kut, Amarah) is farmland
     if rain < 400 and flood is not None: wet = flood
     if wet >= (0.6 if rain < 200 else 0.5 if rain < 400 else 0.25):
-        if cold_q >= 18 and have("TropicalSwamp"): return "TropicalSwamp"   # no cool season: truly tropical
+        # truly tropical (no cool season), a wetland in rainforest country, or a hot one: the Pearl
+        # and Red River deltas (~22 C, winter ~14 C) are estuary in the ecoregion map, so they come
+        # here through Koppen Cwa (temperate) but are subtropical swamp
+        if (cold_q >= 18 or name == "TropicalRainforest" or temp >= 20) and have("TropicalSwamp"): return "TropicalSwamp"
         if name in COLD_BASE and have("ColdBog"): return "ColdBog"
         if have("TemperateSwamp"): return "TemperateSwamp"
     # a dryland "flooded grassland" ecoregion without the standing water to show for it: the
