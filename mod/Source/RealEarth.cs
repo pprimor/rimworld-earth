@@ -15,7 +15,7 @@ namespace RealEarth
     {
         static RealEarthMod()
         {
-            new Harmony("primor.realearth").PatchAll();
+            new Harmony("primor.realearth").PatchAll(typeof(RealEarthMod).Assembly);
         }
     }
 
@@ -57,28 +57,90 @@ namespace RealEarth
 
         public void LoadFrom(string climateXmlPath, SurfaceLayer surface)
         {
-            var doc = new XmlDocument();
-            doc.Load(climateXmlPath);
+            // A preset can come from anyone: no DTDs or external entities.
+            var doc = new XmlDocument { XmlResolver = null };
+            var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+            using (XmlReader reader = XmlReader.Create(climateXmlPath, settings)) doc.Load(reader);
             int n = int.Parse(doc.SelectSingleNode("//tilesCount").InnerText);
             if (n != surface.TilesCount)
             {
                 Log.Error($"[Real Earth] climate data is for {n} tiles but this world has {surface.TilesCount}; using vanilla temperatures.");
                 return;
             }
-            seasonalRaw = Inflate(doc.SelectSingleNode("//seasonalAmplitudeDeflate").InnerText);
-            dailyRaw = Inflate(doc.SelectSingleNode("//dailyAmplitudeDeflate").InnerText);
+            seasonalRaw = Inflate(doc.SelectSingleNode("//seasonalAmplitudeDeflate").InnerText, n * 2);
+            dailyRaw = Inflate(doc.SelectSingleNode("//dailyAmplitudeDeflate").InnerText, n * 2);
+            if (seasonalRaw.Length != n * 2 || dailyRaw.Length != n * 2)
+            {
+                Log.Error("[Real Earth] climate data has the wrong size; using vanilla temperatures.");
+                seasonalRaw = dailyRaw = null; return;
+            }
             XmlNode stonesNode = doc.SelectSingleNode("//stonesDeflate");
             if (stonesNode != null)
             {
-                stonesRaw = Inflate(stonesNode.InnerText);
+                stonesRaw = Inflate(stonesNode.InnerText, n * 3);
                 stoneNames = new System.Collections.Generic.List<string>();
                 foreach (XmlNode li in doc.SelectNodes("//stoneNames/li")) stoneNames.Add(li.InnerText);
+                if (stonesRaw.Length != n * 3 || stoneNames.Count == 0 || stoneNames.Count > 64)
+                {
+                    Log.Error("[Real Earth] stone data has the wrong size; using vanilla stone types.");
+                    stonesRaw = null; stoneNames = null;
+                }
             }
+            ApplyModBiomes(doc, surface, n);
             Decode();
         }
 
-        private static byte[] Inflate(string b64) =>
-            CompressUtility.Decompress(Convert.FromBase64String(b64.RemoveLineBreaks()));
+        /// The preset holds core biomes only. Where a richer pick needs a biome mod (Realistic
+        /// Planets' savanna, steppe, permafrost...; Medieval Overhaul's dark forest), switch the
+        /// tile to it if that mod is loaded. The biome is then saved with the world as usual.
+        private static void ApplyModBiomes(XmlDocument doc, SurfaceLayer surface, int n)
+        {
+            XmlNode node = doc.SelectSingleNode("//biomesDeflate");
+            if (node == null) return;
+            var names = new System.Collections.Generic.List<string>();
+            foreach (XmlNode li in doc.SelectNodes("//biomeNames/li")) names.Add(li.InnerText);
+            byte[] raw = Inflate(node.InnerText, n);
+            if (raw.Length != n || names.Count == 0 || names.Count > 254)
+            {
+                Log.Error("[Real Earth] biome data has the wrong size; keeping the core biomes.");
+                return;
+            }
+            var defs = new BiomeDef[names.Count];
+            for (int i = 0; i < names.Count; i++) defs[i] = DefDatabase<BiomeDef>.GetNamedSilentFail(names[i]);
+            var applied = new int[names.Count];
+            for (int t = 0; t < n; t++)
+            {
+                int i = raw[t];
+                if (i >= names.Count || defs[i] == null) continue;
+                Tile tile = surface[t];
+                if (tile == null) continue;   // the builder indexes land tiles only
+                tile.PrimaryBiome = defs[i];
+                applied[i]++;
+            }
+            var parts = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < names.Count; i++) parts.Add(names[i] + (defs[i] == null ? " (not loaded)" : "=" + applied[i]));
+            Log.Message("[Real Earth] mod biomes: " + string.Join(", ", parts));
+        }
+
+        /// Raw-deflate decode, refusing to expand past maxBytes (a crafted file could otherwise
+        /// inflate to gigabytes).
+        private static byte[] Inflate(string b64, int maxBytes)
+        {
+            byte[] packed = Convert.FromBase64String(b64.RemoveLineBreaks());
+            using (var input = new MemoryStream(packed))
+            using (var deflate = new System.IO.Compression.DeflateStream(input, System.IO.Compression.CompressionMode.Decompress))
+            using (var output = new MemoryStream())
+            {
+                var buf = new byte[81920];
+                int read;
+                while ((read = deflate.Read(buf, 0, buf.Length)) > 0)
+                {
+                    if (output.Length + read > maxBytes) throw new InvalidDataException("compressed layer is larger than the world");
+                    output.Write(buf, 0, read);
+                }
+                return output.ToArray();
+            }
+        }
 
         private void Decode()
         {

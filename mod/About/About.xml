@@ -3,10 +3,12 @@
   <name>Real Earth (Worldbuilder)</name>
   <author>primor</author>
   <packageId>primor.realearth</packageId>
-  <supportedVersions><li>1.6</li></supportedVersions>
+  <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
   <description>A Worldbuilder world built from real elevation, climate and river data, so coordinates, temperatures and rivers match the real Earth.
 
-When a Real Earth world is created this mod also adds the coast, cave, mountain and river tile features (including Geological Landforms ones) and applies each tile's real seasonal and daily temperature range.</description>
+When a Real Earth world is created this mod also adds the coast, cave, mountain and river tile features (including Geological Landforms ones) and applies each tile's real seasonal and daily temperature range.
+
+The world uses vanilla biomes. With Realistic Planets loaded, savanna, steppe, prairie, cold desert, permafrost and oasis tiles switch to its biomes when the world is created; with Medieval Overhaul, the old-growth forests become Dark Forest.</description>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
     <li><packageId>ferny.worldbuilder</packageId><displayName>Worldbuilder</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3522102833</steamWorkshopUrl></li>
@@ -15,6 +17,7 @@ When a Real Earth world is created this mod also adds the coast, cave, mountain 
     <li>brrainz.harmony</li>
     <li>ferny.worldbuilder</li>
     <li>koth.realisticplanets1.6</li>
+    <li>dankpyon.medieval.overhaul</li>
     <li>m00nl1ght.geologicallandforms</li>
     <li>m00nl1ght.geologicallandforms.biometransitions</li>
   </loadAfter>

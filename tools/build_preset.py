@@ -904,6 +904,11 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
     return kind
 
 
+# Biomes every game has. The preset itself uses only these, so it loads without any biome mod;
+# richer picks from optional mods (Realistic Planets, Medieval Overhaul) go in a separate layer
+# that the companion mod applies only where their defs are loaded.
+CORE_BIOMES = {"Ocean", "Lake", "SeaIce", "IceSheet", "Tundra", "BorealForest", "TemperateForest", "TropicalRainforest",
+               "AridShrubland", "Desert", "ExtremeDesert", "TemperateSwamp", "TropicalSwamp", "ColdBog"}
 COLD_BASE = {"BorealForest", "Tundra", "RRP_Permafrost", "IceSheet"}
 DRY_BASE = {"Desert", "ExtremeDesert", "RRP_TemperateDesert"}
 
@@ -1390,6 +1395,7 @@ def main():
     groups = np.split(order, np.searchsorted(nearest[order], np.arange(1, len(reg_ids))))
 
     biome = np.full(n, bh("Ocean"), np.uint16)
+    biome_mod = np.full(n, bh("Ocean"), np.uint16)     # the same with optional biome mods loaded
     elev = np.full(n, -3000.0)
     hill = np.full(n, FLAT, np.uint8)
     temp = ocean_temp(lat)
@@ -1398,6 +1404,7 @@ def main():
     wc = lambda b: sample_raster(ROOT / f"data/worldclim/wc2.1_10m_bio_{b}.tif", lon[reg_ids], lat[reg_ids])
     t_real, p_real, warm_q, cold_q, t_rng = wc(1), wc(12), wc(10), wc(11), wc(7)
     have = lambda b: ("biome", b) in defs
+    have_core = lambda b: b in CORE_BIOMES and have(b)
     # "Challenging" climate: the seasonal swing alone spans BIO6..BIO5 (mean minimum of the
     # coldest month .. mean maximum of the warmest month), so the range the game shows reads
     # as "average winter night .. average summer afternoon". The day/night swing (BIO2 = mean
@@ -1491,15 +1498,17 @@ def main():
         rain[tid] = p_real[k]
         seas_arr[tid] = int(round(max(0.0, seasonal_amp[k]) * 100))
         daily_arr[tid] = int(round(max(0.0, daily_amp[k]) * 100))
-        name = None
-        if tile_eco[k] >= 0:
-            name = pick_biome_eco(int(tile_eco[k]), eco_num.get(int(tile_eco[k]), 0), tile_kg[k], t_real[k], p_real[k], e, warm_q[k], cold_q[k], have)
-        if name is None and tile_kg[k]:
-            name = pick_biome_koppen(tile_kg[k], t_real[k], p_real[k], e, warm_q[k], cold_q[k], t_rng[k], have)
-        name = name or pick_biome(t_real[k], p_real[k], e, warm_q[k], cold_q[k], t_rng[k], have)
-        name = "IceSheet" if tile_glac[k] >= 0.5 else refine_biome(name, t_real[k], tile_wet[k], int(tile_eco[k]), have, cold_q[k], p_real[k], tile_flood[k])
+        def pick(hv):
+            name = None
+            if tile_eco[k] >= 0:
+                name = pick_biome_eco(int(tile_eco[k]), eco_num.get(int(tile_eco[k]), 0), tile_kg[k], t_real[k], p_real[k], e, warm_q[k], cold_q[k], hv)
+            if name is None and tile_kg[k]:
+                name = pick_biome_koppen(tile_kg[k], t_real[k], p_real[k], e, warm_q[k], cold_q[k], t_rng[k], hv)
+            name = name or pick_biome(t_real[k], p_real[k], e, warm_q[k], cold_q[k], t_rng[k], hv)
+            return "IceSheet" if tile_glac[k] >= 0.5 else refine_biome(name, t_real[k], tile_wet[k], int(tile_eco[k]), hv, cold_q[k], p_real[k], tile_flood[k])
         swamp[tid] = min(1.0, 2.0 * tile_wet[k])
-        biome[tid] = bh(name)
+        biome[tid] = bh(pick(have_core))
+        biome_mod[tid] = bh(pick(have))
 
     print(f"region tiles: {len(reg_ids)}, land: {land_count}, lake: {lake_count}")
     names = {v: k[1] for k, v in defs.items() if k[0] == "biome"}
@@ -1514,11 +1523,19 @@ def main():
     land_ids = [int(t) for t in reg_ids if not is_water[t]]
     edges, river_dist = build_rivers_hydro(river_paths, lon, lat, nbrs, is_water, elev, rain, in_region, land_ids, elon, elat, eelev,
                                            through_lakes(biome == bh("Lake"), nbrs, lon, lat))
-    place_oases(biome, edges, nbrs, is_water, swamp, rain, bh, have)
-    place_special(biome, lon, lat, land_ids, bh, defs)
+    biome_mod[is_water] = biome[is_water]
+    place_oases(biome_mod, edges, nbrs, is_water, swamp, rain, bh, have)
+    place_special(biome_mod, lon, lat, land_ids, bh, defs)
     names = {v: k[1] for k, v in defs.items() if k[0] == "biome"}
     vals, counts = np.unique(biome[reg_ids], return_counts=True)
     print("final biomes:", {names[v]: int(c) for v, c in zip(vals, counts)})
+    # optional layer: tiles whose pick needs a biome mod; 0xFF = keep the core biome
+    alt = np.nonzero(biome_mod != biome)[0]
+    alt_names = sorted({names[int(biome_mod[t])] for t in alt})
+    assert len(alt_names) < 255 and not set(alt_names) & CORE_BIOMES, alt_names
+    biome_alt = np.full(n, 0xFF, np.uint8)
+    for t in alt: biome_alt[t] = alt_names.index(names[int(biome_mod[t])])
+    print("mod biomes (applied when loaded):", {x: int((biome_alt == i).sum()) for i, x in enumerate(alt_names)})
     labels, tile_feature = build_labels(lon, lat, nbrs, biome, names, REGION, lonlat_to_xyz(lon, lat))
     land_mask = ~np.isin(biome, [bh("Ocean"), bh("Lake")] + ([bh("SeaIce")] if have("SeaIce") else []))
     stones = stone_types(lon, lat, land_mask)
@@ -1570,6 +1587,8 @@ def main():
         f.write(f"\t<tilesCount>{n}</tilesCount>\n")
         f.write(f"\t<seasonalAmplitudeDeflate>{deflate_b64(u16(seas_arr))}</seasonalAmplitudeDeflate>\n")
         f.write(f"\t<dailyAmplitudeDeflate>{deflate_b64(u16(daily_arr))}</dailyAmplitudeDeflate>\n")
+        f.write("\t<biomeNames>" + "".join(f"<li>{x}</li>" for x in alt_names) + "</biomeNames>\n")
+        f.write(f"\t<biomesDeflate>{deflate_b64(biome_alt.tobytes())}</biomesDeflate>\n")
         f.write("\t<stoneNames>" + "".join(f"<li>{x}</li>" for x in STONES) + "</stoneNames>\n")
         f.write(f"\t<stonesDeflate>{deflate_b64(stones.tobytes())}</stonesDeflate>\n")
         f.write("</realEarthClimate>\n")

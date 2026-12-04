@@ -13,6 +13,7 @@ decomp/
 **/obj/
 **/bin/
 */1.6/Assemblies/*.dll
+*/1.7/Assemblies/*.dll
 tools/.bin/
 __pycache__/
 .DS_Store
