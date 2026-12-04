@@ -389,6 +389,36 @@ namespace RealEarth
         }
     }
 
+    /// Geological Landforms decides which of a tile's river links flow in by width: a link is an
+    /// inflow unless a wider river lies upstream of it. A delta branch leaves a wider river at its
+    /// fork, so every branch tile looked like it only flowed out and its map got no river. Our
+    /// preset's riverDist grows strictly downstream (the sea is 0), so use it: the neighbour is
+    /// upstream when its riverDist is lower. Equal values (the 255 cap) keep GL's own rule.
+    [HarmonyPatch]
+    public static class Patch_GLRiverInflow
+    {
+        private static System.Reflection.MethodBase target;
+
+        public static bool Prepare()
+        {
+            target ??= AccessTools.Method(AccessTools.TypeByName("GeologicalLandforms.WorldTileUtils"), "IsRiverInflow");
+            return target != null;
+        }
+
+        public static System.Reflection.MethodBase TargetMethod() => target;
+
+        public static bool Prefix(WorldGrid grid, int tile, SurfaceTile.RiverLink link, ref bool __result)
+        {
+            var c = WorldComponent_RealEarthClimate.Current;
+            if (c == null || !c.Active) return true;
+            if (!(grid[tile] is SurfaceTile here) || !(grid[link.neighbor] is SurfaceTile there)) return true;
+            if (there.WaterCovered) { __result = false; return false; }
+            if (here.riverDist == there.riverDist) return true;
+            __result = there.riverDist < here.riverDist;
+            return false;
+        }
+    }
+
     [HarmonyPatch(typeof(GenTemperature), nameof(GenTemperature.SeasonalShiftAmplitudeAt))]
     public static class Patch_SeasonalAmplitude
     {
