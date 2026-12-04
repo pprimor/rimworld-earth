@@ -1,0 +1,177 @@
+"""Roads from Natural Earth 10m roads, as the ancient roads of a lost world.
+
+A ~30 km tile grid cannot carry the real network (it would put a road on half the land), and
+Natural Earth's road classes mean different things on different continents. So roads connect
+places, as in vanilla RimWorld: hub towns (Natural Earth populated places, biggest first, at
+least hub_spacing() tiles apart) are linked to their natural neighbours (relative neighbourhood
+graph), and each link follows the cheapest route over the real roads traced onto the tiles.
+The road type of a tile link is the class of the real road it follows.
+"""
+import heapq
+import json
+from collections import deque
+
+import numpy as np
+
+# class: 3 motorway, 2 trunk, 1 road, 0 track / off-road
+NE_CLASS = {"Major Highway": 3, "Beltway": 3, "Bypass": 3, "Secondary Highway": 2,
+            "Road": 1, "Unknown": 1, "Track": 0}
+ROAD_DEF = {3: "AncientAsphaltHighway", 2: "AncientAsphaltRoad", 1: "DirtRoad", 0: "DirtPath"}
+STEP_COST = {3: 1.0, 2: 1.2, 1: 1.5, 0: 1.8}
+OFF_ROAD = 4.0                 # a step with no real road under it
+def hub_spacing(pop):
+    """Tiles a hub town keeps from other hubs: cities pack closer, so busy country gets a
+    finer network than empty country (the Sahara keeps its main routes, not a mesh). Any network
+    joining towns s tiles apart puts a road on roughly 1/s of the land, so spacing sets density:
+    these give ~10-12% in Europe, China and the eastern US."""
+    return 8 if pop >= 1_000_000 else 10 if pop >= 200_000 else 13
+MAX_LINK = 16                  # tiles: longer gaps get no road (oceans, empty deserts)
+MAX_OFF_ROAD = 0.3             # share of a link's steps allowed off the real roads
+LINK_GRADE_SHARE = 0.6         # a town link takes the best class covering this share of its route
+
+
+def link_grade(cls):
+    """One road grade per town link: the best class that at least LINK_GRADE_SHARE of the route
+    is on. Per-step classes flicker (highway - dirt road - highway) wherever the traced motorway
+    zigzags or the route cuts a corner on a smaller road; a link of one grade changes only at towns."""
+    n = len(cls)
+    for c in (3, 2, 1, 0):
+        if sum(1 for x in cls if x >= c) >= LINK_GRADE_SHARE * n: return c
+    return 0
+
+
+def straighten(path, nbrs, look=4):
+    """Cut corners off a tile route: from each tile jump to the furthest of the next `look`
+    tiles that is its neighbour. A real road running along the border between two rows of
+    hexes traces as a zigzag (up, down, up...); each up-down pair has a straight one-step
+    equivalent, and the road never moves more than a tile from the real one."""
+    out, i = [path[0]], 0
+    while i < len(path) - 1:
+        nb = nbrs[path[i]]
+        j = next((k for k in range(min(len(path) - 1, i + look), i, -1) if path[k] in nb), i + 1)
+        out.append(path[j]); i = j
+    return out
+
+
+def load_road_lines(path, region):
+    """[(pts [(lon, lat)], cls)] for every road piece in the region (ferries left out)."""
+    import shapely
+    from shapely.geometry import shape
+    box = shapely.box(region["lon"][0], region["lat"][0], region["lon"][1], region["lat"][1])
+    out = []
+    for f in json.load(open(path))["features"]:
+        p, g = f["properties"], f["geometry"]
+        cls = NE_CLASS.get(p.get("type"))
+        if cls is None or not g: continue
+        geom = shape(g)
+        if not geom.intersects(box): continue
+        for ln in ([geom] if geom.geom_type == "LineString" else list(geom.geoms)):
+            out.append((list(shapely.segmentize(ln, 0.1).coords), cls))   # ~10 km steps
+    return out
+
+
+def load_hubs(path, region):
+    """[(lon, lat, name, population)], most important first."""
+    out = []
+    for f in json.load(open(path))["features"]:
+        p = f["properties"]
+        x, y = p["LONGITUDE"], p["LATITUDE"]
+        if not (region["lon"][0] <= x <= region["lon"][1] and region["lat"][0] <= y <= region["lat"][1]): continue
+        out.append((p["SCALERANK"], -(p.get("POP_MAX") or 0), x, y, p["NAME"]))
+    out.sort()
+    return [(x, y, name, -negpop) for _, negpop, x, y, name in out]
+
+
+def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lonlat_to_xyz, cKDTree):
+    """{(a, b): defName} for tile links a < b."""
+    land_ids = np.asarray(land_ids)
+    tile_xyz = lonlat_to_xyz(lon, lat)
+    tree = cKDTree(tile_xyz[land_ids])
+    n = len(lon)
+
+    # 1) the real network on the tiles: best class per tile link
+    real = {}
+    for pts, cls in lines:
+        xyz = lonlat_to_xyz(np.array([p[0] for p in pts]), np.array([p[1] for p in pts]))
+        tiles = trace_tiles(xyz, tree, land_ids, tile_xyz, nbrs, lambda u: is_land[u])
+        for a, b in zip(tiles, tiles[1:]):
+            if b in nbrs[a]:
+                k = (min(a, b), max(a, b))
+                if real.get(k, -1) < cls: real[k] = cls
+    on_road = np.zeros(n, bool)
+    for a, b in real: on_road[a] = on_road[b] = True
+
+    # 2) hub towns: biggest first, hub_spacing() tiles apart, snapped onto a real road if one is adjacent
+    INF = 1 << 30
+    dist = np.full(n, INF, np.int64)
+    hub_tiles, hub_names, hub_pop = [], [], []
+    reach = hub_spacing(0)
+    for x, y, name, pop in hubs:
+        _, i = tree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
+        t = int(land_ids[i])
+        if not on_road[t]:
+            near = [u for u in nbrs[t] if on_road[u]]
+            if near: t = near[0]
+        if dist[t] < hub_spacing(pop): continue
+        hub_tiles.append(t); hub_names.append(name); hub_pop.append(pop)
+        dist[t] = 0; q = deque([t])
+        while q:
+            a = q.popleft(); d = dist[a] + 1
+            if d >= reach: continue
+            for u in nbrs[a]:
+                if dist[u] > d: dist[u] = d; q.append(u)
+
+    # 3) links: relative neighbourhood graph of the hubs (a-b unless some c is closer to both)
+    step = float(np.median([np.linalg.norm(tile_xyz[a] - tile_xyz[nbrs[a][0]]) for a in land_ids[:2000]]))
+    hx = tile_xyz[hub_tiles]
+    htree = cKDTree(hx)
+    links = []
+    for i in range(len(hub_tiles)):
+        cand = htree.query_ball_point(hx[i], MAX_LINK * step)
+        for j in cand:
+            if j <= i: continue
+            dij = np.linalg.norm(hx[i] - hx[j])
+            if any(max(np.linalg.norm(hx[i] - hx[k]), np.linalg.norm(hx[j] - hx[k])) < dij for k in cand if k != i and k != j):
+                continue
+            links.append((dij, i, j))
+    links.sort()
+
+    # 4) route each link over the real roads (A*, off-road steps allowed but dear)
+    def route(s, g):
+        goal = tile_xyz[g]
+        h = lambda t: np.linalg.norm(tile_xyz[t] - goal) / step * 0.95
+        best = {s: 0.0}; prev = {s: None}
+        heap = [(h(s), 0.0, s)]
+        limit = MAX_LINK * 3 * OFF_ROAD
+        while heap:
+            f, c, t = heapq.heappop(heap)
+            if t == g:
+                path = []
+                while t is not None: path.append(t); t = prev[t]
+                return path[::-1]
+            if c > best.get(t, 1e18) or f > limit: continue
+            for u in nbrs[t]:
+                if not is_land[u]: continue
+                k = (min(t, u), max(t, u))
+                cu = c + (STEP_COST[real[k]] if k in real else OFF_ROAD)
+                if cu < best.get(u, 1e18):
+                    best[u] = cu; prev[u] = t; heapq.heappush(heap, (cu + h(u), cu, u))
+        return None
+
+    edges = {}
+    made = skipped = 0
+    for _, i, j in links:
+        path = route(hub_tiles[i], hub_tiles[j])
+        if path is None: skipped += 1; continue
+        steps = [(min(a, b), max(a, b)) for a, b in zip(path, path[1:])]
+        off = sum(1 for k in steps if k not in real)
+        if off > max(2, MAX_OFF_ROAD * len(steps)): skipped += 1; continue
+        made += 1
+        grade = link_grade([real.get(k, 0) for k in steps])
+        path = straighten(path, nbrs)
+        steps = [(min(a, b), max(a, b)) for a, b in zip(path, path[1:])]
+        for k in steps:
+            edges[k] = max(edges.get(k, -1), grade)
+    print(f"roads: {len(real)} real road links on the tiles, {len(hub_tiles)} hub towns, "
+          f"{len(links)} hub links: {made} routed, {skipped} without a road")
+    return {k: ROAD_DEF[c] for k, c in edges.items()}

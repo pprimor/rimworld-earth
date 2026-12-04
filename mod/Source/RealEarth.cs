@@ -38,6 +38,9 @@ namespace RealEarth
 
         public bool Active => seasonal != null;
 
+        /// River-mouth tiles of real deltas, from the preset; used once at world creation.
+        public int[] DeltaTiles;
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -87,6 +90,15 @@ namespace RealEarth
                 }
             }
             ApplyModBiomes(doc, surface, n);
+            DeltaTiles = null;
+            XmlNode deltaNode = doc.SelectSingleNode("//deltaTiles");
+            if (deltaNode != null)
+            {
+                var list = new System.Collections.Generic.List<int>();
+                foreach (string w in deltaNode.InnerText.Split(new[] { ' ', '\n', '\t', '\r' }, StringSplitOptions.RemoveEmptyEntries))
+                    if (int.TryParse(w, out int t) && t >= 0 && t < n) list.Add(t);
+                DeltaTiles = list.ToArray();
+            }
             Decode();
         }
 
@@ -270,6 +282,10 @@ namespace RealEarth
                 // Geological Landforms caches per-tile info and mutators; it was filled from the
                 // random world before Worldbuilder swapped the terrain in. Refresh it before and after.
                 Compat.InvalidateGL();
+                // Real deltas: pin Geological Landforms' RiverDelta on the big rivers' mouth tiles
+                // (it otherwise picks deltas at random among coastal landforms)
+                int deltas = Compat.PinLandform(__instance, comp.DeltaTiles, "RiverDelta");
+                if (deltas > 0) { Compat.InvalidateGL(); Log.Message($"[Real Earth] river deltas on {deltas} tiles."); }
                 foreach (Tile t in surface.Tiles) t.mutatorsNullable = null;
                 Rand.PushState(GenText.StableStringHash(__instance.info?.seedString ?? "RealEarth") ^ 0x5EA);
                 try { WorldGenStep_Mutators.AddMutatorsFromTile(surface); }
@@ -312,6 +328,40 @@ namespace RealEarth
                 glInvalidate = AccessTools.TypeByName("GeologicalLandforms.WorldTileInfo")?.GetMethod("InvalidateCache", Type.EmptyTypes);
             }
             glInvalidate?.Invoke(null, null);
+        }
+
+        /// Pin a Geological Landforms landform on tiles through its per-tile LandformData (what its
+        /// in-game tile editor writes), keeping each tile's computed topology. 0 without GL.
+        public static int PinLandform(World world, int[] tiles, string landformId)
+        {
+            if (tiles == null || tiles.Length == 0) return 0;
+            Type info = AccessTools.TypeByName("GeologicalLandforms.WorldTileInfo");
+            Type iinfo = AccessTools.TypeByName("GeologicalLandforms.IWorldTileInfo");
+            Type dataType = AccessTools.TypeByName("GeologicalLandforms.LandformData");
+            Type tileData = dataType?.GetNestedType("TileData");
+            if (info == null || iinfo == null || tileData == null) return 0;
+            var get = AccessTools.Method(info, "Get", new[] { typeof(int), typeof(bool) });
+            var ctor = AccessTools.Constructor(tileData, new[] { iinfo });
+            var commit = AccessTools.Method(dataType, "CommitDirectly", new[] { typeof(int), tileData });
+            var landforms = AccessTools.Field(tileData, "Landforms");
+            object store = null;
+            foreach (WorldComponent c in world.components) if (dataType.IsInstanceOfType(c)) { store = c; break; }
+            if (get == null || ctor == null || commit == null || landforms == null || store == null)
+            {
+                Log.Warning("[Real Earth] Geological Landforms API not as expected; river deltas left to chance.");
+                return 0;
+            }
+            int done = 0;
+            foreach (int t in tiles)
+            {
+                object current = get.Invoke(null, new object[] { t, false });
+                if (current == null) continue;
+                object data = ctor.Invoke(new[] { current });
+                landforms.SetValue(data, new System.Collections.Generic.List<string> { landformId });
+                commit.Invoke(store, new object[] { t, data });
+                done++;
+            }
+            return done;
         }
     }
 

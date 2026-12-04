@@ -32,6 +32,13 @@ for o, a, d in zip(np.frombuffer(L["tileRiverOrigins"], "<i4"), np.frombuffer(L[
     b = nb[o][a]
     if m[o] or m[b]:
         ax.plot([lon[o], lon[b]], [lat[o], lat[b]], color="#7fb2ff", lw=w[defs[("river", d)]])
+rw = {"AncientAsphaltHighway": ("#3a3a3a", 2.6), "AncientAsphaltRoad": ("#5a5a5a", 1.8), "DirtRoad": ("#8a5a2a", 1.4), "DirtPath": ("#a07a4a", 1.0)}
+if "tileRoadOrigins" in L:
+    for o, a, d in zip(np.frombuffer(L["tileRoadOrigins"], "<i4"), np.frombuffer(L["tileRoadAdjacency"], "u1"), np.frombuffer(L["tileRoadDef"], "<u2")):
+        b = nb[o][a]
+        if m[o] or m[b]:
+            c, lw = rw[defs[("road", d)]]
+            ax.plot([lon[o], lon[b]], [lat[o], lat[b]], color=c, lw=lw)
 for city, lo, la in [("Coimbra", -8.43, 40.21), ("Lisboa", -9.14, 38.72), ("Porto", -8.61, 41.15), ("Madrid", -3.70, 40.42), ("Sevilla", -5.98, 37.39), ("Zaragoza", -0.88, 41.65)]:
     if not (bbox[0] < lo < bbox[1] and bbox[2] < la < bbox[3]): continue
     ax.plot(lo, la, "k*", ms=8); ax.text(lo + 0.08, la + 0.08, city, fontsize=9)

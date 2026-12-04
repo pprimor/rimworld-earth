@@ -965,6 +965,35 @@ CLOSED_LAKES = {"Aral": (60.0, 45.0), "Balkhash": (75.0, 46.5), "Issyk-Kul": (77
                 "Har-Us": (92.3, 48.0), "Tengiz": (69.0, 50.4), "Hamun-e-Jaz": (58.5, 27.5), "Namtso": (90.6, 30.7), "Siling": (89.0, 31.8)}
 
 
+# Tiles forced to sea (0) or land (1) after the automatic strait/pocket pass, which can open the
+# right number of channels in the wrong place when both are under a tile wide. (name, lon, lat, kind)
+KIND_OVERRIDES = [
+    # Gulf of Corinth opens west through Rio-Antirrio, not east across the isthmus
+    ("Rio-Antirrio strait (Achaea side)", 21.91, 38.15, 0),
+    ("Gulf of Corinth west end", 22.19, 38.32, 0),
+    ("Isthmus of Corinth", 23.15, 37.94, 1),
+    # Gallipoli is a peninsula joined to Thrace at Bolayir; the Dardanelles runs on its Asian side
+    ("Gallipoli peninsula", 26.28, 40.36, 1),
+    ("Bolayir neck", 26.58, 40.52, 1),
+    ("Dardanelles mouth (Kumkale)", 26.31, 40.06, 0),
+    ("Dardanelles (Canakkale-Lapseki)", 26.61, 40.23, 0),
+]
+
+
+# Major river deltas: their river-mouth tiles get Geological Landforms' RiverDelta landform (applied
+# by the mod; GL otherwise picks deltas at random among coastal landforms). (name, lon, lat, radius deg)
+DELTAS = [
+    ("Nile", 31.1, 31.45, 0.9), ("Mississippi", -89.9, 29.8, 0.8), ("Ganges-Brahmaputra", 90.0, 22.0, 1.2),
+    ("Danube", 29.5, 45.15, 0.6), ("Volga", 47.9, 45.8, 0.8), ("Lena", 126.5, 72.6, 1.0), ("Mekong", 106.4, 9.8, 0.8),
+    ("Niger", 6.0, 4.6, 0.9), ("Indus", 67.5, 24.0, 0.6), ("Yangtze", 121.7, 31.5, 0.5), ("Pearl", 113.6, 22.4, 0.5),
+    ("Irrawaddy", 95.2, 16.0, 0.8), ("Amazon", -50.0, -0.3, 1.0), ("Orinoco", -61.3, 8.8, 0.8), ("Mackenzie", -135.0, 68.9, 0.6),
+    ("Yukon", -164.6, 62.8, 0.5), ("Rhine-Meuse", 4.2, 51.9, 0.4), ("Po", 12.4, 44.95, 0.4), ("Ebro", 0.85, 40.7, 0.5),
+    ("Rhone", 4.6, 43.45, 0.4), ("Shatt al-Arab", 48.6, 29.95, 0.5), ("Zambezi", 36.3, -18.8, 0.5), ("Red River", 106.6, 20.3, 0.5),
+    ("Yellow River", 119.1, 37.8, 0.5), ("Godavari-Krishna", 81.8, 16.3, 0.8), ("Chao Phraya", 100.55, 13.5, 0.4),
+    ("Fraser", -123.2, 49.1, 0.3), ("Colorado", -114.8, 31.8, 0.4),
+]
+
+
 # Real outlets of lakes whose outflow the burned terrain cannot decide: channels are burned far
 # below the land, which erases low divides (Chicago is a few metres above Lake Michigan).
 # Such a lake is entered by the priority flood only from its outlet, so all of it drains there.
@@ -1079,6 +1108,12 @@ def pick_biome(temp, rain, elev, warm_q, cold_q, t_range, have):
         # milder lowland -> fertile prairie (Hungarian plain, Ukrainian black earth)
         if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"
         if have("RRP_Prairie"): return "RRP_Prairie"
+    if cold_q >= 18:                                               # frost-free tropics (atolls, cays)
+        # graded by rain like the dry tropical forests: Scorpion Reef (26 C, 643 mm) is scrubby
+        # cays, not temperate forest
+        if rain < 300: return "ExtremeDesert" if rain < 100 else "Desert"
+        if rain < 1000: return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
+        return "TropicalRainforest"
     if rain < 150: return "ExtremeDesert" if temp > 18 else ("RRP_TemperateDesert" if temp < 14 and have("RRP_TemperateDesert") else "Desert")
     if rain < 300: return "Desert"
     if rain < 520 and rain < arid: return "AridShrubland"
@@ -1448,6 +1483,12 @@ def main():
             frac_land[k] = e_land[g].mean(); frac_lake[k] = e_lake[g].mean()
     kind = np.where(frac_lake >= 0.5, 2, np.where(frac_land >= 0.5, 1, 0))   # 0 sea, 1 land, 2 lake
     kind = fix_connectivity(kind, reg_ids, groups, nbrs, elon, elat, e_land, frac_land, frac_lake, REGION, lon[reg_ids], lat[reg_ids])
+    # Hand fixes where a strait or isthmus narrower than a tile came out on the wrong side
+    pos = {int(t): k for k, t in enumerate(reg_ids)}
+    ktree = cKDTree(lonlat_to_xyz(lon[reg_ids], lat[reg_ids]))
+    for name, x, y, want in KIND_OVERRIDES:
+        _, k = ktree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
+        if kind[k] != want: kind[k] = want; print(f"  {name}: tile at {lon[reg_ids[k]]:.2f},{lat[reg_ids[k]]:.2f} -> {('sea', 'land')[want]}")
 
     # Koppen class per tile: the most common class among its land cells
     e_kg = koppen_at(elon, elat, REGION)
@@ -1549,6 +1590,17 @@ def main():
     edges, river_dist = build_rivers_hydro(river_paths, lon, lat, nbrs, is_water, elev, rain, in_region, land_ids, elon, elat, eelev,
                                            through_lakes(biome == bh("Lake"), nbrs, lon, lat))
     biome_mod[is_water] = biome[is_water]
+    # river-mouth tiles of the major deltas (land, on a river, touching the sea)
+    ocean_like = (biome == bh("Ocean")) | ((biome == bh("SeaIce")) if have("SeaIce") else False)
+    river_tiles = {t for e in edges for t in e}
+    delta_tiles = []
+    for name, x, y, r in DELTAS:
+        d = np.degrees(np.arccos(np.clip(lonlat_to_xyz(lon[reg_ids], lat[reg_ids]) @ lonlat_to_xyz(np.array([x]), np.array([y]))[0], -1, 1)))
+        hit = [int(t) for t in reg_ids[d <= r] if int(t) in river_tiles and not is_water[t] and any(ocean_like[u] for u in nbrs[int(t)])]
+        delta_tiles += hit
+        if not hit: print(f"  delta {name}: no river mouth found")
+    delta_tiles = sorted(set(delta_tiles))
+    print(f"deltas: {len(delta_tiles)} river-mouth tiles")
     place_oases(biome_mod, edges, nbrs, is_water, swamp, rain, bh, have)
     place_special(biome_mod, lon, lat, land_ids, bh, defs)
     names = {v: k[1] for k, v in defs.items() if k[0] == "biome"}
@@ -1566,6 +1618,18 @@ def main():
     stones = stone_types(lon, lat, land_mask)
     sv, sc_ = np.unique([tuple(r) for r in stones[land_mask]], axis=0, return_counts=True)
     print("stones (top combos):", [("+".join(STONES[i] for i in r if i != 255), int(c)) for r, c in sorted(zip(sv.tolist(), sc_), key=lambda x: -x[1])[:8]])
+    import roads as roads_mod
+    road_edges = {}
+    if (ROOT / "data/ne_10m_roads.geojson").exists():
+        road_edges = roads_mod.build_roads(roads_mod.load_road_lines(ROOT / "data/ne_10m_roads.geojson", REGION),
+                                           roads_mod.load_hubs(ROOT / "data/ne_10m_populated_places.geojson", REGION),
+                                           lon, lat, nbrs, ~is_water & in_region, land_ids, trace_tiles, lonlat_to_xyz, cKDTree)
+        print("road links:", {d: sum(1 for v in road_edges.values() if v == d) for d in roads_mod.ROAD_DEF.values()},
+              f"tiles with a road: {len({t for k in road_edges for t in k})} of {len(land_ids)} land")
+    road_def_hash = {k[1]: v for k, v in defs.items() if k[0] == "road"}
+    g_orig, g_adj, g_def = [], [], []
+    for (a, b), dname in sorted(road_edges.items()):
+        g_orig.append(a); g_adj.append(nbrs[a].index(b)); g_def.append(road_def_hash[dname])
     rdefs = {k[1]: v for k, v in defs.items() if k[0] == "river"}
     r_orig, r_adj, r_def = [], [], []
     for (a, b), dname in sorted(edges.items()):
@@ -1587,6 +1651,9 @@ def main():
         "tileRiverOrigins": np.asarray(r_orig, "<i4").tobytes(),
         "tileRiverAdjacency": np.asarray(r_adj, np.uint8).tobytes(),
         "tileRiverDef": u16(r_def),
+        "tileRoadOrigins": np.asarray(g_orig, "<i4").tobytes(),
+        "tileRoadAdjacency": np.asarray(g_adj, np.uint8).tobytes(),
+        "tileRoadDef": u16(g_def),
     }
     out_dir = RW / "Worldbuilder" / args.name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1612,6 +1679,7 @@ def main():
         f.write(f"\t<tilesCount>{n}</tilesCount>\n")
         f.write(f"\t<seasonalAmplitudeDeflate>{deflate_b64(u16(seas_arr))}</seasonalAmplitudeDeflate>\n")
         f.write(f"\t<dailyAmplitudeDeflate>{deflate_b64(u16(daily_arr))}</dailyAmplitudeDeflate>\n")
+        f.write("\t<deltaTiles>" + " ".join(map(str, delta_tiles)) + "</deltaTiles>\n")
         f.write("\t<biomeNames>" + "".join(f"<li>{x}</li>" for x in alt_names) + "</biomeNames>\n")
         f.write(f"\t<biomesDeflate>{deflate_b64(biome_alt.tobytes())}</biomesDeflate>\n")
         f.write("\t<stoneNames>" + "".join(f"<li>{x}</li>" for x in STONES) + "</stoneNames>\n")

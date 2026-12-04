@@ -8,6 +8,11 @@ The preset uses core biomes only. Picks that need a biome mod (Realistic Planets
 prairie, cold desert, permafrost, oasis; Medieval Overhaul: Dark Forest) go in a separate layer of
 `RealEarthClimate.xml`, which the mod applies at world creation where those defs are loaded.
 
+Roads (`tools/roads.py`) are the modern network as the game's ancient roads: hub towns (bigger
+towns closer together) are linked to their natural neighbours along the cheapest real roads, so the
+network is connected and thinned to suit ~30 km tiles. Motorways become ancient asphalt highways,
+trunk roads ancient asphalt roads, other roads dirt roads.
+
 ## Build
 
     uv run tools/build_preset.py --region world     # ~90 s, ~5.5 GB RAM
@@ -36,6 +41,6 @@ downloaded and ignored by git:
 | Ecoregions `data/ecoregions/` | RESOLVE Ecoregions 2017, Dinerstein et al. | CC BY 4.0 |
 | Wetlands `data/glwd/world.npz` | GLWD v2, Lehner et al. 2025 (aggregated by `tools/aggregate_glwd.py`; the raw grid may not be redistributed whole) | CC BY 4.0 |
 | Sea ice `data/seaice*/` | NSIDC Sea Ice Index G02135 v4 | NSIDC terms |
-| Rivers, lakes, coasts, regions | Natural Earth 10m | public domain |
+| Rivers, lakes, coasts, regions, roads, towns | Natural Earth 10m (`ne_10m_roads`, `ne_10m_populated_places` for road hubs) | public domain |
 | Rock types `data/glim/` | GLiM, Hartmann & Moosdorf 2012, 0.5° | CC BY 3.0 |
 | Map labels `data/wikidata_labels.json` | Wikidata (`tools/fetch_wikidata_labels.py`) | CC0 |
