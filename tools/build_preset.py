@@ -876,8 +876,10 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
     alpine zone (ET/EF) above the tree line, which ecoregions fold into mountain forest."""
     k = KOPPEN[kg] if kg else ""
     if k == "EF": return "IceSheet"
-    if k == "ET": return "Tundra"
-    if warm_q < 11.6 and cold_q > -1: return "Tundra"             # windswept oceanic moor
+    # ET is "warmest month under 10 C". In the tropical highlands that is a mild, frost-at-night
+    # grassland (the puna round Titicaca averages ~9 C), not tundra; Tibet (~0 C) stays tundra
+    if k == "ET" and not (biome_num == 10 and temp >= 5): return "Tundra"
+    if warm_q < 11.6 and cold_q > -1 and k != "ET": return "Tundra"   # windswept oceanic moor
     kind = ECO_OVERRIDE.get(eco)
     if kind is None:
         kind = {1: "TropicalRainforest", 2: "dry_tropical", 3: "TropicalRainforest", 4: "TemperateForest",
@@ -900,7 +902,13 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         return "Desert" if rain >= 90 else "ExtremeDesert"
     if eco in FOREST_SAVANNA and rain >= 1300: return "TropicalRainforest"
     if kind == "savanna": return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
-    if kind == "dry_tropical": return "RRP_Savanna" if have("RRP_Savanna") else "TropicalRainforest"
+    if kind == "dry_tropical":
+        if have("RRP_Savanna"): return "RRP_Savanna"
+        # without a savanna biome, grade by rain: the Caatinga, South Deccan and Sonoran dry
+        # forests (500-850 mm) are thorn scrub, Tumbes-Piura is desert, while Indochina,
+        # Madagascar and Maranhao dry forests (1300-1900 mm) are still forest
+        if rain < 300: return "Desert"
+        return "AridShrubland" if rain < 1000 else "TropicalRainforest"
     if kind == "TemperateSwamp" and not have("TemperateSwamp"): return "TemperateForest"
     return kind
 
@@ -942,6 +950,8 @@ def refine_biome(name, temp, wet, eco, have, cold_q=0.0, rain=1000.0, flood=None
     if name in ("TemperateSwamp", "TropicalSwamp") and rain < 400 and flood is not None:
         return "Desert" if rain < 250 else "AridShrubland"
     if name == "Tundra" and temp <= -4.5 and have("RRP_Permafrost"): return "RRP_Permafrost"
+    # an ecoregion swamp (flooded grassland: the Sudd, the Pantanal) takes its climate too
+    if name == "TemperateSwamp" and cold_q >= 18 and have("TropicalSwamp"): return "TropicalSwamp"
     return name
 
 
