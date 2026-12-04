@@ -1,0 +1,10 @@
+{
+  "_comment": "Hand-placed biomes with no data source. Dark Forest (Medieval Overhaul) goes to Europe's surviving old-growth forests. radius_km around the centre; only forest tiles change.",
+  "places": [
+    {"name": "Bialowieza Forest", "biome": "DankPyon_DarkForest", "lon": 23.85, "lat": 52.72, "radius_km": 30},
+    {"name": "Black Forest", "biome": "DankPyon_DarkForest", "lon": 8.15, "lat": 48.3, "radius_km": 45},
+    {"name": "Bohemian and Bavarian Forest", "biome": "DankPyon_DarkForest", "lon": 13.5, "lat": 48.95, "radius_km": 35},
+    {"name": "Carpathian primeval beech forests (Uholka-Shyrokyi Luh)", "biome": "DankPyon_DarkForest", "lon": 23.7, "lat": 48.27, "radius_km": 30},
+    {"name": "Perucica / Sutjeska", "biome": "DankPyon_DarkForest", "lon": 18.7, "lat": 43.3, "radius_km": 20}
+  ]
+}

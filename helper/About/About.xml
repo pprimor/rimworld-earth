@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Earth Tile Dump (dev helper)</name>
+  <author>primor</author>
+  <packageId>primor.earthtiledump</packageId>
+  <supportedVersions><li>1.6</li></supportedVersions>
+  <description>Dev helper: when a world loads, writes each surface tile's longitude/latitude, neighbours and the biome short-hash table to RimWorld's config folder (EarthDump/). Read-only for the game. Remove after use.</description>
+</ModMetaData>

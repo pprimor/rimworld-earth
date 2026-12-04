@@ -1,0 +1,113 @@
+{
+ "_comment": "Hand-picked map labels Natural Earth lacks (named forests; radius_km = how far the label's tiles reach), and names never to label (exclude), from any source.",
+ "labels": [
+  {
+   "name": "Ardennes",
+   "def": "TemperateForest",
+   "lon": 5.6,
+   "lat": 50.1,
+   "radius_km": 70
+  },
+  {
+   "name": "Black Forest",
+   "def": "TemperateForest",
+   "lon": 8.15,
+   "lat": 48.3,
+   "radius_km": 50
+  },
+  {
+   "name": "Bohemian Forest",
+   "def": "TemperateForest",
+   "lon": 13.5,
+   "lat": 48.95,
+   "radius_km": 45
+  },
+  {
+   "name": "Białowieża Forest",
+   "def": "TemperateForest",
+   "lon": 23.85,
+   "lat": 52.72,
+   "radius_km": 35
+  },
+  {
+   "name": "Landes Forest",
+   "def": "TemperateForest",
+   "lon": -0.8,
+   "lat": 44.2,
+   "radius_km": 60
+  },
+  {
+   "name": "Hyrcanian Forests",
+   "def": "TemperateForest",
+   "lon": 51.5,
+   "lat": 36.6,
+   "radius_km": 120
+  },
+  {
+   "name": "Sundarbans",
+   "def": "TropicalSwamp",
+   "lon": 89.2,
+   "lat": 21.9,
+   "radius_km": 60
+  },
+  {
+   "name": "Daintree Rainforest",
+   "def": "TropicalRainforest",
+   "lon": 145.35,
+   "lat": -16.2,
+   "radius_km": 45
+  },
+  {
+   "name": "Atlantic Forest",
+   "def": "TropicalRainforest",
+   "lon": -44.0,
+   "lat": -22.3,
+   "radius_km": 250
+  },
+  {
+   "name": "Valdivian Rainforest",
+   "def": "TemperateForest",
+   "lon": -73.0,
+   "lat": -40.5,
+   "radius_km": 180
+  },
+  {
+   "name": "Great Bear Rainforest",
+   "def": "TemperateForest",
+   "lon": -127.8,
+   "lat": 52.6,
+   "radius_km": 150
+  },
+  {
+   "name": "Tongass Forest",
+   "def": "TemperateForest",
+   "lon": -134.5,
+   "lat": 57.3,
+   "radius_km": 180
+  },
+  {
+   "name": "Taiga",
+   "def": "BorealForest",
+   "lon": 100.0,
+   "lat": 62.5,
+   "radius_km": 300
+  }
+ ],
+ "exclude": [
+  "Annapurna",
+  "Vinson Massif",
+  "Isle of Lewis",
+  "Moreton Bay"
+ ],
+ "area_km2": {
+  "_comment": "Wikidata area is wrong for these (Kharga Oasis carries the New Valley governorate's 440,000 km2)",
+  "Kharga Oasis": 3000
+ },
+ "pin": {
+  "_comment": "labels placed by hand at [lon, lat]; Natural Earth's 'Mediterranean Sea' shape is only the eastern basin",
+  "Mediterranean Sea": [
+   17.5,
+   35.3
+  ]
+ }
+}

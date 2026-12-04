@@ -1,0 +1,305 @@
+using System;
+using System.IO;
+using System.Xml;
+using HarmonyLib;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+using Worldbuilder;
+
+namespace RealEarth
+{
+    [StaticConstructorOnStartup]
+    public static class RealEarthMod
+    {
+        static RealEarthMod()
+        {
+            new Harmony("primor.realearth").PatchAll();
+        }
+    }
+
+    /// Per-tile real climate ranges, saved with the game. Empty on worlds that are not Real Earth.
+    public class WorldComponent_RealEarthClimate : WorldComponent
+    {
+        public const ushort NoData = 0xFFFF;
+        public static WorldComponent_RealEarthClimate Current;
+
+        private byte[] seasonalRaw, dailyRaw;   // ushort per tile, value*100, NoData = vanilla
+        private ushort[] seasonal, daily;
+        // Stone types (GLiM lithology): 3 bytes per tile, indices into stoneNames, 0xFF = none
+        private byte[] stonesRaw;
+        private System.Collections.Generic.List<string> stoneNames;
+        private ThingDef[] stoneDefs;           // resolved stoneNames; null where the def is not loaded
+        private readonly System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<ThingDef>> stoneCache =
+            new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<ThingDef>>();
+
+        public WorldComponent_RealEarthClimate(World world) : base(world) { Current = this; }
+
+        public bool Active => seasonal != null;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            DataExposeUtility.LookByteArray(ref seasonalRaw, "realEarthSeasonal");
+            DataExposeUtility.LookByteArray(ref dailyRaw, "realEarthDaily");
+            DataExposeUtility.LookByteArray(ref stonesRaw, "realEarthStones");
+            Scribe_Collections.Look(ref stoneNames, "realEarthStoneNames", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) Decode();
+        }
+
+        public override void FinalizeInit(bool fromLoad)
+        {
+            base.FinalizeInit(fromLoad);
+            Current = this;
+            TileDump.TryDump();
+        }
+
+        public void LoadFrom(string climateXmlPath, SurfaceLayer surface)
+        {
+            var doc = new XmlDocument();
+            doc.Load(climateXmlPath);
+            int n = int.Parse(doc.SelectSingleNode("//tilesCount").InnerText);
+            if (n != surface.TilesCount)
+            {
+                Log.Error($"[Real Earth] climate data is for {n} tiles but this world has {surface.TilesCount}; using vanilla temperatures.");
+                return;
+            }
+            seasonalRaw = Inflate(doc.SelectSingleNode("//seasonalAmplitudeDeflate").InnerText);
+            dailyRaw = Inflate(doc.SelectSingleNode("//dailyAmplitudeDeflate").InnerText);
+            XmlNode stonesNode = doc.SelectSingleNode("//stonesDeflate");
+            if (stonesNode != null)
+            {
+                stonesRaw = Inflate(stonesNode.InnerText);
+                stoneNames = new System.Collections.Generic.List<string>();
+                foreach (XmlNode li in doc.SelectNodes("//stoneNames/li")) stoneNames.Add(li.InnerText);
+            }
+            Decode();
+        }
+
+        private static byte[] Inflate(string b64) =>
+            CompressUtility.Decompress(Convert.FromBase64String(b64.RemoveLineBreaks()));
+
+        private void Decode()
+        {
+            if (seasonalRaw == null || dailyRaw == null) return;
+            seasonal = DataSerializeUtility.DeserializeUshort(seasonalRaw);
+            daily = DataSerializeUtility.DeserializeUshort(dailyRaw);
+            stoneDefs = null; stoneCache.Clear();
+        }
+
+        /// Real stone types for a surface tile, or false to keep the game's own pick. Stones whose
+        /// def is not loaded (clay without Medieval Overhaul) are dropped; a tile left with fewer
+        /// than two is topped up from the game's pick.
+        public bool TryGetStones(PlanetTile tile, System.Collections.Generic.IEnumerable<ThingDef> vanilla, out System.Collections.Generic.List<ThingDef> rocks)
+        {
+            rocks = null;
+            if (stonesRaw == null || stoneNames == null || !tile.Valid || tile.Layer != Find.WorldGrid.Surface) return false;
+            int id = tile.tileId;
+            if (id < 0 || id * 3 + 2 >= stonesRaw.Length) return false;
+            if (stoneCache.TryGetValue(id, out rocks)) return rocks != null;
+            if (stoneDefs == null)
+            {
+                stoneDefs = new ThingDef[stoneNames.Count];
+                for (int i = 0; i < stoneNames.Count; i++)
+                {
+                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(stoneNames[i]);
+                    stoneDefs[i] = d != null && d.IsNonResourceNaturalRock ? d : null;
+                }
+            }
+            var list = new System.Collections.Generic.List<ThingDef>(3);
+            for (int k = 0; k < 3; k++)
+            {
+                int ix = stonesRaw[id * 3 + k];
+                if (ix == 0xFF || ix >= stoneDefs.Length || stoneDefs[ix] == null || list.Contains(stoneDefs[ix])) continue;
+                list.Add(stoneDefs[ix]);
+            }
+            if (list.Count == 0) { stoneCache[id] = null; return false; }
+            if (list.Count < 2 && vanilla != null)
+                foreach (ThingDef d in vanilla) { if (list.Count >= 2) break; if (!list.Contains(d)) list.Add(d); }
+            stoneCache[id] = list; rocks = list;
+            return true;
+        }
+
+        public bool TryGet(PlanetTile tile, bool wantSeasonal, out float value)
+        {
+            value = 0f;
+            if (seasonal == null || !tile.Valid || tile.Layer != Find.WorldGrid.Surface) return false;
+            ushort[] arr = wantSeasonal ? seasonal : daily;
+            if (tile.tileId >= arr.Length) return false;
+            ushort v = arr[tile.tileId];
+            if (v == NoData) return false;
+            value = v / 100f;
+            return true;
+        }
+    }
+
+    /// After Worldbuilder restores a preset's terrain: if the preset is a Real Earth one,
+    /// load its climate ranges and run the game's own tile-feature (mutator) assignment,
+    /// which Worldbuilder skips. That gives coasts, caves, mountains, river features and
+    /// Geological Landforms features from the real terrain.
+    [HarmonyPatch(typeof(World_FinalizeInit_Patch), nameof(World_FinalizeInit_Patch.RestoreWorld))]
+    public static class Patch_RestoreWorld
+    {
+        public const string ClimateFile = "RealEarthClimate.xml";
+
+        // RestoreWorld is static but its first parameter is literally named "__instance", which
+        // Harmony reserves (null for static methods). Take the arguments by position instead.
+        public static void Postfix(World __0, WorldPreset __1)
+        {
+            World __instance = __0; WorldPreset preset = __1;
+            string step = "locate climate file";
+            try
+            {
+                string terrainPath = preset?.TerrainDataFilePath;
+                string dir = string.IsNullOrEmpty(terrainPath) ? null : Path.GetDirectoryName(terrainPath);
+                if (dir == null) return;
+                string climate = Path.Combine(dir, ClimateFile);
+                if (!File.Exists(climate)) return;
+
+                // Look the component up directly: GetComponent<T> is rewritten by Performance
+                // Optimizer and is not safe this early in world creation.
+                step = "find climate component";
+                WorldComponent_RealEarthClimate comp = null;
+                foreach (WorldComponent c in __instance.components)
+                    if (c is WorldComponent_RealEarthClimate rc) { comp = rc; break; }
+                if (comp == null)
+                {
+                    comp = new WorldComponent_RealEarthClimate(__instance);
+                    __instance.components.Add(comp);
+                }
+                WorldComponent_RealEarthClimate.Current = comp;
+
+                step = "load climate ranges";
+                comp.LoadFrom(climate, __instance.grid.Surface);
+
+                SurfaceLayer surface = __instance.grid.Surface;
+
+                // Map labels (oceans, seas, deserts, ranges...) come with the preset, each with its
+                // drawCenter at the real label point. Worldbuilder re-centres any feature whose
+                // layer is null on its lowest-numbered tile (a corner of the Sahara), so claim them
+                // for the surface layer first. Then move the ID counter past ours so features the
+                // game makes later never reuse an ID.
+                step = "place map labels";
+                int maxFeatureId = 0, labels = 0;
+                foreach (WorldFeature f in __instance.features.features)
+                {
+                    if (f.drawCenter != Vector3.zero) { f.layer = surface; labels++; }
+                    maxFeatureId = Math.Max(maxFeatureId, f.uniqueID);
+                }
+                var idField = AccessTools.Field(typeof(UniqueIDsManager), "nextWorldFeatureID");
+                UniqueIDsManager ids = Current.Game?.uniqueIDsManager;
+                if (idField != null && ids != null && (int)idField.GetValue(ids) <= maxFeatureId)
+                    idField.SetValue(ids, maxFeatureId + 1);
+                __instance.features.textsCreated = false;
+                // Rimworld Exploration keeps one "learned" flag per feature, sized for the random
+                // world's features; pad it so our labels don't index past its end (they then
+                // appear as their tiles are explored, as that mod intends).
+                foreach (WorldComponent c in __instance.components)
+                {
+                    if (c.GetType().FullName != "RimworldExploration.WorldFeatureManager") continue;
+                    var lf = AccessTools.Field(c.GetType(), "learnedFeatures");
+                    if (lf?.GetValue(c) is System.Collections.Generic.List<bool> learned)
+                        while (learned.Count < __instance.features.features.Count) learned.Add(false);
+                }
+                if (labels > 0) Log.Message($"[Real Earth] {labels} map labels placed.");
+
+                step = "add tile features";
+                // Geological Landforms caches per-tile info and mutators; it was filled from the
+                // random world before Worldbuilder swapped the terrain in. Refresh it before and after.
+                Compat.InvalidateGL();
+                foreach (Tile t in surface.Tiles) t.mutatorsNullable = null;
+                Rand.PushState(GenText.StableStringHash(__instance.info?.seedString ?? "RealEarth") ^ 0x5EA);
+                try { WorldGenStep_Mutators.AddMutatorsFromTile(surface); }
+                finally { Rand.PopState(); }
+
+                Compat.InvalidateGL();
+
+                int withMutators = 0, riverTiles = 0;
+                var counts = new System.Collections.Generic.Dictionary<string, int>();
+                foreach (Tile t in surface.Tiles)
+                {
+                    if (t is SurfaceTile st && !st.Rivers.NullOrEmpty()) riverTiles++;
+                    // t.Mutators is what the game actually uses: Geological Landforms adds its
+                    // landforms here (and they replace vanilla Coast/River where they apply).
+                    var effective = t.Mutators;
+                    if (effective == null || effective.Count == 0) continue;
+                    withMutators++;
+                    foreach (var m in effective) counts[m.defName] = counts.TryGetValue(m.defName, out int c) ? c + 1 : 1;
+                }
+                Log.Message("[Real Earth] river tiles: " + riverTiles + "; features: " + string.Join(", ", System.Linq.Enumerable.Select(counts, kv => kv.Key + "=" + kv.Value)));
+                Log.Message($"[Real Earth] '{preset.name}': climate ranges loaded ({comp.Active}), tile features on {withMutators} tiles.");
+            }
+            catch (Exception e)
+            {
+                Log.Error($"[Real Earth] failed at step '{step}': {e}");
+            }
+        }
+    }
+
+    internal static class Compat
+    {
+        private static System.Reflection.MethodInfo glInvalidate;
+        private static bool glLooked;
+
+        public static void InvalidateGL()
+        {
+            if (!glLooked)
+            {
+                glLooked = true;
+                glInvalidate = AccessTools.TypeByName("GeologicalLandforms.WorldTileInfo")?.GetMethod("InvalidateCache", Type.EmptyTypes);
+            }
+            glInvalidate?.Invoke(null, null);
+        }
+    }
+
+    /// Real stone types per tile. Leaves alone biomes that force their own rocks and tiles whose
+    /// stones were hand-edited in Worldbuilder's map editor.
+    [HarmonyPatch(typeof(World), nameof(World.NaturalRockTypesIn))]
+    public static class Patch_NaturalRockTypes
+    {
+        private static System.Reflection.MethodInfo wbHasOverride;
+        private static bool wbLooked;
+
+        [HarmonyPriority(Priority.Last)]
+        public static void Postfix(World __instance, PlanetTile tile, ref System.Collections.Generic.IEnumerable<ThingDef> __result)
+        {
+            var c = WorldComponent_RealEarthClimate.Current;
+            if (c == null || !c.Active || !tile.Valid) return;
+            if (tile.Tile?.PrimaryBiome?.forceRockTypes != null) return;
+            if (!wbLooked)
+            {
+                wbLooked = true;
+                wbHasOverride = AccessTools.Method(AccessTools.TypeByName("Worldbuilder.RockOverrideService"), "HasOverride");
+            }
+            if (wbHasOverride != null && (bool)wbHasOverride.Invoke(null, new object[] { tile })) return;
+            if (c.TryGetStones(tile, __result, out var rocks)) __result = rocks;
+        }
+    }
+
+    [HarmonyPatch(typeof(GenTemperature), nameof(GenTemperature.SeasonalShiftAmplitudeAt))]
+    public static class Patch_SeasonalAmplitude
+    {
+        [HarmonyPriority(Priority.Last)]
+        public static void Postfix(PlanetTile tile, ref float __result)
+        {
+            var c = WorldComponent_RealEarthClimate.Current;
+            if (c == null || !c.Active || !c.TryGet(tile, true, out float amp)) return;
+            __result = Find.WorldGrid.LongLatOf(tile).y >= 0f ? amp : -amp;
+        }
+    }
+
+    [HarmonyPatch(typeof(GenTemperature), nameof(GenTemperature.OffsetFromSunCycle))]
+    public static class Patch_DailyAmplitude
+    {
+        private const float VanillaDailyAmplitude = 7f;
+
+        [HarmonyPriority(Priority.Last)]
+        public static void Postfix(PlanetTile tile, ref float __result)
+        {
+            var c = WorldComponent_RealEarthClimate.Current;
+            if (c == null || !c.Active || !c.TryGet(tile, false, out float amp)) return;
+            __result = __result / VanillaDailyAmplitude * amp;
+        }
+    }
+}

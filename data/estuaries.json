@@ -1,0 +1,104 @@
+{
+ "_comment": "Natural Earth ends some rivers short: where a wide estuary (drawn as water area) begins, or with gaps in the line. At ~25 km tiles the river would otherwise be dropped or routed to the nearest coast. Each entry continues a river line: 'from' must match one end of the line within 0.05 deg; 'path' is lon,lat points leading away from that end along the real course.",
+ "estuaries": [
+  {
+   "name": "Tejo",
+   "from": [
+    -8.77,
+    39.1
+   ],
+   "path": [
+    [
+     -8.9,
+     38.96
+    ],
+    [
+     -8.98,
+     38.85
+    ],
+    [
+     -9.05,
+     38.75
+    ],
+    [
+     -9.15,
+     38.69
+    ],
+    [
+     -9.27,
+     38.67
+    ],
+    [
+     -9.42,
+     38.66
+    ],
+    [
+     -9.55,
+     38.64
+    ]
+   ]
+  },
+  {
+   "name": "St Lawrence (Lake Ontario outlet)",
+   "from": [
+    -75.79,
+    44.497
+   ],
+   "path": [
+    [
+     -75.95,
+     44.38
+    ],
+    [
+     -76.1,
+     44.28
+    ],
+    [
+     -76.25,
+     44.2
+    ],
+    [
+     -76.4,
+     44.15
+    ]
+   ]
+  },
+  {
+   "name": "St Lawrence (Cornwall to Sorel)",
+   "from": [
+    -74.713,
+    44.999
+   ],
+   "path": [
+    [
+     -74.45,
+     45.1
+    ],
+    [
+     -74.15,
+     45.24
+    ],
+    [
+     -73.9,
+     45.33
+    ],
+    [
+     -73.65,
+     45.45
+    ],
+    [
+     -73.5,
+     45.62
+    ],
+    [
+     -73.35,
+     45.8
+    ],
+    [
+     -73.12,
+     46.04
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+# Downloaded source data: big, and re-downloadable (see tools/ and the credits).
+# Only hand-made data and hard-to-rebuild derived summaries are tracked.
+data/*
+!data/*.json
+!data/glim/
+!data/glwd/
+data/glwd/europe.npz
+
+# Decompiled game and mod code: not ours to keep in history
+decomp/
+
+# Build outputs and tooling
+**/obj/
+**/bin/
+*/1.6/Assemblies/*.dll
+tools/.bin/
+__pycache__/
+.DS_Store

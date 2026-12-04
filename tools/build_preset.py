@@ -1,0 +1,1586 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy", "scipy", "rasterio", "shapely>=2", "pyshp", "pyproj"]
+# ///
+"""Build a Worldbuilder preset whose tiles carry real-Earth terrain and climate.
+
+Tiles inside the chosen region (--region iberia|europe) get real elevation, hilliness,
+temperature, rainfall, biome, lakes and rivers; every other tile is ocean. Coast/cave/mountain
+mutators are added in-game by the Real Earth companion mod, which also applies
+the per-tile seasonal and daily temperature ranges written to RealEarthClimate.xml.
+
+Inputs (see README):
+  EarthDump/tiles_<n>.csv  id,lon,lat,neighbours  (from the EarthTileDump helper mod)
+  EarthDump/defs.csv       kind,defName,shortHash,mod
+  data/etopo_iberia_1m.csv ETOPO 1-arc-minute elevation (NOAA ERDDAP)
+  data/worldclim/wc2.1_10m_bio_{1,12}.tif  annual mean temp (C), annual precip (mm)
+  data/ecoregions/Ecoregions2017.shp  RESOLVE Ecoregions 2017 (Dinerstein et al., CC BY 4.0) -> biomes
+  data/koppen/koppen_geiger_0p00833333.tif  Koppen-Geiger 1991-2020, Beck et al. 2023 (CC BY 4.0) -> alpine zones, gaps
+"""
+import argparse, base64, csv, json, math, os, shutil, struct, zlib
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+import rasterio
+from scipy.spatial import cKDTree
+
+ROOT = Path(__file__).resolve().parent.parent
+RW = Path.home() / "Library/Application Support/RimWorld"
+REGIONS = {
+    "iberia": dict(lat=(35.5, 44.2), lon=(-10.2, 4.6), etopo=["etopo_iberia_1m.csv"], glwd="europe",
+                   name="Real Earth (Iberia test)",
+                   checks=[("Guadiana", -6.97, 38.88), ("Tajo", -4.02, 39.86), ("Douro", -4.72, 41.65), ("Mondego", -8.43, 40.21), ("Guadalquivir", -4.78, 37.88)]),
+    # Iceland to the Urals, North Cape to Crete (brings a strip of N. Africa, Anatolia, Caucasus)
+    "europe": dict(lat=(34.0, 82.0), lon=(-25.0, 60.0), etopo=["etopo_eu_2m_34.csv", "etopo_eu_2m_47.csv", "etopo_eu_2m_60.csv", "etopo_eu_2m_72.csv"], glwd="europe",
+                   name="Real Earth (Europe)",
+                   checks=[("Volga@Kazan", 49.1, 55.8), ("Danube@Vienna", 16.37, 48.21), ("Rhine@Cologne", 6.96, 50.94), ("Seine@Paris", 2.35, 48.86),
+                           ("Thames@Reading", -0.97, 51.46), ("Vistula@Warsaw", 21.01, 52.23), ("Dnieper@Kyiv", 30.52, 50.45), ("Po@Piacenza", 9.69, 45.05),
+                           ("Loire@Orleans", 1.91, 47.9), ("Elbe@Dresden", 13.74, 51.05), ("Tajo@Toledo", -4.02, 39.86), ("Mondego@Coimbra", -8.43, 40.21),
+                           ("Rhone@Lyon", 4.83, 45.76), ("Ebro@Zaragoza", -0.88, 41.65), ("Oder@Wroclaw", 17.03, 51.11), ("Don@Voronezh", 39.2, 51.67),
+                           ("NDvina@Kotlas", 46.6, 61.25), ("Garonne@Toulouse", 1.44, 43.6), ("Douro@Zamora", -5.75, 41.5), ("Guadalquivir@Cordoba", -4.78, 37.88),
+                           ("Ural@Orenburg", 55.1, 51.77), ("Kama@Perm", 56.25, 58.0), ("Daugava@Vitebsk", 30.2, 55.19), ("Neman@Grodno", 23.83, 53.68),
+                           ("Severn@Shrewsbury", -2.75, 52.71), ("Weser@Minden", 8.92, 52.29), ("Dniester@Mohyliv", 27.79, 48.45), ("Pechora@Pechora", 57.16, 65.15)]),
+    # the whole planet: ETOPO at 3', every continent
+    "world": dict(lat=(-90.0, 90.0), lon=(-180.0, 180.0), etopo=[f"etopo_world/etopo3_{b}.nc" for b in (-90, -60, -30, 0, 30, 60)],
+                  glwd="world", eco_res=0.05, name="Real Earth",
+                  rivers=["ne_10m_rivers_lake_centerlines.geojson", "ne_10m_rivers_europe.geojson", "ne_10m_rivers_north_america.geojson"],
+                  lakes=["ne_10m_lakes.geojson", "ne_10m_lakes_north_america.geojson"],
+                  checks=[("Volga@Kazan", 49.1, 55.8), ("Danube@Vienna", 16.37, 48.21), ("Rhine@Cologne", 6.96, 50.94), ("Dnieper@Kyiv", 30.52, 50.45),
+                          ("Thames@Reading", -0.97, 51.46), ("Tajo@Toledo", -4.02, 39.86), ("Elbe@Dresden", 13.74, 51.05), ("Rhone@Lyon", 4.83, 45.76),
+                          ("Nile@Aswan", 32.9, 24.09), ("Nile@Khartoum", 32.53, 15.6), ("Niger@Bamako", -8.0, 12.65), ("Congo@Kisangani", 25.19, 0.52),
+                          ("Zambezi@Tete", 33.59, -16.16), ("Orange@Upington", 21.25, -28.45), ("Tigris@Baghdad", 44.4, 33.3), ("Indus@Hyderabad", 68.37, 25.39),
+                          ("Ganges@Patna", 85.14, 25.6), ("Brahmaputra@Guwahati", 91.74, 26.18), ("Irrawaddy@Mandalay", 96.08, 21.97), ("Mekong@Vientiane", 102.6, 17.97),
+                          ("Yangtze@Wuhan", 114.3, 30.58), ("Yellow@Zhengzhou", 113.65, 34.9), ("Amur@Khabarovsk", 135.07, 48.48), ("Lena@Yakutsk", 129.73, 62.03),
+                          ("Yenisei@Krasnoyarsk", 92.87, 56.01), ("Ob@Novosibirsk", 82.92, 55.03), ("AmuDarya@Termez", 67.28, 37.22), ("Mississippi@StLouis", -90.2, 38.63),
+                          ("Missouri@Omaha", -95.93, 41.26), ("Ohio@Cincinnati", -84.51, 39.1), ("StLawrence@Montreal", -73.55, 45.5), ("Niagara@Lewiston", -79.05, 43.17), ("Detroit@Windsor", -83.05, 42.3), ("StMarys@SaultSteMarie", -84.35, 46.5), ("StClair@PortHuron", -82.42, 42.97), ("Mackenzie@FortSimpson", -121.35, 61.86),
+                          ("Yukon@Dawson", -139.43, 64.06), ("Columbia@ThreeRivers", -119.1, 46.24), ("Colorado@Yuma", -114.62, 32.72), ("RioGrande@Albuquerque", -106.65, 35.08),
+                          ("Amazon@Manaus", -60.0, -3.1), ("Parana@Rosario", -60.64, -32.95), ("Orinoco@CiudadBolivar", -63.55, 8.12), ("SaoFrancisco@Juazeiro", -40.5, -9.41),
+                          ("Murray@Mildura", 142.16, -34.19), ("Darling@Bourke", 145.94, -30.09)]),
+}
+REGION = REGIONS["iberia"]  # set in main()
+
+# Hilliness enum values (RimWorld.Planet.Hilliness)
+FLAT, SMALL_HILLS, LARGE_HILLS, MOUNTAINOUS = 1, 2, 3, 4
+
+
+def lonlat_to_xyz(lon, lat):
+    lon, lat = np.radians(lon), np.radians(lat)
+    return np.column_stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+
+
+def load_tiles(path):
+    ids, lon, lat, nbrs = [], [], [], []
+    with open(path) as f:
+        r = csv.reader(f)
+        next(r)
+        for row in r:
+            ids.append(int(row[0])); lon.append(float(row[1])); lat.append(float(row[2]))
+            nbrs.append([int(x) for x in row[3].split()])
+    assert ids == list(range(len(ids))), "tile ids must be dense 0..n-1"
+    return np.array(lon), np.array(lat), nbrs
+
+
+# Natural Earth scalerank -> RimWorld river size (smaller rank = bigger river)
+def river_def_for(rank):
+    if rank <= 3: return "HugeRiver"
+    if rank <= 6: return "LargeRiver"
+    if rank <= 10: return "River"
+    return "Creek"
+RIVER_ORDER = ["Creek", "River", "LargeRiver", "HugeRiver"]
+
+
+def densify(coords, step_deg=0.03):
+    out = []
+    for (x0, y0), (x1, y1) in zip(coords, coords[1:]):
+        k = max(1, int(math.hypot(x1 - x0, y1 - y0) / step_deg))
+        out.extend((x0 + (x1 - x0) * t / k, y0 + (y1 - y0) * t / k) for t in range(k))
+    out.append(tuple(coords[-1]))
+    return out
+
+
+def bfs_to(a, nbrs, allowed, is_target, limit=10):
+    """Shortest path from a to the nearest tile satisfying is_target (through allowed tiles)."""
+    prev = {a: None}; q = deque([(a, 0)])
+    while q:
+        t, d = q.popleft()
+        if t != a and is_target(t):
+            path = []
+            while t is not None: path.append(t); t = prev[t]
+            return path[::-1]
+        if d >= limit: continue
+        for u in nbrs[t]:
+            if u not in prev and (allowed(u) or is_target(u)):
+                prev[u] = t; q.append((u, d + 1))
+    return None
+
+
+def bfs_path(a, b, nbrs, allowed, limit=6):
+    """Shortest neighbour path a->b through allowed tiles (b always allowed)."""
+    prev = {a: None}; q = deque([(a, 0)])
+    while q:
+        t, d = q.popleft()
+        if t == b:
+            path = [];
+            while t is not None: path.append(t); t = prev[t]
+            return path[::-1]
+        if d >= limit: continue
+        for u in nbrs[t]:
+            if u not in prev and (allowed(u) or u == b):
+                prev[u] = t; q.append((u, d + 1))
+    return None
+
+
+def trace_tiles(pts_xyz, tree, region_ids, tile_xyz, nbrs, passable, hysteresis=0.8):
+    """Walk a polyline across tiles. Only step to a new tile once the line is clearly
+    inside it (closer than `hysteresis` x the distance to the current centre), so a
+    line running along a tile border doesn't flip back and forth. Gaps are bridged
+    with a shortest neighbour path; loops are cut out."""
+    _, idx = tree.query(pts_xyz)
+    tiles, pos = [], {}
+    def push(t):
+        if t in pos:                       # loop: cut back to the earlier visit
+            for u in tiles[pos[t] + 1:]: pos.pop(u, None)
+            del tiles[pos[t] + 1:]
+            return
+        pos[t] = len(tiles); tiles.append(t)
+    for p, i in zip(pts_xyz, idx):
+        cand = int(region_ids[i])
+        if not tiles:
+            push(cand); continue
+        cur = tiles[-1]
+        if cand == cur: continue
+        if np.linalg.norm(p - tile_xyz[cand]) > hysteresis * np.linalg.norm(p - tile_xyz[cur]): continue
+        if cand not in nbrs[cur]:
+            path = bfs_path(cur, cand, nbrs, passable)
+            if path is None: continue      # keep what we have; skip this point
+            for t in path[1:-1]: push(t)
+        push(cand)
+    return tiles
+
+
+def build_rivers(paths, tree, region_ids, lon, lat, nbrs, is_water, elev, in_region):
+    """Rasterise river polylines onto the tile graph. Returns {(a,b): defName}, riverDist array."""
+    tile_xyz = lonlat_to_xyz(lon, lat)
+    passable = lambda u: in_region[u] and not is_water[u]
+    edges, dist = {}, np.zeros(len(lon), np.int32)
+    river_tiles = set()
+    unfinished = 0
+    for coords, rank in sorted(paths, key=lambda p: p[1]):   # big rivers first; tributaries join them
+        pts = densify(coords)
+        seq = trace_tiles(lonlat_to_xyz(np.array([p[0] for p in pts]), np.array([p[1] for p in pts])),
+                          tree, region_ids, tile_xyz, nbrs, passable)
+        # source = higher end (compare a few tiles at each end; single tiles are noisy)
+        k = max(1, min(3, len(seq) // 3))
+        if len(seq) > 1 and np.mean(elev[seq[:k]]) < np.mean(elev[seq[-k:]]): seq.reverse()
+        # stop at the first sea tile; keep that link so the river visibly reaches the coast
+        tiles = []
+        for t in seq:
+            tiles.append(t)
+            if is_water[t]: break
+        while tiles and is_water[tiles[0]]: tiles.pop(0)
+        if not tiles: continue
+        # Natural Earth splits rivers at borders/confluences: carry the downstream end on
+        # until it meets the sea or another river already placed.
+        own = set(tiles)
+        end = tiles[-1]
+        if not is_water[end] and end not in river_tiles - own:
+            # rivers run downhill: never extend through ground much higher than the end tile
+            ext = bfs_to(end, nbrs, lambda u: passable(u) and elev[u] <= elev[end] + 120,
+                         lambda u: is_water[u] or (u in river_tiles and u not in own and elev[u] <= elev[end] + 120), limit=3)
+            if ext: tiles.extend(ext[1:])
+            else: unfinished += 1
+        dname = river_def_for(rank)
+        for a, b in zip(tiles, tiles[1:]):
+            key = (min(a, b), max(a, b))
+            if key not in edges or RIVER_ORDER.index(dname) > RIVER_ORDER.index(edges[key]):
+                edges[key] = dname
+        for i, t in enumerate(tiles):
+            dist[t] = max(dist[t], min(i + 1, 255))
+            if not is_water[t]: river_tiles.add(t)
+    if unfinished: print(f"  {unfinished} river ends could not be joined to sea or another river")
+    edges = break_loops(edges, is_water)
+    return edges, dist
+
+
+def break_loops(edges, is_water):
+    """Real drainage networks are trees. Keep links biggest-river-first and drop any link
+    that would close a loop (all sea tiles count as one node, so several mouths are fine)."""
+    parent = {}
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    node = lambda t: -1 if is_water[t] else t
+    kept, dropped = {}, 0
+    for (a, b), d in sorted(edges.items(), key=lambda kv: -RIVER_ORDER.index(kv[1])):
+        ra, rb = find(node(a)), find(node(b))
+        if ra == rb: dropped += 1; continue
+        parent[ra] = rb; kept[(a, b)] = d
+    print(f"  dropped {dropped} links that closed river loops")
+    return kept
+
+
+def apply_estuaries(paths, estuary_file):
+    """Continue rivers whose source line stops at the head of a wide estuary (see data/estuaries.json)."""
+    if not estuary_file.exists(): return paths
+    near = lambda a, b: abs(a[0] - b[0]) < 0.05 and abs(a[1] - b[1]) < 0.05
+    for e in json.load(open(estuary_file))["estuaries"]:
+        hit = False
+        for coords, _ in paths:
+            if near(coords[-1], e["from"]):
+                coords.extend(tuple(p) for p in e["path"]); hit = True
+            elif near(coords[0], e["from"]):
+                coords[:0] = [tuple(p) for p in reversed(e["path"])]; hit = True
+        print(f"  estuary {e['name']}: {'applied' if hit else 'NO MATCHING RIVER END'}")
+    return paths
+
+
+def build_rivers_hydro(paths, lon, lat, nbrs, is_water, elev, rain, in_region, land_ids, e_lon, e_lat, e_elev, through_lakes=()):
+    """Drainage-network rivers.
+
+    1. Burn the real river lines into the elevation: each land tile is lowered by up to
+       BURN[size] metres, fading with distance from the nearest river line, so real
+       channels become valleys and the cheapest hex path hugs the real course.
+    2. Priority-flood from the sea (Barnes et al. 2014): every land tile gets one
+       downstream neighbour and drains to the sea; pits are filled implicitly. The result
+       is a tree: no loops, no dead ends, every river reaches the coast.
+    3. Accumulate real annual rainfall downstream; links whose flow passes a threshold
+       become rivers, sized by flow."""
+    import heapq
+    xyz = lonlat_to_xyz(lon, lat)
+    deg = math.radians(1.0)                      # chord length of 1 degree on the unit sphere
+    SIGMA = 0.13 * deg                           # ~half a tile: centres on the line get full burn
+    BURN = lambda rank: 3000.0 if rank <= 6 else 2000.0 if rank <= 10 else 1200.0
+    # Every tile a river line passes through (its nearest-tile cells form a connected chain)
+    # is burned at least 70% deep, so a channel never has gaps; the remaining 30% rewards
+    # tiles whose centre lies close to the line, so flow takes the centred hex path.
+    land_arr = np.array(sorted(land_ids)); ltree = cKDTree(xyz[land_arr])
+    # Riverbed elevation: sample the elevation grid along each line, orient the line so it
+    # runs downhill, then force it to never rise downstream (running minimum). A tile on a
+    # river gets e = bed - BURN, so water on a river always continues down that river and
+    # never climbs into a neighbouring river's headwaters. No line-to-line chaining needed.
+    etree = cKDTree(lonlat_to_xyz(e_lon, e_lat))
+    bed = np.full(len(lon), np.inf); burn = np.zeros(len(lon)); flipped = 0; ends = []
+    lines_at = {}                               # tile -> ids of the river lines through it
+    # orient each line downhill; a flat one (a lake centreline: Timiskaming) has no slope to
+    # go by, so it runs toward the end where another, sloped line begins (the Ottawa River at
+    # the lake's south end). Left the wrong way, its end was bridged over North Bay to the
+    # French River and Lake Huron drained into the Ottawa.
+    prep = []
+    for lid, (coords, rank) in enumerate(paths):
+        dp = np.array(densify(coords, 0.02))
+        if len(dp) < 2: prep.append(None); continue
+        pxyz = lonlat_to_xyz(dp[:, 0], dp[:, 1])
+        _, ei = etree.query(pxyz)
+        z = np.maximum(e_elev[ei], 0.0)
+        m = max(1, len(z) // 10)
+        za, zb_ = np.median(z[:m]), np.median(z[-m:])
+        flat = id(coords) in CENTERLINES           # a lake's bottom gives it a false slope
+        if za < zb_ - 5:
+            dp, pxyz, z = dp[::-1], pxyz[::-1], z[::-1]; flipped += 1
+        prep.append([dp, pxyz, z, flat])
+    starts = {}
+    for q in prep:
+        if q is not None and not q[3]: starts.setdefault((round(q[0][0][0], 1), round(q[0][0][1], 1)), True)
+    def begins_here(pt):
+        return any((round(pt[0], 1) + dx, round(pt[1], 1) + dy) in starts for dx in (-0.1, 0, 0.1) for dy in (-0.1, 0, 0.1))
+    for q in prep:
+        if q is None or not q[3]: continue
+        if begins_here(q[0][0]) and not begins_here(q[0][-1]):      # downstream end is the first point: flip
+            q[0], q[1], q[2] = q[0][::-1], q[1][::-1], q[2][::-1]; flipped += 1
+    for lid, (coords, rank) in enumerate(paths):
+        if prep[lid] is None: continue
+        dp, pxyz, z, _ = prep[lid]
+        z = np.minimum.accumulate(z)
+        dist_c, k = ltree.query(pxyz)
+        own, last = set(), None
+        for dc, ki, zb in zip(dist_c, k, z):
+            if dc > 0.25 * deg: continue           # line point out at sea / off the land grid
+            t = land_arr[ki]
+            if zb < bed[t]: bed[t] = zb
+            burn[t] = max(burn[t], BURN(rank)); own.add(t); last = t
+            lines_at.setdefault(t, set()).add(lid)
+        if last is not None: ends.append((last, own, rank, lid))
+    # Natural Earth lines have gaps (the Elbe stops at Hamburg and breaks near Magdeburg).
+    # Join each line's downstream end to the sea or to a lower river: cheapest path over
+    # the terrain, at most 12 tiles, burned at the end's bed level. Lowest ends first, so
+    # later bridges can land on earlier ones.
+    # A line only counts as joined when what it touches already reaches the sea: the Amazon
+    # line stops 250 km short and touches the Jari, whose own end touches the Amazon.
+    landset = set(int(t) for t in land_ids); bridged = 0; reached = set()
+    for t0, own, rank, lid in sorted(ends, key=lambda x: bed[x[0]]):
+        z0 = bed[t0]
+        def is_target(u, slack=1):
+            return is_water[u] or (u not in own and np.isfinite(bed[u]) and bed[u] <= z0 + slack and bool(lines_at.get(u, set()) & reached))
+        # right next to a river that reaches the sea, the end is joined even if that river's
+        # sampled bed is a little higher (terrain, not water level: the Ottawa below Timiskaming)
+        touch = [u for u in nbrs[t0] if is_target(u, 50)]
+        if touch:
+            for u in touch:
+                if not is_water[u]: lines_at.setdefault(u, set()).add(lid)
+            reached.add(lid); continue
+        dist_, prev, pq_, hit = {t0: 0.0}, {}, [(0.0, 0, t0)], None
+        while pq_:
+            d0, n0, u = heapq.heappop(pq_)
+            if d0 > dist_.get(u, 1e18) or n0 > 12: continue
+            if u != t0 and is_target(u): hit = u; break
+            for v in nbrs[u]:
+                if not (v in landset or is_water[v]): continue
+                dv = d0 + 1.0 + max(0.0, (elev[v] if not is_water[v] else 0) - z0) / 25.0
+                if dv < dist_.get(v, 1e18):
+                    dist_[v] = dv; prev[v] = u; heapq.heappush(pq_, (dv, n0 + 1, v))
+        if hit is None: continue
+        u = prev.get(hit)
+        while u is not None and u != t0:
+            if not is_water[u]:
+                bed[u] = min(bed[u], z0); burn[u] = max(burn[u], BURN(rank))
+                lines_at.setdefault(u, set()).add(lid)
+            u = prev.get(u)
+        if not is_water[hit]: lines_at.setdefault(hit, set()).add(lid)
+        if os.environ.get("BRIDGE_DEBUG"):
+            x0, x1, y0, y1 = map(float, os.environ["BRIDGE_DEBUG"].split(","))
+            if x0 <= lon[t0] <= x1 and y0 <= lat[t0] <= y1:
+                print(f"    bridge line {lid} rank {rank} from {lon[t0]:.2f},{lat[t0]:.2f} bed {z0:.0f} to {lon[hit]:.2f},{lat[hit]:.2f} water {bool(is_water[hit])} lines {lines_at.get(hit)}")
+        bridged += 1; reached.add(lid)
+    print(f"  bridged {bridged} of {len(ends)} line ends to the sea or a lower river")
+    on_line = np.isfinite(bed)
+    print(f"  reoriented {flipped} of {len(paths)} river lines to run downhill; {int(on_line.sum())} river tiles")
+    e = np.where(on_line, np.where(on_line, bed, 0) - burn, elev)
+
+    if os.environ.get("RIVER_PROBE"):
+        pts = [tuple(map(float, q.split(":"))) for q in os.environ["RIVER_PROBE"].split(";")]
+        for (a0, b0), (a1, b1) in zip(pts, pts[1:]):
+            for f_ in np.linspace(0, 1, 12):
+                lo_, la_ = a0 + (a1 - a0) * f_, b0 + (b1 - b0) * f_
+                d_, k_ = ltree.query(lonlat_to_xyz(np.array([lo_]), np.array([la_]))[0]); t_ = land_arr[k_]
+                wn = sum(1 for u in nbrs[t_] if is_water[u])
+                print(f"      probe {lo_:6.2f},{la_:5.2f} -> tile {lon[t_]:6.2f},{lat[t_]:5.2f} elev {elev[t_]:5.0f} e {e[t_]:7.0f} water_nbrs {wn}")
+    # priority flood from every sea tile (and closed-basin lake) that touches the region's
+    # land. Lakes on a river's course (Poyang, Tonle Sap, the Great Lakes) are flooded like
+    # land at their surface height, so water passes through them to the real mouth.
+    land = set(int(t) for t in land_ids)
+    lakes_thru = set(int(t) for t in through_lakes)
+    node = land | lakes_thru
+    # ...but not at their surface height: rivers are burned far below the terrain, so a lake at
+    # its real level was easier to reach over a burned headwater (Lake Ontario "drained" up the
+    # Genesee into the Allegheny). Each lake is flat at the level of the deepest river channel
+    # touching it, normally its outlet (the biggest river); not lower, or a lake would join
+    # every basin around it (Williston Lake pulling the upper Columbia into the Mackenzie).
+    seen_l = set(); lake_comps = []
+    for t0 in lakes_thru:
+        if t0 in seen_l: continue
+        comp, stack = [], [t0]; seen_l.add(t0)
+        while stack:
+            t = stack.pop(); comp.append(t)
+            for u in nbrs[t]:
+                u = int(u)
+                if u in lakes_thru and u not in seen_l: seen_l.add(u); stack.append(u)
+        lake_comps.append(comp)
+        rim = [e[int(u)] for t in comp for u in nbrs[t] if int(u) not in lakes_thru and on_line[int(u)]]
+        if rim:
+            lvl = min(rim)
+            for t in comp: e[t] = min(e[t], lvl)
+    # lakes with a known outlet: entered only through land tiles within ~50 km of it
+    lake_entry = {}                                    # lake tile -> allowed entry tiles
+    for name_, (olo, ola) in LAKE_OUTLETS.items():
+        q = lonlat_to_xyz(np.array([olo]), np.array([ola]))[0]
+        best_c, best_d = None, 1e9
+        for comp in lake_comps:
+            d = float(np.min(np.linalg.norm(xyz[comp] - q, axis=1)))
+            if d < best_d: best_c, best_d = comp, d
+        if best_c is None or best_d > math.radians(1.0): print(f"  lake outlet {name_}: no lake nearby"); continue
+        near = set(int(t) for t in np.nonzero(np.linalg.norm(xyz - q, axis=1) < math.radians(0.45))[0]) - lakes_thru
+        for t in best_c: lake_entry[t] = near
+    # Two channels that touch without sharing a line (headwaters of neighbouring basins)
+    # are not connected: crossing between them costs the real terrain height.
+    receiver, order, done, best, pq = {}, [], set(), {}, []
+    for t in node:
+        for u in nbrs[t]:
+            if is_water[u] and u not in node and u not in best:
+                best[u] = -1e9; heapq.heappush(pq, (-1e9, u, -1))
+    while pq:
+        level, t, frm = heapq.heappop(pq)
+        if t in done or level > best.get(t, 1e18): continue
+        done.add(t)
+        if t in node:
+            receiver[t] = frm; order.append(t)
+        lt = lines_at.get(t)
+        for u in nbrs[t]:
+            if u not in node or u in done: continue
+            lu = lines_at.get(u)
+            eu = e[u] if not (lt and lu and not (lt & lu)) else elev[u]
+            if u in lake_entry and t not in lakes_thru and t not in lake_entry[u]:
+                eu = elev[u] + 1e5                     # not this lake's outlet
+            lv = max(eu, level)
+            if lv < best.get(u, 1e18):
+                best[u] = lv; heapq.heappush(pq, (lv, u, t))
+
+    # flow accumulation: process from the last-reached (upstream) to the first (coast)
+    # runoff, not rainfall: in drylands nearly all rain evaporates (Sahara wadis are dry),
+    # so a tile under 150 mm adds nothing, ramping to all of it at 400 mm and above.
+    # Rivers that cross deserts (Nile, Niger, Colorado) still carry what they bring.
+    def runoff(r):
+        r = float(r)
+        return r if r >= 400 else r * max(0.0, (r - 150.0) / 250.0)
+    acc = {t: runoff(rain[t]) for t in node}
+    up = {t: 0 for t in node}
+    # channel losses: off the real river lines, water crossing dry land soaks in and evaporates
+    # (up to 25% per tile under 150 mm, none from 250 mm), so mountain runoff ends in wadis and
+    # chotts instead of carving an invented river to the coast (Aures -> Gulf of Gabes)
+    def keep(t):
+        if burn[t] > 600: return 1.0
+        r = float(rain[t])
+        return 1.0 if r >= 250 else 0.75 + 0.25 * max(0.0, (r - 150.0) / 100.0)
+    for t in reversed(order):
+        r = receiver[t]
+        if r in acc:
+            acc[r] += acc[t] * keep(t); up[r] = max(up[r], up[t] + 1)
+
+    # thresholds in "mm x tiles" (a tile is ~600 km2): Mondego ~ 1e4, Tejo/Douro ~ 1e5
+    def size(f):
+        if f >= 400000: return "HugeRiver"
+        if f >= 25000: return "LargeRiver"
+        if f >= 6000: return "River"
+        return "Creek"
+    MIN_FLOW, MIN_FLOW_ON_REAL_RIVER = 9000, 2500
+    edges, dist = {}, np.zeros(len(lon), np.int32)
+    for t in order:
+        if t in lakes_thru: continue                # no river inside a lake; its outlet carries the flow
+        f = acc[t]
+        on_real = burn[t] > 600
+        if f < MIN_FLOW and not (on_real and f >= MIN_FLOW_ON_REAL_RIVER):
+            continue
+        r = receiver[t]
+        edges[(min(t, r), max(t, r))] = size(f)
+        dist[t] = min(255, up[t] + 1)
+    print(f"  drainage: {len(order)} land tiles routed, {len(edges)} river links")
+    tt = cKDTree(xyz[list(land)]); landl = list(land)
+    for town, lo, la in REGION["checks"]:
+        _, k = tt.query(lonlat_to_xyz(np.array([lo]), np.array([la]))[0]); t = landl[k]; path = []
+        # snap to the biggest river within two tile rings of the town
+        ring = {t} | {u for v in nbrs[t] for u in [v] + list(nbrs[v]) if u in land}
+        t = max(ring, key=lambda u: acc.get(u, 0)); k = landl.index(t)
+        while t in receiver and len(path) < 400:
+            path.append(f"{lon[t]:.1f},{lat[t]:.1f}"); t = receiver[t]
+        print(f"   {town}: {len(path)} tiles to sea, mouth near {path[-1]} (flow {acc[landl[k]]:.0f})")
+        if os.environ.get("RIVER_DEBUG") and any(town.startswith(x) for x in os.environ["RIVER_DEBUG"].split(",")):
+            t = landl[k]; n_ = 0
+            while t in receiver and n_ < 400:
+                ls = sorted(lines_at.get(t, ()))
+                print(f"      {lon[t]:6.2f},{lat[t]:5.2f} elev {elev[t]:6.0f} burn {burn[t]:7.0f} e {e[t]:8.0f} lines " +
+                      " ".join(f"{l}(r{paths[l][1]} {paths[l][0][0][0]:.2f},{paths[l][0][0][1]:.2f})" for l in ls))
+                t = receiver[t]; n_ += 1
+    return edges, dist
+
+
+CENTERLINES = set()     # id() of the coordinate lists that are Natural Earth lake centrelines
+
+
+def load_river_paths(files, region):
+    out = []
+    for f in files:
+        for feat in json.load(open(f))["features"]:
+            g, rank = feat["geometry"], feat["properties"].get("scalerank") or 12
+            if not g: continue
+            if rank > 11: continue
+            # canals are not rivers (Erie Canal along Lake Ontario, Suez, Panama, Welland)
+            p_ = feat["properties"]
+            if "canal" in str(p_.get("name") or "").lower() or p_.get("featurecla") == "Canal": continue
+            lines = [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]
+            for line in lines:
+                if any(region["lon"][0] <= x <= region["lon"][1] and region["lat"][0] <= y <= region["lat"][1] for x, y, *_ in line):
+                    pts = [(x, y) for x, y, *_ in line]
+                    if "Centerline" in str(p_.get("featurecla") or ""): CENTERLINES.add(id(pts))
+                    out.append((pts, rank))
+    return out
+
+
+def load_defs(path):
+    out = {}
+    with open(path) as f:
+        for row in csv.DictReader(f):
+            out[(row["kind"], row["defName"])] = int(row["shortHash"])
+    return out
+
+
+def load_etopo(paths):
+    parts = []
+    for path in paths:
+        if path.suffix == ".nc":                 # ERDDAP netCDF grid (lat, lon) -> rows of lat, lon, elev
+            cache = path.with_suffix(".npy")
+            if not cache.exists():
+                from scipy.io import netcdf_file
+                nc = netcdf_file(path, mmap=False); v = nc.variables
+                la, lo = np.meshgrid(v["latitude"].data.astype(np.float32), v["longitude"].data.astype(np.float32), indexing="ij")
+                np.save(cache, np.column_stack([la.ravel(), lo.ravel(), v["altitude"].data.astype(np.float32).ravel()]))
+            parts.append(np.load(cache)); continue
+        cache = path.with_suffix(".npy")
+        if cache.exists() and cache.stat().st_mtime > path.stat().st_mtime:
+            parts.append(np.load(cache))
+        else:
+            a = np.loadtxt(path, delimiter=",", skiprows=2, dtype=np.float32)
+            np.save(cache, a); parts.append(a)
+    a = np.concatenate(parts)
+    return a[:, 1].astype(float), a[:, 0].astype(float), a[:, 2].astype(float)  # lon, lat, elevation m
+
+
+def land_lake_masks(lon, lat, region):
+    """Natural Earth land / lake membership for each point (elevation <= 0 is not 'sea':
+    Dutch polders and the Caspian lowlands are below sea level)."""
+    import shapely
+    from shapely.geometry import box, shape
+    bb = box(region["lon"][0] - 1, region["lat"][0] - 1, region["lon"][1] + 1, region["lat"][1] + 1)
+    def geom(file, min_area=0.0):
+        gs = []
+        for f in json.load(open(file))["features"]:
+            if f["properties"].get("featurecla") == "Reservoir": continue   # dammed rivers stay rivers
+            g = shape(f["geometry"])
+            if g.intersects(bb) and g.area >= min_area: gs.append(g.intersection(bb))
+        u = shapely.union_all(gs) if gs else shapely.Polygon()
+        shapely.prepare(u); return u
+    land = geom(ROOT / "data/ne_10m_land.geojson")
+    if region["lat"][0] < -60:                   # Antarctic ice shelves: floating, but land ice to a colonist
+        land = shapely.union(land, geom(ROOT / "data/ne_10m_antarctic_ice_shelves_polys.geojson")); shapely.prepare(land)
+    lakes = shapely.union_all([geom(ROOT / "data" / f, 0.02) for f in region.get("lakes", ["ne_10m_lakes.geojson"])])   # only lakes big enough to matter at tile scale
+    shapely.prepare(lakes)
+    is_land = shapely.contains_xy(land, lon, lat)
+    is_lake = shapely.contains_xy(lakes, lon, lat)
+    return is_land & ~is_lake, is_lake
+
+
+def fix_connectivity(kind, reg_ids, groups, nbrs, elon, elat, e_land, frac_land, frac_lake, region, tlon=None, tlat=None):
+    """Tiles are ~30 km across, so a half-land threshold breaks narrow islands (Crete) and
+    seals narrow straits (Bosporus, Dardanelles, Kerch). Repair both:
+      - every real island / landmass stays one connected piece: tile pieces of the same
+        Natural Earth polygon are joined through the tiles that hold most of its land;
+        an island big enough to matter but with no tile gets its best one;
+      - every sea pocket joins the open ocean through the wettest short path; tiny
+        pockets with no short way out become land instead."""
+    import heapq, shapely
+    from shapely.geometry import box, shape
+    loc = {int(t): k for k, t in enumerate(reg_ids)}
+    cells_per_tile = np.median([len(g) for g in groups if len(g)])
+    tile_of_cell = np.empty(len(elon), np.int64)
+    for k, g in enumerate(groups): tile_of_cell[g] = k
+    nb = lambda k: [loc[u] for u in nbrs[int(reg_ids[k])] if u in loc]
+
+    def components(members):
+        members, seen, comps = set(members), set(), []
+        for m in members:
+            if m in seen: continue
+            stack, comp = [m], []
+            seen.add(m)
+            while stack:
+                a = stack.pop(); comp.append(a)
+                for b in nb(a):
+                    if b in members and b not in seen: seen.add(b); stack.append(b)
+            comps.append(comp)
+        return comps
+
+    def cheapest_path(src, dst, cost, allowed, max_len, step=lambda b: 1):
+        dist, prev, pq = {a: 0.0 for a in src}, {}, [(0.0, 0, a) for a in src]
+        heapq.heapify(pq)
+        while pq:
+            d, n, a = heapq.heappop(pq)
+            if d > dist.get(a, 1e18): continue
+            if a in dst:
+                path = []
+                while a not in src: path.append(a); a = prev[a]
+                return path, d
+            if n >= max_len: continue
+            for b in nb(a):
+                if not allowed(b): continue
+                nd = d + cost(b)
+                if nd < dist.get(b, 1e18): dist[b] = nd; prev[b] = a; heapq.heappush(pq, (nd, n + step(b), b))
+        return None, None
+
+    # --- land: keep each island in one piece
+    bb = box(region["lon"][0], region["lat"][0], region["lon"][1], region["lat"][1])
+    polys = []
+    for f in json.load(open(ROOT / "data/ne_10m_land.geojson"))["features"]:
+        g = shape(f["geometry"])
+        for p in (g.geoms if g.geom_type == "MultiPolygon" else [g]):
+            if p.intersects(bb): polys.append(p)
+    added = joined = grown = 0; tiny = []; owner = {}; pid = 0
+    land_cells = np.nonzero(e_land)[0]
+    min_deg2 = 0.04 * cells_per_tile * float(np.median(np.abs(np.diff(np.unique(elat[:20000]))))) ** 2
+    for p in polys:
+        if p.area < min_deg2: tiny.append(p); continue
+        x0, y0, x1, y1 = p.bounds
+        sel = land_cells[(elon[land_cells] >= x0) & (elon[land_cells] <= x1) & (elat[land_cells] >= y0) & (elat[land_cells] <= y1)]
+        if len(sel) == 0: tiny.append(p); continue
+        sel = sel[shapely.contains_xy(p, elon[sel], elat[sel])]
+        if len(sel) == 0: tiny.append(p); continue
+        ks, cnt = np.unique(tile_of_cell[sel], return_counts=True)
+        share = {int(a): c / max(1, len(groups[a])) for a, c in zip(ks, cnt)}
+        if sum(share.values()) >= 2.0:                            # landmasses only, not islets
+            for a, v in share.items():
+                if v > owner.get(a, (-1, 0.0))[1] and v >= 0.6 * frac_land[a]: owner[a] = (pid, v)
+        pid += 1
+        # an island of ~0.12 tile (~100 km2: Grenada, St Kitts, Tobago) still gets a tile;
+        # measured against its own tiles, since cells per tile grow toward the poles
+        if sum(share.values()) < 0.12: tiny.append(p); continue
+        mine = [a for a in share if kind[a] == 1]
+        if not mine:
+            best = max(share, key=share.get); kind[best] = 1; added += 1; continue
+        comps = sorted(components(mine), key=len, reverse=True)
+        main = set(comps[0])
+        for comp in comps[1:]:
+            path, _ = cheapest_path(set(comp), main, lambda b: 1.05 - share.get(b, 0.0),
+                                    lambda b: b in share and kind[b] != 2, 8)
+            if path is None: continue
+            for a in path: kind[a] = 1
+            main |= set(comp) | set(path); joined += 1
+        # a narrow island (Long Island, Crete) loses most of its tiles to the half-land
+        # threshold: give it as many tiles as its land adds up to, best-covered first
+        target = int(round(sum(share.values())))
+        if target < 80:
+            have_n = sum(1 for a in share if kind[a] == 1)
+            while have_n < target:
+                cand = [b for a in main for b in nb(a) if b in share and kind[b] == 0 and share[b] >= 0.2]
+                if not cand: break
+                b = max(cand, key=share.get); kind[b] = 1; main.add(b); have_n += 1; grown += 1
+
+    # --- keep separate landmasses separate: a strait narrower than a tile (Johnstone Strait
+    # behind Vancouver Island, Messina, the Danish belts) leaves land tiles of two different
+    # Natural Earth polygons touching. Turn the wetter tile of each touching pair into sea,
+    # never a landmass's last tile.
+    def own(a): return owner[a][0] if a in owner and kind[a] == 1 else None
+    count_of = {}
+    for a in range(len(kind)):
+        o = own(a)
+        if o is not None: count_of[o] = count_of.get(o, 0) + 1
+    split = 0
+    for a in range(len(kind)):
+        oa = own(a)
+        if oa is None: continue
+        for b in nb(a):
+            ob = own(b)
+            if ob is None or ob == oa or kind[a] != 1: continue
+            c = a if frac_land[a] < frac_land[b] else b
+            oc = own(c)
+            if count_of.get(oc, 0) <= 1 or frac_land[c] >= 0.8:
+                c = b if c == a else a; oc = own(c)
+                if count_of.get(oc, 0) <= 1 or frac_land[c] >= 0.8: continue
+            kind[c] = 0; count_of[oc] -= 1; split += 1
+    # a mostly-water tile whose land is split between several small pieces has no dominant
+    # owner, so the rule above never sees it; when it sits between two different landmasses
+    # it is a strait too (Muhu tile joining Saaremaa to the Estonian mainland)
+    for a in range(len(kind)):
+        if kind[a] != 1 or own(a) is not None or frac_land[a] >= 0.5: continue
+        sides = {own(b) for b in nb(a)} - {None}
+        if len([o for o in sides if count_of.get(o, 0) >= 2]) >= 2: kind[a] = 0; split += 1
+    print(f"  straits: {split} tiles turned to sea between touching landmasses")
+    if os.environ.get("STRAIT_PROBE"):      # "lon0,lon1,lat0,lat1": owner, land share and kind of each tile
+        x0, x1, y0, y1 = map(float, os.environ["STRAIT_PROBE"].split(","))
+        for a in range(len(kind)):
+            g = groups[a]
+            if len(g) and x0 <= elon[g].mean() <= x1 and y0 <= elat[g].mean() <= y1:
+                print(f"    probe {elon[g].mean():6.2f},{elat[g].mean():6.2f} kind {kind[a]} land {frac_land[a]:.2f} owner {owner.get(a)} n_owner {count_of.get(owner.get(a, (None,))[0])}")
+
+    # --- remote atolls (Maldives, Pacific): islands too small for any tile, but the only land
+    # for hundreds of km. Sum their area per tile; a tile with >= ~15 km2 of island and no
+    # land within 5 tiles becomes land, largest first.
+    remote = 0
+    if tiny and tlon is not None:
+        ttree = cKDTree(lonlat_to_xyz(np.asarray(tlon), np.asarray(tlat)))
+        pts = [q.representative_point() for q in tiny]
+        _, kk = ttree.query(lonlat_to_xyz(np.array([q.x for q in pts]), np.array([q.y for q in pts])))
+        area = {}
+        for k_, q in zip(kk, tiny): area[int(k_)] = area.get(int(k_), 0.0) + q.area
+        for k_, a_ in sorted(area.items(), key=lambda x: -x[1]):
+            if a_ < 1.2e-3 or kind[k_] != 0: continue          # >= ~15 km2 of island
+            ring, near = {k_}, False
+            for _ in range(5):                                  # one tile per atoll group, not per islet
+                ring = ring | {b for a in ring for b in nb(a)}
+            if any(kind[b] == 1 for b in ring): continue
+            kind[k_] = 1; remote += 1
+    print(f"  remote atolls: {remote} tiles")
+
+    # --- sea: every pocket reaches the open ocean
+    sea = [k for k in range(len(kind)) if kind[k] == 0]
+    border = set(k for k in sea if len(nb(k)) < len(nbrs[int(reg_ids[k])]))   # touches the outside ocean
+    comps = components(sea)
+    open_sea = set()
+    for c in comps:
+        if border & set(c): open_sea |= set(c)
+    if not border and comps: open_sea |= set(max(comps, key=len))   # the whole planet: the world ocean
+    opened = filled = 0
+    # crossing existing sea is nearly free and does not count toward the length cap,
+    # so Black Sea -> Bosporus -> Marmara -> Dardanelles -> Aegean is found in one go
+    wet = lambda b: 0.02 if kind[b] == 0 else 1.05 - (1.0 - frac_land[b] - frac_lake[b])
+    for c in sorted((c for c in comps if not (set(c) & open_sea)), key=len, reverse=True):
+        path, cost = cheapest_path(set(c), open_sea, wet, lambda b: kind[b] != 2, 5, step=lambda b: 0 if kind[b] == 0 else 1)
+        cuts = 0 if path is None else sum(1 for a in path if kind[a] != 0)
+        # big seas (Black Sea, Azov) get their strait; a small enclosed water (Long Island
+        # Sound at tile scale) stays enclosed rather than cutting an island in two
+        # ...unless the way out only crosses coastal tiles that are partly water anyway (Strait of
+        # Tiran for the Gulf of Aqaba, Rigolet narrows for Lake Melville)
+        shore_cut = path is not None and all(frac_land[x] < 0.85 for x in path if kind[x] != 0)
+        if path is not None and (cuts == 0 or len(c) >= 10 or (len(c) < 3 and cost <= 1.6) or shore_cut):
+            for a in path: kind[a] = 0
+            open_sea |= set(c) | set(path); opened += 1
+            if cuts: print(f"  sea pocket of {len(c)} tiles near {np.mean(elon[groups[c[0]]]):.1f},{np.mean(elat[groups[c[0]]]):.1f} opened, cutting {cuts} land tiles")
+        elif len(c) < 3 and path is not None:
+            for a in c: kind[a] = 1
+            filled += 1
+        else:
+            if os.environ.get("POCKET_DEBUG") and path is not None:
+                lf = [round(float(frac_land[x]), 2) for x in path if kind[x] != 0]
+                print(f"  closed pocket {len(c)} tiles near {np.mean(elon[groups[c[0]]]):.1f},{np.mean(elat[groups[c[0]]]):.1f}: cuts {cuts} cost {cost:.2f} land {lf}")
+            open_sea |= set(c)                                          # a real inland sea (Caspian)
+    print(f"connectivity: {added} islands given a tile, {joined} island pieces joined, {grown} tiles added to narrow islands, "
+          f"{opened} sea pockets opened to the ocean, {filled} tiny pockets filled")
+    return kind
+
+
+def sample_raster(path, lon, lat):
+    """Nearest-pixel sample; nodata filled from the nearest valid pixel (coasts)."""
+    with rasterio.open(path) as src:
+        band = src.read(1).astype(float)
+        nod = src.nodata
+        valid = ~np.isnan(band) if nod is None else (band != nod) & ~np.isnan(band)
+        inv = ~src.transform
+        cols, rows = inv * (np.asarray(lon), np.asarray(lat))
+        rows, cols = np.floor(rows).astype(int), np.floor(cols).astype(int)
+        rows, cols = np.clip(rows, 0, band.shape[0] - 1), np.clip(cols, 0, band.shape[1] - 1)
+        vals = band[rows, cols]
+        bad = ~valid[rows, cols]
+        if bad.any():
+            vr, vc = np.nonzero(valid)
+            tree = cKDTree(np.column_stack([vr, vc]))
+            _, k = tree.query(np.column_stack([rows[bad], cols[bad]]))
+            vals[bad] = band[vr[k], vc[k]]
+        return vals
+
+
+KOPPEN = ["", "Af", "Am", "Aw", "BWh", "BWk", "BSh", "BSk", "Csa", "Csb", "Csc", "Cwa", "Cwb", "Cwc", "Cfa", "Cfb", "Cfc",
+          "Dsa", "Dsb", "Dsc", "Dsd", "Dwa", "Dwb", "Dwc", "Dwd", "Dfa", "Dfb", "Dfc", "Dfd", "ET", "EF"]
+
+
+def koppen_at(lon, lat, region):
+    """Koppen-Geiger class index (Beck et al. 2023, 1991-2020, 1 km) at each point; 0 = sea."""
+    from rasterio.windows import from_bounds
+    with rasterio.open(ROOT / "data/koppen/koppen_geiger_0p00833333.tif") as src:
+        b = src.bounds
+        win = from_bounds(max(b.left, region["lon"][0] - 1), max(b.bottom, region["lat"][0] - 1), min(b.right, region["lon"][1] + 1), min(b.top, region["lat"][1] + 1),
+                          src.transform).round_offsets().round_lengths()
+        band = src.read(1, window=win)
+        inv = ~src.window_transform(win)
+    cols, rows = inv * (np.asarray(lon), np.asarray(lat))
+    rows = np.clip(np.floor(rows).astype(int), 0, band.shape[0] - 1)
+    cols = np.clip(np.floor(cols).astype(int), 0, band.shape[1] - 1)
+    return band[rows, cols]
+
+
+# GLWD v2 vegetated wetland classes: marsh, swamp forest, floodplain, peatland, delta,
+# saltmarsh (8-19, 22-31). Left out: open water (1-7, already lakes and rivers), ephemeral
+# wetlands (20-21) and salt pans (32), which are dry most of the year, and rice paddies (33).
+WETLAND_VEG = np.zeros(256, bool); WETLAND_VEG[8:20] = True; WETLAND_VEG[22:32] = True
+PEAT_BOREAL = (22, 23)
+
+
+def wetland_at(lon, lat, region):
+    """Vegetated-wetland cover (0..1) at each point (Lehner et al. 2025), and either the flooded
+    share of it (global summary) or the dominant GLWD class (regional crop)."""
+    z = np.load(ROOT / f"data/glwd/{region['glwd']}.npz")
+    a, b_, c, d, e, f = z["transform"]
+    cols = np.floor((np.asarray(lon) - c) / a).astype(int); rows = np.floor((np.asarray(lat) - f) / e).astype(int)
+    if "veg_pct" in z:                           # global summary (tools/aggregate_glwd.py): already vegetated-only
+        v = z["veg_pct"]
+        inside = (rows >= 0) & (rows < v.shape[0]) & (cols >= 0) & (cols < v.shape[1])
+        r_, c2 = np.clip(rows, 0, v.shape[0] - 1), np.clip(cols, 0, v.shape[1] - 1)
+        fl = z["flood_pct"] if "flood_pct" in z else v
+        return np.where(inside, v[r_, c2] / 100.0, 0.0), np.where(inside, fl[r_, c2] / 100.0, 0.0)
+    pct, cls = z["area_pct"], z["main_class"]
+    inside = (rows >= 0) & (rows < pct.shape[0]) & (cols >= 0) & (cols < pct.shape[1])   # crop ends at 72.5 N
+    rows = np.clip(rows, 0, pct.shape[0] - 1); cols = np.clip(cols, 0, pct.shape[1] - 1)
+    c_ = np.where(inside, cls[rows, cols], 0)
+    return np.where(WETLAND_VEG[c_], pct[rows, cols] / 100.0, 0.0), c_
+
+
+def seaice_frequency(lon, lat, folder="seaice"):
+    """Share of Septembers 1991-2020 (the yearly minimum) in which each point lay inside
+    the NSIDC sea-ice extent (G02135 v4, >= 15% concentration). >= 0.5 means perennial ice."""
+    import shapefile, shapely, pyproj
+    from shapely.geometry import shape
+    years = sorted((ROOT / "data" / folder).glob("[12][0-9][0-9][0-9]"))
+    wkt = next(years[0].glob("*.prj")).read_text()
+    x, y = pyproj.Transformer.from_crs("EPSG:4326", pyproj.CRS.from_wkt(wkt), always_xy=True).transform(np.asarray(lon), np.asarray(lat))
+    hits = np.zeros(len(x))
+    for yd in years:
+        r = shapefile.Reader(str(next(yd.glob("*.shp"))))
+        g = shapely.union_all([shape(sh.__geo_interface__) for sh in r.shapes()])
+        hits += shapely.contains_xy(g, x, y)
+    return hits / max(1, len(years))
+
+
+def ecoregion_at(lon, lat, region, res=None):
+    """RESOLVE Ecoregions 2017 id at each point (0 = none), via a raster of the region."""
+    import shapefile
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    res = res or region.get("eco_res", 0.02)
+    x0, x1, y0, y1 = region["lon"][0] - 1, region["lon"][1] + 1, region["lat"][0] - 1, region["lat"][1] + 1
+    cache = ROOT / f"data/ecoregions/raster_{x0}_{x1}_{y0}_{y1}_{res}.npy"
+    tr = from_origin(x0, y1, res, res)
+    w, h = int(round((x1 - x0) / res)), int(round((y1 - y0) / res))
+    if cache.exists():
+        grid = np.load(cache)
+    else:
+        r = shapefile.Reader(str(ROOT / "data/ecoregions/Ecoregions2017.shp"), encoding="latin-1")
+        shapes = []
+        for i, rec in enumerate(r.iterRecords(fields=["ECO_ID"])):
+            sh = r.shape(i)
+            bx0, by0, bx1, by1 = sh.bbox
+            if bx1 < x0 or bx0 > x1 or by1 < y0 or by0 > y1: continue
+            shapes.append((sh.__geo_interface__, int(rec["ECO_ID"]) if rec["ECO_ID"] else 9999))
+        grid = rasterize(shapes, out_shape=(h, w), transform=tr, fill=-1, dtype="int16")
+        np.save(cache, grid)
+    cols, rows = ~tr * (np.asarray(lon), np.asarray(lat))
+    rows = np.clip(np.floor(rows).astype(int), 0, h - 1); cols = np.clip(np.floor(cols).astype(int), 0, w - 1)
+    return grid[rows, cols]
+
+
+def eco_biome_nums():
+    """ECO_ID -> BIOME_NUM, from the shapefile's table."""
+    import shapefile
+    r = shapefile.Reader(str(ROOT / "data/ecoregions/Ecoregions2017.shp"), encoding="latin-1")
+    return {int(rec["ECO_ID"]): int(rec["BIOME_NUM"] or 0) for rec in r.iterRecords(fields=["ECO_ID", "BIOME_NUM"]) if rec["ECO_ID"] is not None}
+
+
+# Ecoregions whose name says more than their biome category
+ECO_OVERRIDE = {
+    661: "forest_steppe",   # East European forest steppe (filed under broadleaf forests)
+    731: "forest_steppe",   # Kazakh forest steppe
+    652: "grass",   # Central Anatolian steppe and woodlands
+    688: "AridShrubland", 695: "AridShrubland",   # Zagros / Elburz forest steppe
+    729: "Tundra",  # Faroe Islands boreal grasslands
+    711: "BorealForest",   # Iceland birch forest and alpine tundra: Koppen ET / the moor rule make the treeless part tundra
+    780: "BorealForest",   # Scandinavian montane birch forest and grasslands: birch woodland below the Koppen-ET tree line
+    739: "AridShrubland", 797: "AridShrubland", 803: "AridShrubland",   # Syrian xeric, Maghreb dry woodland, SE Iberian shrub
+    833: "xeric",   # North Saharan xeric steppe and woodland: shrub on the wetter coast, desert inland
+    745: "desert",  # Saharan halophytics: salt flats, not swamp
+    69: "desert", 70: "desert", 73: "desert",   # East African, Etosha, Makgadikgadi halophytics: salt pans
+    0: "IceSheet",  # Rock and Ice
+    # filed as grassland/savanna, but open woodland on the ground: longleaf pine flatwoods,
+    # oak savanna, pine barrens
+    399: "TemperateForest", 400: "TemperateForest", 403: "TemperateForest", 393: "TemperateForest",
+}
+
+
+def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
+    """Natural vegetation (RESOLVE ecoregion) -> RimWorld biome. Koppen still marks the
+    alpine zone (ET/EF) above the tree line, which ecoregions fold into mountain forest."""
+    k = KOPPEN[kg] if kg else ""
+    if k == "EF": return "IceSheet"
+    if k == "ET": return "Tundra"
+    if warm_q < 11.6 and cold_q > -1: return "Tundra"             # windswept oceanic moor
+    kind = ECO_OVERRIDE.get(eco)
+    if kind is None:
+        kind = {1: "TropicalRainforest", 2: "dry_tropical", 3: "TropicalRainforest", 4: "TemperateForest",
+                5: "TemperateForest", 6: "BorealForest", 7: "savanna", 8: "grass", 9: "TemperateSwamp",
+                10: "grass", 11: "Tundra", 12: "med", 13: "desert", 14: "TropicalSwamp"}.get(biome_num)
+    if kind is None: return None
+    if kind == "forest_steppe": return "RRP_Prairie" if have("RRP_Prairie") else "TemperateForest"
+    if kind == "grass":
+        if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"   # Kazakh, Lower Volga, Anatolia
+        return "RRP_Prairie" if have("RRP_Prairie") else "AridShrubland"               # forest steppe, Pontic black earth
+    if kind == "med":
+        return "AridShrubland" if rain < 520 and rain < 30.0 * (temp + 7.0) else "TemperateForest"
+    if kind == "desert":
+        if rain >= 250: return "AridShrubland"
+        if temp < 14: return "RRP_TemperateDesert" if have("RRP_TemperateDesert") else "Desert"
+        return "ExtremeDesert" if rain < 100 else "Desert"
+    if kind == "xeric":
+        # graded by rain so the coastal steppe fades through desert into the Sahara proper
+        if rain >= 200: return "AridShrubland"
+        return "Desert" if rain >= 90 else "ExtremeDesert"
+    if kind == "savanna": return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
+    if kind == "dry_tropical": return "RRP_Savanna" if have("RRP_Savanna") else "TropicalRainforest"
+    if kind == "TemperateSwamp" and not have("TemperateSwamp"): return "TemperateForest"
+    return kind
+
+
+COLD_BASE = {"BorealForest", "Tundra", "RRP_Permafrost", "IceSheet"}
+DRY_BASE = {"Desert", "ExtremeDesert", "RRP_TemperateDesert"}
+
+
+def refine_biome(name, temp, wet, eco, have, cold_q=0.0, rain=1000.0, flood=None):
+    """Overrides on top of the vegetation biome:
+    - wetlands (GLWD v2): a tile whose land is >= 25% vegetated wetland is a swamp -
+      Cold bog in boreal/tundra country (Karelia, Lapland mires, Flow Country is mild so
+      it stays temperate), Tropical swamp where it is hot, else Temperate swamp (Polesie,
+      Biebrza, Danube/Volga/Po deltas, Camargue, Donana);
+    - permafrost: tundra where the mean annual temperature is <= -4.5 C (Vorkuta, Polar
+      Urals, Novaya Zemlya), i.e. the continuous permafrost zone."""
+    if name in ("IceSheet",): return name
+    # drylands: seasonal floodplains (Tarim, Pilbara) are dry most of the year; only big
+    # marshes (Sudd, Okavango, the Mesopotamian marshes) stay swamp, and only standing water
+    # counts there: GLWD's seasonally saturated Tigris floodplain (Kut, Amarah) is farmland
+    if rain < 400 and flood is not None: wet = flood
+    if wet >= (0.6 if rain < 200 else 0.5 if rain < 400 else 0.25):
+        if cold_q >= 18 and have("TropicalSwamp"): return "TropicalSwamp"   # no cool season: truly tropical
+        if name in COLD_BASE and have("ColdBog"): return "ColdBog"
+        if have("TemperateSwamp"): return "TemperateSwamp"
+    # a dryland "flooded grassland" ecoregion without the standing water to show for it: the
+    # Tigris-Euphrates salt marsh ecoregion spans all of lower Iraq, Etosha and Makgadikgadi are pans
+    if name in ("TemperateSwamp", "TropicalSwamp") and rain < 400 and flood is not None:
+        return "Desert" if rain < 250 else "AridShrubland"
+    if name == "Tundra" and temp <= -4.5 and have("RRP_Permafrost"): return "RRP_Permafrost"
+    return name
+
+
+# Lakes with no outlet to the sea: rivers end in them. Every other lake is passed through.
+CLOSED_LAKES = {"Aral": (60.0, 45.0), "Balkhash": (75.0, 46.5), "Issyk-Kul": (77.3, 42.4), "Chad": (14.0, 13.0), "Great Salt Lake": (-112.5, 41.1),
+                "Titicaca/Poopo": (-69.4, -15.8), "Eyre": (137.3, -28.4), "Urmia": (45.4, 37.7), "Van": (42.9, 38.6), "Dead Sea": (35.5, 31.5),
+                "Turkana": (36.1, 3.6), "Qinghai": (100.2, 36.9), "Tuz": (33.4, 38.7), "Mar Chiquita": (-62.6, -30.7), "Uvs": (92.8, 50.3),
+                "Torrens": (137.9, -31.0), "Gairdner": (135.9, -31.6), "Sistan": (61.2, 31.0), "Ebi": (82.9, 44.9), "Lop Nur/Bosten": (86.9, 41.9),
+                "Pyramid/Walker": (-119.6, 40.0), "Abhe/Abaya": (37.8, 6.3), "Chew Bahir": (36.8, 4.7), "Etosha": (16.3, -18.8),
+                "Makgadikgadi": (25.6, -20.7), "Natron/Eyasi": (35.8, -2.3), "Rukwa": (32.4, -8.0), "Ulungur": (87.3, 47.2), "Khyargas": (93.3, 49.1),
+                "Har-Us": (92.3, 48.0), "Tengiz": (69.0, 50.4), "Hamun-e-Jaz": (58.5, 27.5), "Namtso": (90.6, 30.7), "Siling": (89.0, 31.8)}
+
+
+# Real outlets of lakes whose outflow the burned terrain cannot decide: channels are burned far
+# below the land, which erases low divides (Chicago is a few metres above Lake Michigan).
+# Such a lake is entered by the priority flood only from its outlet, so all of it drains there.
+LAKE_OUTLETS = {"Superior": (-84.37, 46.52), "Michigan-Huron": (-82.42, 43.0), "Erie": (-78.92, 42.9),
+                "Ontario": (-76.3, 44.15), "Winnipeg": (-97.85, 53.9), "Great Slave": (-117.3, 61.2),
+                "Victoria": (33.2, 0.45), "Baikal": (104.85, 51.85)}
+
+
+def through_lakes(is_lake, nbrs, lon, lat):
+    """Lake tiles that rivers flow through: every lake piece except the closed basins."""
+    lake = set(int(t) for t in np.nonzero(is_lake)[0]); seen, out, closed = set(), [], 0
+    xyz = lonlat_to_xyz(np.array([c[0] for c in CLOSED_LAKES.values()]), np.array([c[1] for c in CLOSED_LAKES.values()]))
+    for t0 in lake:
+        if t0 in seen: continue
+        comp, st = [], [t0]; seen.add(t0)
+        while st:
+            a = st.pop(); comp.append(a)
+            for b in nbrs[a]:
+                if b in lake and b not in seen: seen.add(b); st.append(b)
+        c = lonlat_to_xyz(lon[comp], lat[comp])
+        d = np.min(np.linalg.norm(c[:, None, :] - xyz[None, :, :], axis=2))
+        if d < math.radians(1.2): closed += 1
+        else: out.extend(comp)
+    print(f"  lakes: {closed} closed-basin lake pieces keep their water, {len(out)} lake tiles passed through")
+    return out
+
+
+def place_oases(biome, edges, nbrs, is_water, swamp, rain, bh, have):
+    """An oasis is a green spot in true desert: a desert tile with under 200 mm of rain a
+    year, fed by a large river with a floodplain or a real wetland, and not on the coast (coastal and delta
+    wetlands are swamps or plain desert shore). Euphrates in Syria, the Ural through the
+    Kazakh desert."""
+    if not have("RRP_Oasis"): return
+    dry = {bh(x) for x in DRY_BASE if have(x)}
+    ocean = bh("Ocean")
+    big_river = set()
+    for (a, b), d in edges.items():
+        if d in ("LargeRiver", "HugeRiver"): big_river.add(a); big_river.add(b)
+    count = 0
+    for t in np.nonzero(np.isin(biome, list(dry)))[0]:
+        t = int(t)
+        if rain[t] >= 200 or any(biome[u] == ocean for u in nbrs[t]): continue
+        # a big river makes an oasis only where it has a floodplain (Egyptian Nile, Tarim,
+        # Euphrates at Deir: yes; the Nubian Nile gorges, Orange at Upington: bare desert)
+        # away from a big river it takes a real marsh (>= 30% wetland): the Aralkum seabed and
+        # seasonal floodplain blobs between the Amu and Syr Darya are not oases
+        if (t in big_river and swamp[t] >= 0.16) or swamp[t] >= 0.6:
+            biome[t] = bh("RRP_Oasis"); count += 1
+    print(f"oases: {count} desert tiles with water")
+
+
+def place_special(biome, lon, lat, land_ids, bh, defs):
+    """Hand-placed biomes from data/special_biomes.json (Dark Forest in old-growth forests)."""
+    spec = json.load(open(ROOT / "data/special_biomes.json"))["places"]
+    forest = {bh(x) for x in ("TemperateForest", "BorealForest") if ("biome", x) in defs}
+    land = np.array(sorted(land_ids))
+    for p in spec:
+        if ("biome", p["biome"]) not in defs: continue
+        d = 6371.0 * np.arccos(np.clip(np.sin(np.radians(lat[land])) * np.sin(np.radians(p["lat"])) +
+                                       np.cos(np.radians(lat[land])) * np.cos(np.radians(p["lat"])) * np.cos(np.radians(lon[land] - p["lon"])), -1, 1))
+        hit = land[(d <= max(p["radius_km"], 18.0))]
+        hit = [t for t in hit if biome[t] in forest] or ([int(land[np.argmin(d)])] if d.min() < 40 else [])
+        for t in hit: biome[t] = bh(p["biome"])
+        print(f"  {p['name']}: {len(hit)} tiles of {p['biome']}")
+
+
+def pick_biome_koppen(kg, temp, rain, elev, warm_q, cold_q, t_range, have):
+    """Koppen-Geiger class -> RimWorld biome, with exceptions Koppen cannot see:
+    - treeless windswept oceanic coasts (Iceland, Shetland, Highland moor) -> tundra;
+    - continental grassland: Koppen calls the Pontic-Caspian steppe and central Anatolia
+      Dfa/Dsa because their rain is spread over the year; treat a continental tile
+      (annual range >= 30 C) that is drier than Koppen's summer-rain aridity line
+      (20 T + 280 mm) as grassland too. The Hungarian plain sits just above it;
+    - grassland -> scrub (mild Mediterranean winter), steppe (harsh winter or plateau)
+      or prairie (fertile lowland);
+    - the wet/dry split inside Csa (Alentejo scrub vs Lisbon woodland)."""
+    k = KOPPEN[kg]
+    if k == "EF": return "IceSheet"
+    if k == "ET": return "Tundra"
+    if warm_q < 11.6 and cold_q > -1: return "Tundra"
+    if k[0] in "CD" and k[2] in "cd": return "BorealForest"        # Dfc, Dfd, Cfc, Dsc...: cold short summers
+    grass = k == "BSk" or (k[0] in "CD" and t_range >= 30 and rain < 20.0 * temp + 280.0)
+    if grass:
+        if rain < 250: return "RRP_TemperateDesert" if have("RRP_TemperateDesert") else "Desert"   # Caspian semi-desert
+        if cold_q > 2: return "AridShrubland"                      # Mediterranean semi-arid: Ebro, Murcia, Madrid
+        if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"   # Lower Volga, Anatolia
+        return "RRP_Prairie" if have("RRP_Prairie") else "AridShrubland"               # Pontic black earth
+    if k == "Csa":
+        return "AridShrubland" if rain < 520 and rain < 30.0 * (temp + 7.0) else "TemperateForest"
+    if k[0] in "CD": return "TemperateForest"
+    if k == "BSh": return "AridShrubland"
+    if k == "BWk": return "RRP_TemperateDesert" if have("RRP_TemperateDesert") else "Desert"
+    if k == "BWh": return "ExtremeDesert" if rain < 100 else "Desert"
+    if k in ("Af", "Am"): return "TropicalRainforest"
+    if k == "Aw": return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
+    return None
+
+
+def pick_biome(temp, rain, elev, warm_q, cold_q, t_range, have):
+    """Real climate -> RimWorld biome name (land tiles only).
+    warm_q / cold_q = mean temperature of the warmest / coldest quarter (BIO10 / BIO11),
+    t_range = annual temperature range (BIO7). Thresholds checked against Reykjavik,
+    Shetland, Helgeland, Bergen, Edinburgh, St Petersburg, Warsaw, Kyiv, Hungary, Meseta."""
+    if warm_q < 0: return "IceSheet"
+    if warm_q < 9.5: return "Tundra"                               # beyond the tree line
+    if warm_q < 11.6 and cold_q > -1: return "Tundra"              # windswept oceanic moor: Iceland, Shetland, Highlands
+    if temp < 4 or (warm_q < 13 and cold_q < 0) or (cold_q < -5 and warm_q < 17):
+        return "BorealForest"                                      # subarctic coast, continental taiga
+    arid = 30.0 * (temp + 7.0)                                     # rainfall below which it is dry for its warmth
+    if t_range >= 30 and 250 <= rain < 1.35 * arid and temp < 14:  # continental grassland
+        # harsh winters or high plateau -> thin-soil steppe (Lower Volga, Anatolia, Meseta);
+        # milder lowland -> fertile prairie (Hungarian plain, Ukrainian black earth)
+        if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"
+        if have("RRP_Prairie"): return "RRP_Prairie"
+    if rain < 150: return "ExtremeDesert" if temp > 18 else ("RRP_TemperateDesert" if temp < 14 and have("RRP_TemperateDesert") else "Desert")
+    if rain < 300: return "Desert"
+    if rain < 520 and rain < arid: return "AridShrubland"
+    if temp >= 22 and rain >= 1500: return "TropicalRainforest"
+    return "TemperateForest"
+
+
+# Natural Earth class -> RimWorld FeatureDef (the def only picks the label's kind; "biome"
+# takes the def of the region's most common biome)
+REGION_FEATURE = {"Desert": "Desert", "Range/mtn": "MountainRange", "Plateau": "MountainRange", "Foothills": "MountainRange",
+                  "Gorge": "MountainRange", "Peninsula": "Peninsula", "Pen/cape": "Peninsula", "Isthmus": "Peninsula",
+                  "Island": "Island", "Island group": "Archipelago", "Wetlands": "swamp", "Delta": "swamp", "Tundra": "Tundra",
+                  "Basin": "biome", "Plain": "biome", "Lowland": "biome", "Valley": "biome", "Depression": "biome",
+                  "Geoarea": "biome"}   # "Coast" left out: 20 Antarctic coast names
+MARINE_FEATURE = {"ocean": "Ocean", "sea": "Sea", "bay": "Bay", "gulf": "Bay", "sound": "Bay", "inlet": "Bay", "fjord": "Bay",
+                  "lagoon": "Bay", "strait": "Sea", "channel": "Sea", "generic": "Sea"}
+BIOME_FEATURE = {"TemperateForest": "TemperateForest", "DankPyon_DarkForest": "TemperateForest", "TropicalRainforest": "TropicalRainforest",
+                 "BorealForest": "BorealForest", "AridShrubland": "AridShrubland", "RRP_Prairie": "AridShrubland",
+                 "RRP_Steppes": "AridShrubland", "RRP_Savanna": "AridShrubland", "Desert": "Desert", "ExtremeDesert": "Desert",
+                 "RRP_TemperateDesert": "Desert", "RRP_Oasis": "Desert", "Tundra": "Tundra", "RRP_Permafrost": "Tundra",
+                 "IceSheet": "IceSheet", "SeaIce": "IceSheet", "TemperateSwamp": "TemperateSwamp", "TropicalSwamp": "TropicalSwamp",
+                 "ColdBog": "ColdBog"}
+
+
+def nice_name(props):
+    # regions: NAME_EN has proper case ("Sahara"); marine and lakes: their own "name"
+    # (marine name_en merges North/South Pacific; lake name_en is odd: Victoria -> "Nyanza")
+    n = props.get("NAME_EN") or props.get("NAME") or props.get("name") or ""
+    n = " ".join(n.split())
+    if n.isupper():
+        small = {"of", "the", "de", "del", "and", "da", "do", "al"}
+        n = " ".join(w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(n.lower().split()))
+    return n
+
+
+def build_labels(lon, lat, nbrs, biome, names, region, xyz):
+    """World features (map labels) from Natural Earth named regions, marine areas and big lakes,
+    plus data/labels_extra.json. Each label owns the tiles inside its shape (land regions:
+    land tiles; seas: water tiles), smaller shapes winning overlaps; it is drawn at the
+    shape's pole of inaccessibility, sized like vanilla (2.4 x tile distance to the edge)."""
+    import shapely
+    from shapely.geometry import shape, Point
+    from shapely.ops import polylabel
+    n = len(lon); bname = np.array([names[int(b)] for b in biome])
+    water = np.isin(bname, ["Ocean", "SeaIce"]); lake = bname == "Lake"; land = ~(water | lake)
+    in_box = (lat >= region["lat"][0]) & (lat <= region["lat"][1]) & (lon >= region["lon"][0]) & (lon <= region["lon"][1])
+    cands = []   # (name, def or 'biome'/'swamp', geometry, mask)
+    for f in json.load(open(ROOT / "data/ne_10m_geography_regions_polys.geojson"))["features"]:
+        p = f["properties"]; d = REGION_FEATURE.get(p["FEATURECLA"])
+        if not (d and p["SCALERANK"] <= 2 and f["geometry"]): continue
+        g = shape(f["geometry"])
+        # Antarctica keeps East/West Antarctica and its peninsula, not every named land
+        if g.bounds[3] < -60 and (p["FEATURECLA"] in ("Geoarea", "Plateau") and p["NAME"] not in ("East Antarctica", "West Antarctica")
+                                  or p["FEATURECLA"] == "Range/mtn" and p["SCALERANK"] > 1): continue
+        cands.append((nice_name(p), d, g, land))
+    for f in json.load(open(ROOT / "data/ne_10m_geography_marine_polys.geojson"))["features"]:
+        p = f["properties"]; d = MARINE_FEATURE.get(p["featurecla"])
+        if p["name"] == "Caspian Sea": d = "Lake"
+        if d and f["geometry"] and shape(f["geometry"]).bounds[3] < -60 and p["featurecla"] not in ("ocean", "sea"): continue   # Antarctic inlets
+        # oceans, seas and gulfs to rank 4; bays, straits, sounds and channels only the major ones
+        max_rank = 4 if p["featurecla"] in ("ocean", "sea", "gulf") else 3
+        if d and p["scalerank"] <= max_rank and f["geometry"]: cands.append((nice_name(p), d, shape(f["geometry"]), water | lake if d == "Lake" else water))
+    for f in json.load(open(ROOT / "data/ne_10m_lakes.geojson"))["features"]:
+        p = f["properties"]
+        if p.get("scalerank") is not None and p["scalerank"] <= 2 and p.get("name") and p.get("featurecla") != "Reservoir" and f["geometry"]:
+            cands.append((nice_name(p), "Lake", shape(f["geometry"]), lake))
+    extra = json.load(open(ROOT / "data/labels_extra.json"))
+    seen = set(extra.get("exclude", []))                         # blacklisted names, from any source
+    feats = []
+    for nm, d, g, mask in cands:
+        if not nm or nm in seen: continue
+        x0, y0, x1, y1 = g.bounds
+        sel = np.nonzero(mask & in_box & (lon >= x0) & (lon <= x1) & (lat >= y0) & (lat <= y1))[0]
+        if len(sel) == 0: continue
+        sel = sel[shapely.contains_xy(g, lon[sel], lat[sel])]
+        if len(sel) < 2: continue
+        part = max(g.geoms, key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
+        try: c = polylabel(part, tolerance=0.05)
+        except Exception: c = part.representative_point()
+        seen.add(nm); feats.append(dict(name=nm, d=d, tiles=sel, at=(c.x, c.y)))
+    for e in extra["labels"]:
+        dist = 6371.0 * np.arccos(np.clip(np.sin(np.radians(lat)) * np.sin(np.radians(e["lat"])) + np.cos(np.radians(lat)) *
+                                          np.cos(np.radians(e["lat"])) * np.cos(np.radians(lon - e["lon"])), -1, 1))
+        sel = np.nonzero(land & in_box & (dist <= e["radius_km"]))[0]
+        if len(sel): feats.append(dict(name=e["name"], d=e["def"], tiles=sel, at=(e["lon"], e["lat"])))
+    # Wikidata (CC0): named forests, ranges, regions... that Natural Earth lacks. A label needs
+    # a real extent (>= 500 km2, or 50+ Wikipedias when no area is recorded), not continent
+    # scale, and no Natural Earth label of the same name nearby.
+    wd = ROOT / "data/wikidata_labels.json"
+    if wd.exists():
+        import re as _re
+        def norm(x):
+            x = _re.sub(r"\b(the|mountains?|mts?|range|forest|desert|plateau|plain|region|peninsula|pen|islands?|is|valley|basin)\b\.?", " ", x.lower())
+            return " ".join(_re.sub(r"[^a-z0-9 ]", " ", x).split())
+        have = [(norm(f["name"]), f["at"]) for f in feats]
+        WD_DEF = {"forest": "forest", "range": "MountainRange", "plateau": "MountainRange", "desert": "Desert", "wetland": "swamp",
+                  "peninsula": "Peninsula", "archipelago": "Archipelago", "plain": "biome", "region": "biome", "valley": "biome", "depression": "biome"}
+        WD_RADIUS = {"forest": 40, "range": 120, "plateau": 150, "desert": 200, "wetland": 50, "peninsula": 100, "archipelago": 80,
+                     "plain": 200, "region": 150, "valley": 60, "depression": 80}
+        added_wd = 0
+        for e in json.load(open(wd))["items"]:
+            a = extra.get("area_km2", {}).get(e["name"], e["area_km2"])   # hand fixes for bad Wikidata areas
+            if a is not None and not (500 <= a <= 3e6): continue
+            # the smaller the feature, the better known it must be: a big obscure range (Arctic
+            # Cordillera) stays, a small local one (Vallo di Diano, La Sila) does not
+            if a is not None and e["sitelinks"] < (50 if a < 5000 else 35 if a < 50000 else 15): continue
+            # with no recorded area only well-known ranges, deserts and forests (Alps, Mojave);
+            # capes, single volcanoes and summits have no area and are too small to label
+            if a is None and (e["kind"] not in ("range", "desert", "forest") or e["sitelinks"] < (60 if e["kind"] == "range" else 50)): continue
+            if e["name"] in seen: continue
+            nm = norm(e["name"])
+            def near(p_, dlat, dlon): return abs(e["lat"] - p_[1]) < dlat and abs(((e["lon"] - p_[0] + 180) % 360) - 180) < dlon
+            # same name within ~2500 km (big features' label points differ a lot), or one name
+            # inside the other nearby; two Sierra Nevadas on two continents both stay
+            if not nm or any((nm == h and near(p_, 22, 30)) or (len(nm) > 3 and (nm in h or h in nm) and near(p_, 8, 12))
+                             for h, p_ in have): continue
+            r_km = math.sqrt(a / math.pi) if a else WD_RADIUS[e["kind"]]
+            dist = 6371.0 * np.arccos(np.clip(np.sin(np.radians(lat)) * np.sin(np.radians(e["lat"])) + np.cos(np.radians(lat)) *
+                                              np.cos(np.radians(e["lat"])) * np.cos(np.radians(lon - e["lon"])), -1, 1))
+            sel = np.nonzero(land & in_box & (dist <= max(r_km, 20.0)))[0]
+            if len(sel) == 0: continue
+            feats.append(dict(name=e["name"], d=WD_DEF[e["kind"]], tiles=sel, at=(e["lon"], e["lat"])))
+            have.append((nm, (e["lon"], e["lat"]))); added_wd += 1
+        print(f"  wikidata: {added_wd} labels added")
+
+    # a label mostly inside a bigger one of the same kind is redundant at this scale
+    # (Queen Elizabeth Islands in the Canadian Arctic Archipelago, sub-ranges of the Alps)
+    feats.sort(key=lambda f: -len(f["tiles"]))
+    keep, nested = [], 0
+    for f in feats:
+        ts = set(int(t) for t in f["tiles"])
+        if any(k["d"] == f["d"] and len(k["tiles"]) > len(ts) and len(ts & k["set"]) >= 0.7 * len(ts) for k in keep):
+            nested += 1; continue
+        f["set"] = ts; keep.append(f)
+    feats = keep
+    print(f"  nested: {nested} labels inside a bigger one of the same kind dropped")
+    # tiles: biggest first, so smaller (more specific) shapes win the overlaps
+    owner = np.full(n, -1, np.int64)
+    feats.sort(key=lambda f: -len(f["tiles"]))
+    for i, f in enumerate(feats): owner[f["tiles"]] = i
+    out = []
+    for i, f in enumerate(feats):
+        members = set(int(t) for t in f["tiles"])
+        # like vanilla FeatureWorker: the label goes on the tile deepest inside the feature
+        # (polylabel of a multi-part polygon picked one part: the Sahara landed in Sudan), and its
+        # size is 2.4 x that tile's distance to the edge. Ties go to the tile nearest the source point.
+        depth = {t: 0 for t in members if any(u not in members for u in nbrs[t])}
+        frontier = list(depth)
+        while frontier:
+            nxt = []
+            for t in frontier:
+                for u in nbrs[t]:
+                    u = int(u)
+                    if u in members and u not in depth: depth[u] = depth[t] + 1; nxt.append(u)
+            frontier = nxt
+        for t in members: depth.setdefault(t, 0)
+        best_d = max(depth.values())
+        tl = np.array(sorted(t for t, v in depth.items() if v == best_d))
+        q = lonlat_to_xyz(np.array([f["at"][0]]), np.array([f["at"][1]]))[0]
+        t0 = int(tl[np.argmin(np.linalg.norm(xyz[tl] - q, axis=1))])
+        dist_ = best_d
+        if best_d > 0: f["at"] = (float(lon[t0]), float(lat[t0]))
+        if f["name"] in extra.get("pin", {}): f["at"] = tuple(extra["pin"][f["name"]])   # hand-placed (lon, lat)
+        if f["name"] in extra.get("pin", {}): f["at"] = tuple(extra["pin"][f["name"]])   # hand-placed (lon, lat)
+        d = f["d"]
+        if d == "forest":
+            b, cnt = np.unique(bname[f["tiles"]], return_counts=True)
+            d = {"TropicalRainforest": "TropicalRainforest", "BorealForest": "BorealForest"}.get(b[np.argmax(cnt)], "TemperateForest")
+        if d in ("biome", "swamp"):
+            b, cnt = np.unique(bname[f["tiles"]], return_counts=True)
+            d = BIOME_FEATURE.get(b[np.argmax(cnt)], "TemperateForest")
+            if f["d"] == "swamp" and d not in ("TemperateSwamp", "TropicalSwamp", "ColdBog"):
+                d = "TropicalSwamp" if abs(lat[t0]) < 23.5 else "TemperateSwamp"
+        if not (owner == i).any(): owner[t0] = i                  # every label keeps at least its centre tile
+        la, lo = math.radians(f["at"][1]), math.radians(f["at"][0])
+        out.append(dict(uid=i + 1, name=f["name"], def_=d, size=max(1.0, dist_ * 2.4),
+                        center=(100 * math.cos(la) * math.sin(lo), 100 * math.sin(la), -100 * math.cos(la) * math.cos(lo))))
+    # Declutter: the game draws a small feature's name at a fixed minimum size (about a tile
+    # high), so a dozen German ranges within a few tiles overprint each other. Place labels
+    # biggest first and drop any whose text box would overlap one already placed. Text box,
+    # in tiles (~30 km): line height E/15, character width E/30 (E = the game's
+    # EffectiveDrawSize), words wrapped at ~12 characters at the minimum size.
+    def effective(m):
+        xs, ys = [10, 25, 50, 100, 200], [15, 40, 90, 150, 200]
+        return float(np.interp(m, xs, ys))
+    def box(o):
+        e = effective(o["size"]); lines, cur = [], ""
+        wrap = 12 * 15 / e * (e / 15)            # wrap width scales with the text: ~12 chars per line
+        for w in o["name"].split():
+            if cur and len(cur) + 1 + len(w) > wrap: lines.append(cur); cur = w
+            else: cur = (cur + " " + w).strip()
+        lines.append(cur)
+        width = max(len(l) for l in lines) * e / 30.0 * 30.0          # km
+        height = len(lines) * e / 15.0 * 30.0
+        return width * 1.35, height * 1.6        # clear space around each label, not just no overlap
+    centers = []
+    for o in out:
+        cx, cy, cz = o["center"]
+        o["lat_"] = math.degrees(math.asin(cy / 100.0)); o["lon_"] = math.degrees(math.atan2(cx, -cz))
+        o["w_"], o["h_"] = box(o)
+    pinned = set(extra.get("pin", {}))                          # hand-placed labels are placed first
+    order_ = sorted(range(len(out)), key=lambda i: (out[i]["name"] not in pinned, -out[i]["size"], -int((owner == i).sum())))
+    placed, keep = [], set()
+    for i in order_:
+        o = out[i]; ok = True
+        for j in placed:
+            q = out[j]
+            dy = (o["lat_"] - q["lat_"]) * 111.0
+            dx = (((o["lon_"] - q["lon_"] + 180) % 360) - 180) * 111.0 * math.cos(math.radians((o["lat_"] + q["lat_"]) / 2))
+            if abs(dx) < (o["w_"] + q["w_"]) / 2 and abs(dy) < (o["h_"] + q["h_"]) / 2: ok = False; break
+        if ok: placed.append(i); keep.add(i)
+    dropped = len(out) - len(keep)
+    remap = {}
+    for i in sorted(keep): remap[i] = len(remap)
+    owner = np.array([remap.get(int(x), -1) if x >= 0 else -1 for x in owner])
+    out = [dict(out[i], uid=remap[i] + 1) for i in sorted(keep)]
+    print(f"  declutter: {dropped} overlapping labels dropped")
+    tile_feature = np.where(owner >= 0, owner + 1, 0xFFFF).astype("<u2")
+    kinds = {}
+    for o in out: kinds[o["def_"]] = kinds.get(o["def_"], 0) + 1
+    print(f"labels: {len(out)} map labels", kinds)
+    return out, tile_feature
+
+
+def hilliness(std, rng):
+    if std > 380 or rng > 1600: return MOUNTAINOUS
+    if std > 170 or rng > 800: return LARGE_HILLS
+    if std > 55 or rng > 250: return SMALL_HILLS
+    return FLAT
+
+
+def ocean_temp(lat):
+    # rough zonal sea-surface air temperature; only used for open ocean tiles
+    return 27.0 * np.cos(np.radians(lat)) ** 1.6 - 2.0
+
+
+# Stone types from GLiM (Hartmann & Moosdorf 2012, CC BY 3.0), 0.5 deg dominant rock class.
+# Each class gives weights to RimWorld rocks; vanilla has no basalt, so volcanics go to slate
+# (dark, fine-grained) and granite. Clay is Medieval Overhaul's natural rock: the mod drops it
+# when that def is not loaded.
+STONES = ["Granite", "Limestone", "Marble", "Sandstone", "Slate", "DankPyon_NaturalWall_Clay"]
+GLIM_STONE = {   # GLiM class -> {stone: weight}
+    "su": {"DankPyon_NaturalWall_Clay": .7, "Sandstone": .3},          # unconsolidated sediments
+    "ss": {"Sandstone": 1},                                            # siliciclastic sedimentary
+    "sm": {"Sandstone": .45, "Limestone": .35, "Slate": .2},           # mixed sedimentary (shale)
+    "sc": {"Limestone": .85, "Marble": .15},                           # carbonate
+    "ev": {"Limestone": .5, "Sandstone": .5},                          # evaporites
+    "mt": {"Slate": .55, "Granite": .35, "Marble": .1},                # metamorphics
+    "pa": {"Granite": 1}, "pi": {"Granite": 1}, "pb": {"Granite": 1},  # plutonics
+    "va": {"Granite": .6, "Slate": .4}, "vi": {"Slate": .5, "Granite": .5}, "vb": {"Slate": .6, "Granite": .4},
+    "py": {"Slate": .5, "Sandstone": .5},                              # pyroclastics
+}
+
+
+def stone_types(lon, lat, land):
+    """uint8 (n, 3): indices into STONES, 0xFF = none. Each land tile pools the GLiM cells
+    within ~80 km and keeps the stones with >= 15% of the weight (2-3 of them, like vanilla);
+    if that area is too uniform or ice-covered it widens to find a second stone."""
+    folder = ROOT / "data/glim"
+    asc = next(folder.glob("*.asc"))
+    codes = {}
+    for line in open(folder / "Classnames.txt", encoding="utf-8").read().splitlines()[1:]:
+        parts = line.split(";")
+        if len(parts) >= 4: codes[int(parts[1])] = parts[3].strip('"')
+    grid = np.loadtxt(asc, skiprows=6).astype(int)                 # row 0 = 90 N
+    rows, cols = np.nonzero(grid > 0)
+    clat = 89.75 - rows * 0.5; clon = -179.75 + cols * 0.5
+    w = np.zeros((len(rows), len(STONES)))
+    for k, (r, c) in enumerate(zip(rows, cols)):
+        for st, v in GLIM_STONE.get(codes.get(int(grid[r, c]), ""), {}).items(): w[k, STONES.index(st)] = v
+    keep = w.sum(axis=1) > 0
+    tree = cKDTree(lonlat_to_xyz(clon[keep], clat[keep])); w = w[keep]
+    out = np.full((len(lon), 3), 0xFF, np.uint8)
+    idx = np.nonzero(land)[0]
+    pts = lonlat_to_xyz(lon[idx], lat[idx])
+    for radius_deg in (0.75, 1.5, 3.0, 6.0):
+        todo = idx[out[idx, 1] == 0xFF]
+        if len(todo) == 0: break
+        hits = tree.query_ball_point(lonlat_to_xyz(lon[todo], lat[todo]), math.radians(radius_deg))
+        for t, h in zip(todo, hits):
+            if not h: continue
+            tot = w[h].sum(axis=0); share = tot / tot.sum()
+            order = [int(i) for i in np.argsort(-share) if share[i] > 0]
+            pick = [i for i in order if share[i] >= 0.15][:3]
+            if len(pick) < 2:
+                if len(order) < 2: continue                   # widen the search
+                pick = order[:2]
+            out[t, :len(pick)] = pick
+    # nothing nearby at all (Antarctic ice, Greenland interior): shield bedrock
+    bare = idx[out[idx, 0] == 0xFF]
+    out[bare, 0] = STONES.index("Granite"); out[bare, 1] = STONES.index("Slate")
+    for t in idx[(out[idx, 0] != 0xFF) & (out[idx, 1] == 0xFF)]:
+        out[t, 1] = STONES.index("Slate") if out[t, 0] != STONES.index("Slate") else STONES.index("Granite")
+    return out
+
+
+def deflate_b64(raw: bytes) -> str:
+    c = zlib.compressobj(9, zlib.DEFLATED, -15)
+    data = c.compress(raw) + c.flush()
+    s = base64.b64encode(data).decode()
+    return "\n".join(s[i:i + 100] for i in range(0, len(s), 100))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--region", choices=sorted(REGIONS), default="iberia")
+    ap.add_argument("--name", default=None)
+    ap.add_argument("--template", default=str(Path.home() / "Library/Application Support/Steam/steamapps/workshop/content/294100/3534543546/Worldbuilder/Earth [No Factions]/Preset.xml"))
+    args = ap.parse_args()
+    global REGION
+    REGION = REGIONS[args.region]
+    args.name = args.name or REGION["name"]
+
+    dump = RW / "EarthDump"
+    tiles_csv = sorted(dump.glob("tiles_*.csv"))[-1]
+    lon, lat, nbrs = load_tiles(tiles_csv)
+    n = len(lon)
+    defs = load_defs(dump / "defs.csv")
+    bh = lambda name: defs[("biome", name)]
+    print(f"{n} tiles from {tiles_csv.name}")
+
+    # Tile footprint: assign each ETOPO cell to its nearest tile centre.
+    elon, elat, eelev = load_etopo([ROOT / "data" / f for f in REGION["etopo"]])
+    e_land, e_lake = land_lake_masks(elon, elat, REGION)
+    print(f"elevation cells: {len(elon)}, land {e_land.mean():.0%}, lake {e_lake.mean():.1%}")
+    in_region = (lat >= REGION["lat"][0]) & (lat <= REGION["lat"][1]) & (lon >= REGION["lon"][0]) & (lon <= REGION["lon"][1])
+    reg_ids = np.nonzero(in_region)[0]
+    tree = cKDTree(lonlat_to_xyz(lon[reg_ids], lat[reg_ids]))
+    _, nearest = tree.query(lonlat_to_xyz(elon, elat))
+    order = np.argsort(nearest)
+    groups = np.split(order, np.searchsorted(nearest[order], np.arange(1, len(reg_ids))))
+
+    biome = np.full(n, bh("Ocean"), np.uint16)
+    elev = np.full(n, -3000.0)
+    hill = np.full(n, FLAT, np.uint8)
+    temp = ocean_temp(lat)
+    rain = np.full(n, 0.0)
+
+    wc = lambda b: sample_raster(ROOT / f"data/worldclim/wc2.1_10m_bio_{b}.tif", lon[reg_ids], lat[reg_ids])
+    t_real, p_real, warm_q, cold_q, t_rng = wc(1), wc(12), wc(10), wc(11), wc(7)
+    have = lambda b: ("biome", b) in defs
+    # "Challenging" climate: the seasonal swing alone spans BIO6..BIO5 (mean minimum of the
+    # coldest month .. mean maximum of the warmest month), so the range the game shows reads
+    # as "average winter night .. average summer afternoon". The day/night swing (BIO2 = mean
+    # diurnal range) then goes on top, which lands the rare extremes near real cold snaps and
+    # heatwaves.
+    seasonal_amp = (wc(5) - wc(6)) / 2.0
+    daily_amp = wc(2) / 2.0
+    NO_DATA = 0xFFFF
+    seas_arr = np.full(n, NO_DATA, np.uint16); daily_arr = np.full(n, NO_DATA, np.uint16)
+
+    # 1) What each tile is: land / lake / sea, by area fraction of its elevation cells.
+    frac_land = np.zeros(len(reg_ids)); frac_lake = np.zeros(len(reg_ids))
+    for k in range(len(reg_ids)):
+        g = groups[k]
+        if len(g):
+            frac_land[k] = e_land[g].mean(); frac_lake[k] = e_lake[g].mean()
+    kind = np.where(frac_lake >= 0.5, 2, np.where(frac_land >= 0.5, 1, 0))   # 0 sea, 1 land, 2 lake
+    kind = fix_connectivity(kind, reg_ids, groups, nbrs, elon, elat, e_land, frac_land, frac_lake, REGION, lon[reg_ids], lat[reg_ids])
+
+    # Koppen class per tile: the most common class among its land cells
+    e_kg = koppen_at(elon, elat, REGION)
+    tile_kg = np.zeros(len(reg_ids), np.int64)
+    for k in range(len(reg_ids)):
+        g = groups[k]
+        if len(g):
+            v = e_kg[g][e_land[g]] if e_land[g].any() else e_kg[g]
+            v = v[v > 0]
+            if len(v): tile_kg[k] = np.bincount(v).argmax()
+    # natural vegetation per tile: the most common ecoregion among its land cells
+    # glaciers (Natural Earth): Koppen only marks the highest ice caps EF
+    import shapely
+    from shapely.geometry import shape
+    gfiles = ["ne_10m_glaciated_areas.geojson"] + (["ne_10m_antarctic_ice_shelves_polys.geojson"] if REGION["lat"][0] < -60 else [])
+    glac = shapely.union_all([shape(f["geometry"]) for gf in gfiles for f in json.load(open(ROOT / "data" / gf))["features"]
+                              if shape(f["geometry"]).intersects(shapely.box(REGION["lon"][0], REGION["lat"][0], REGION["lon"][1], REGION["lat"][1]))])
+    shapely.prepare(glac)
+    e_glac = np.zeros(len(elon), bool); li = np.nonzero(e_land)[0]
+    e_glac[li] = shapely.contains_xy(glac, elon[li], elat[li])
+    tile_glac = np.zeros(len(reg_ids))
+    e_wet, e_flood = wetland_at(elon, elat, REGION)
+    if e_flood is None or e_flood.dtype != np.float64: e_flood = e_wet          # regional crop: no flooded share
+    tile_wet = np.zeros(len(reg_ids)); tile_flood = np.zeros(len(reg_ids))
+    for k in range(len(reg_ids)):
+        g = groups[k]
+        if len(g):
+            lm = e_land[g]
+            tile_wet[k] = e_wet[g][lm].mean() if lm.any() else 0.0
+            tile_flood[k] = e_flood[g][lm].mean() if lm.any() else 0.0
+            tile_glac[k] = e_glac[g][lm].mean() if lm.any() else 0.0
+    swamp = np.zeros(n)
+    e_eco = ecoregion_at(elon, elat, REGION); eco_num = eco_biome_nums()
+    tile_eco = np.full(len(reg_ids), -1, np.int64)
+    for k in range(len(reg_ids)):
+        g = groups[k]
+        if len(g):
+            v = e_eco[g][e_land[g]] if e_land[g].any() else e_eco[g]
+            v = v[(v >= 0) & (v != 9999)]
+            if len(v): tile_eco[k] = np.bincount(v).argmax()
+
+    ice_freq = np.zeros(len(reg_ids))
+    for sel, folder in (((lat[reg_ids] > 70), "seaice"), ((lat[reg_ids] < -55), "seaice_s")):   # Sept minimum north, Feb south
+        cand = np.nonzero((kind == 0) & sel)[0]
+        if len(cand) and ("biome", "SeaIce") in defs:
+            ice_freq[cand] = seaice_frequency(lon[reg_ids][cand], lat[reg_ids][cand], folder)
+    print(f"sea ice: {int((ice_freq >= 0.5).sum())} perennial-ice ocean tiles")
+
+    # 2) Fill in each tile.
+    land_count = lake_count = 0
+    for k, tid in enumerate(reg_ids):
+        g = groups[k]
+        cells = eelev[g]
+        if len(cells) == 0:
+            continue
+        lm = e_land[g]
+        land = cells[lm] if lm.any() else np.maximum(cells, 1.0)
+        if kind[k] == 2:
+            biome[tid] = bh("Lake"); elev[tid] = max(1.0, float(cells.mean())); lake_count += 1
+            temp[tid] = t_real[k]; rain[tid] = p_real[k]
+            continue
+        if kind[k] == 0:
+            elev[tid] = min(-50.0, float(cells.mean()))
+            if ice_freq[k] >= 0.5:                          # pack ice that survives the summer
+                biome[tid] = bh("SeaIce"); temp[tid] = -14.0; rain[tid] = 150.0
+                seas_arr[tid] = 1500; daily_arr[tid] = 300   # about -29 C in winter, 1 C in summer
+            continue
+        land_count += 1
+        e = float(land.mean())
+        elev[tid] = max(e, 1.0)
+        hill[tid] = hilliness(float(land.std()), float(np.percentile(land, 95) - np.percentile(land, 5)))
+        temp[tid] = t_real[k]
+        rain[tid] = p_real[k]
+        seas_arr[tid] = int(round(max(0.0, seasonal_amp[k]) * 100))
+        daily_arr[tid] = int(round(max(0.0, daily_amp[k]) * 100))
+        name = None
+        if tile_eco[k] >= 0:
+            name = pick_biome_eco(int(tile_eco[k]), eco_num.get(int(tile_eco[k]), 0), tile_kg[k], t_real[k], p_real[k], e, warm_q[k], cold_q[k], have)
+        if name is None and tile_kg[k]:
+            name = pick_biome_koppen(tile_kg[k], t_real[k], p_real[k], e, warm_q[k], cold_q[k], t_rng[k], have)
+        name = name or pick_biome(t_real[k], p_real[k], e, warm_q[k], cold_q[k], t_rng[k], have)
+        name = "IceSheet" if tile_glac[k] >= 0.5 else refine_biome(name, t_real[k], tile_wet[k], int(tile_eco[k]), have, cold_q[k], p_real[k], tile_flood[k])
+        swamp[tid] = min(1.0, 2.0 * tile_wet[k])
+        biome[tid] = bh(name)
+
+    print(f"region tiles: {len(reg_ids)}, land: {land_count}, lake: {lake_count}")
+    names = {v: k[1] for k, v in defs.items() if k[0] == "biome"}
+    vals, counts = np.unique(biome[reg_ids], return_counts=True)
+    print("biomes:", {names[v]: int(c) for v, c in zip(vals, counts)})
+    print("hilliness:", dict(zip(*np.unique(hill[reg_ids][biome[reg_ids] != bh('Ocean')], return_counts=True))))
+
+    is_water = (biome == bh("Ocean")) | (biome == bh("Lake"))
+    if ("biome", "SeaIce") in defs: is_water |= biome == bh("SeaIce")      # rivers end at the ice edge too
+    river_paths = load_river_paths([ROOT / "data" / f for f in REGION.get("rivers", ["ne_10m_rivers_lake_centerlines.geojson", "ne_10m_rivers_europe.geojson"])], REGION)
+    river_paths = apply_estuaries(river_paths, ROOT / "data/estuaries.json")
+    land_ids = [int(t) for t in reg_ids if not is_water[t]]
+    edges, river_dist = build_rivers_hydro(river_paths, lon, lat, nbrs, is_water, elev, rain, in_region, land_ids, elon, elat, eelev,
+                                           through_lakes(biome == bh("Lake"), nbrs, lon, lat))
+    place_oases(biome, edges, nbrs, is_water, swamp, rain, bh, have)
+    place_special(biome, lon, lat, land_ids, bh, defs)
+    names = {v: k[1] for k, v in defs.items() if k[0] == "biome"}
+    vals, counts = np.unique(biome[reg_ids], return_counts=True)
+    print("final biomes:", {names[v]: int(c) for v, c in zip(vals, counts)})
+    labels, tile_feature = build_labels(lon, lat, nbrs, biome, names, REGION, lonlat_to_xyz(lon, lat))
+    land_mask = ~np.isin(biome, [bh("Ocean"), bh("Lake")] + ([bh("SeaIce")] if have("SeaIce") else []))
+    stones = stone_types(lon, lat, land_mask)
+    sv, sc_ = np.unique([tuple(r) for r in stones[land_mask]], axis=0, return_counts=True)
+    print("stones (top combos):", [("+".join(STONES[i] for i in r if i != 255), int(c)) for r, c in sorted(zip(sv.tolist(), sc_), key=lambda x: -x[1])[:8]])
+    rdefs = {k[1]: v for k, v in defs.items() if k[0] == "river"}
+    r_orig, r_adj, r_def = [], [], []
+    for (a, b), dname in sorted(edges.items()):
+        r_orig.append(a); r_adj.append(nbrs[a].index(b)); r_def.append(rdefs[dname])
+    print(f"rivers: {len(river_paths)} polylines -> {len(edges)} tile links", {d: sum(1 for v in edges.values() if v == d) for d in RIVER_ORDER})
+
+    # Same encodings as RimWorld.SurfaceLayer.TilesToRawData
+    u16 = lambda a: np.asarray(a, "<u2").tobytes()
+    layers = {
+        "tileBiome": u16(biome),
+        "tileElevation": u16(np.clip(np.rint(elev + 8192), 0, 65535)),
+        "tileHilliness": hill.tobytes(),
+        "tileTemperature": u16(np.clip(np.rint((temp + 300) * 10), 0, 65535)),
+        "tileRainfall": u16(np.clip(np.rint(rain), 0, 65535)),
+        "tileSwampiness": np.clip(np.rint(swamp * 255), 0, 255).astype(np.uint8).tobytes(),
+        "tilePollution": bytes(2 * n),
+        "tileFeature": tile_feature.tobytes(),
+        "tileRiverDistances": np.clip(river_dist, 0, 255).astype(np.uint8).tobytes(),
+        "tileRiverOrigins": np.asarray(r_orig, "<i4").tobytes(),
+        "tileRiverAdjacency": np.asarray(r_adj, np.uint8).tobytes(),
+        "tileRiverDef": u16(r_def),
+    }
+    out_dir = RW / "Worldbuilder" / args.name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "TerrainData.xml", "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<terrainData>\n')
+        for k, raw in layers.items():
+            f.write(f"\t<{k}Deflate>{deflate_b64(raw)}</{k}Deflate>\n")
+        from xml.sax.saxutils import escape
+        if labels:
+            f.write("\t<features>\n")
+            for o in labels:
+                cx, cy, cz = o["center"]
+                f.write(f"\t\t<li>\n\t\t\t<def>{o['def_']}</def>\n\t\t\t<uniqueID>{o['uid']}</uniqueID>\n\t\t\t<name>{escape(o['name'])}</name>\n"
+                        f"\t\t\t<drawCenter>({cx:.4f}, {cy:.4f}, {cz:.4f})</drawCenter>\n\t\t\t<maxDrawSizeInTiles>{o['size']:.1f}</maxDrawSizeInTiles>\n"
+                        f"\t\t\t<layer>null</layer>\n\t\t</li>\n")
+            f.write("\t</features>\n")
+        else:
+            f.write("\t<features />\n")
+        f.write("\t<landmarks />\n\t<rockTypeOverrides />\n</terrainData>\n")
+
+    with open(out_dir / "RealEarthClimate.xml", "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<realEarthClimate>\n')
+        f.write(f"\t<tilesCount>{n}</tilesCount>\n")
+        f.write(f"\t<seasonalAmplitudeDeflate>{deflate_b64(u16(seas_arr))}</seasonalAmplitudeDeflate>\n")
+        f.write(f"\t<dailyAmplitudeDeflate>{deflate_b64(u16(daily_arr))}</dailyAmplitudeDeflate>\n")
+        f.write("\t<stoneNames>" + "".join(f"<li>{x}</li>" for x in STONES) + "</stoneNames>\n")
+        f.write(f"\t<stonesDeflate>{deflate_b64(stones.tobytes())}</stonesDeflate>\n")
+        f.write("</realEarthClimate>\n")
+
+    preset = Path(args.template).read_text(encoding="utf-8-sig")
+    preset = preset.replace("<name>Earth [No Factions]</name>", f"<name>{args.name}</name>", 1)
+    preset = preset.replace("<name>Earth</name>", f"<name>{args.name}</name>", 1)
+    preset = preset.replace("<saveIdeologies>True</saveIdeologies>", "<saveIdeologies>False</saveIdeologies>")
+    (out_dir / "Preset.xml").write_text(preset, encoding="utf-8")
+    print(f"wrote {out_dir}")
+
+
+if __name__ == "__main__":
+    main()
