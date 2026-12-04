@@ -898,6 +898,7 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         # graded by rain so the coastal steppe fades through desert into the Sahara proper
         if rain >= 200: return "AridShrubland"
         return "Desert" if rain >= 90 else "ExtremeDesert"
+    if eco in FOREST_SAVANNA and rain >= 1300: return "TropicalRainforest"
     if kind == "savanna": return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
     if kind == "dry_tropical": return "RRP_Savanna" if have("RRP_Savanna") else "TropicalRainforest"
     if kind == "TemperateSwamp" and not have("TemperateSwamp"): return "TemperateForest"
@@ -909,6 +910,12 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
 # that the companion mod applies only where their defs are loaded.
 CORE_BIOMES = {"Ocean", "Lake", "SeaIce", "IceSheet", "Tundra", "BorealForest", "TemperateForest", "TropicalRainforest",
                "AridShrubland", "Desert", "ExtremeDesert", "TemperateSwamp", "TropicalSwamp", "ColdBog"}
+# African forest-savanna mosaics (Guinean; Northern, Southern, Western Congolian; Victoria Basin):
+# about half closed forest, with rainforest rain (~1500 mm) around the Congo basin. Their wetter
+# tiles are forest, so the Congo forest reaches its real extent instead of stopping at the core.
+FOREST_SAVANNA = {44, 52, 58, 61, 63}
+OPTIONAL_BIOMES = ["RRP_Prairie", "RRP_Steppes", "RRP_Savanna", "RRP_TemperateDesert", "RRP_Permafrost", "RRP_Oasis",
+                   "DankPyon_DarkForest"]   # Realistic Planets, Medieval Overhaul
 COLD_BASE = {"BorealForest", "Tundra", "RRP_Permafrost", "IceSheet"}
 DRY_BASE = {"Desert", "ExtremeDesert", "RRP_TemperateDesert"}
 
@@ -1380,6 +1387,14 @@ def main():
     lon, lat, nbrs = load_tiles(tiles_csv)
     n = len(lon)
     defs = load_defs(dump / "defs.csv")
+    # Optional-mod biomes go in the name-based layer only, never in the preset, so they need not
+    # be loaded when the dump was made: give missing ones placeholder hashes for the build.
+    used = set(defs.values())
+    for name in OPTIONAL_BIOMES:
+        if ("biome", name) not in defs:
+            h = 65000
+            while h in used: h -= 1
+            defs[("biome", name)] = h; used.add(h)
     bh = lambda name: defs[("biome", name)]
     print(f"{n} tiles from {tiles_csv.name}")
 
