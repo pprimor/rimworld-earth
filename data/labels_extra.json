@@ -91,6 +91,13 @@
    "lon": 100.0,
    "lat": 62.5,
    "radius_km": 300
+  },
+  {
+   "name": "Lake Eyre",
+   "def": "Lake",
+   "lon": 137.3,
+   "lat": -28.4,
+   "radius_km": 90
   }
  ],
  "exclude": [
@@ -108,6 +115,10 @@
   "Mediterranean Sea": [
    17.5,
    35.3
+  ],
+  "Lake Eyre": [
+   137.3,
+   -28.4
   ]
  }
 }

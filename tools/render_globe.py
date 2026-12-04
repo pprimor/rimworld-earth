@@ -35,11 +35,18 @@ COL = {"Ocean": "#1d2c44", "Lake": "#2e4f78", "SeaIce": "#c9d4e0", "IceSheet": "
        "AridShrubland": "#a8865a", "Desert": "#c9a46c", "ExtremeDesert": "#d6b47c",
        "Tundra": "#8a9180", "ColdBog": "#5f7466", "TemperateSwamp": "#566d4a", "TropicalSwamp": "#466449"}
 hexrgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float) / 255
+# the game's world map: warmer, lighter, slate sea
+MAP = {"Ocean": "#36445c", "Lake": "#4a6283", "SeaIce": "#d5dbe2", "IceSheet": "#eceff2",
+       "TemperateForest": "#7d8448", "BorealForest": "#5d6d4c", "TropicalRainforest": "#5b7a3c",
+       "AridShrubland": "#b08f66", "Desert": "#c4a77c", "ExtremeDesert": "#d0b489",
+       "Tundra": "#9a9888", "ColdBog": "#6f7c6c", "TemperateSwamp": "#687456", "TropicalSwamp": "#587052"}
 tile_rgb = np.array([hexrgb(COL.get(defs.get(("biome", b), ""), "#8a7a5a")) for b in biome])
+map_rgb = np.array([hexrgb(MAP.get(defs.get(("biome", b), ""), "#9a8a6a")) for b in biome])
 land = ~np.isin([defs.get(("biome", b)) for b in biome], ["Ocean", "Lake", "SeaIce"])
 # a little relief: mountains lighter and greyer
 hi = np.clip((elev - 1500) / 3000, 0, 1)[:, None] * land[:, None]
 tile_rgb = tile_rgb * (1 - 0.45 * hi) + np.array([0.62, 0.58, 0.52]) * 0.45 * hi
+map_rgb = map_rgb * (1 - 0.35 * hi) + np.array([0.55, 0.50, 0.44]) * 0.35 * hi
 river = np.zeros(len(biome), bool)
 for o, a in zip(np.frombuffer(L["tileRiverOrigins"], "<i4"), np.frombuffer(L["tileRiverAdjacency"], "u1")):
     river[o] = river[nb[o][a]] = True
@@ -53,8 +60,9 @@ def rot(lon0, lat0):
     return np.stack([right, np.cross(fwd, right), fwd])
 
 
-def globe(size, lon0, lat0, sun=(-0.55, 0.45, 0.70)):
-    """RGBA float image of one globe filling a size x size square."""
+def globe(size, lon0, lat0, sun=(-0.55, 0.45, 0.70), style="art"):
+    """RGBA float image of one globe filling a size x size square. style "art": lit by a low sun,
+    natural colours; "map": the game's world map, evenly lit."""
     s = size * 0.46
     yy, xx = np.mgrid[0:size, 0:size]
     u, v = (xx - size / 2 + 0.5) / s, -(yy - size / 2 + 0.5) / s
@@ -65,15 +73,16 @@ def globe(size, lon0, lat0, sun=(-0.55, 0.45, 0.70)):
     world = view[disc] @ rot(lon0, lat0)                           # -> world frame
     d, idx = tree.query(world, k=3)
     wt = 1 / np.maximum(d, 1e-6); wt /= wt.sum(1, keepdims=True)
-    rgb = (tile_rgb[idx] * wt[..., None]).sum(1)
+    pal = map_rgb if style == "map" else tile_rgb
+    rgb = (pal[idx] * wt[..., None]).sum(1) if style == "art" else pal[idx[:, 0]].copy()
     near = idx[:, 0]
-    rgb[river[near]] = rgb[river[near]] * 0.6 + hexrgb("#4f78a8") * 0.4
+    rgb[river[near]] = rgb[river[near]] * 0.6 + hexrgb("#4f78a8" if style == "art" else "#5d7fae") * 0.4
     sunv = np.array(sun) / np.linalg.norm(sun)
     lam = np.clip(view[disc] @ sunv, 0, 1)
-    light = 0.08 + 0.92 * lam ** 0.8
+    light = 0.08 + 0.92 * lam ** 0.8 if style == "art" else 0.55 + 0.45 * view[disc][:, 2] ** 0.5
     rgb = rgb * light[:, None]
     # sun glint on water
-    water = ~land[near]
+    water = ~land[near] & (style == "art")
     spec = np.clip(view[disc] @ ((sunv + [0, 0, 1]) / np.linalg.norm(sunv + [0, 0, 1])), 0, 1) ** 60
     rgb[water] += 0.25 * spec[water, None]
     out = np.zeros((size, size, 4))
@@ -135,8 +144,38 @@ thumb = stars(512 * SS, 512 * SS, 2)
 paste(thumb, globe(512 * SS, 15, 25), 0, 0)
 save(np.asarray(Image.fromarray((np.clip(thumb, 0, 1) * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)) / 255, preset / "Thumbnail.png")
 
+# Flavor.png, laid out like Worldbuilder's default: the world as the game's map shows it, labelled,
+# beside a portrait of the planet
+from PIL import ImageDraw, ImageFont
 H, W = 640, 1840
-flav = stars(H * SS, W * SS, 3)
-paste(flav, globe(int(H * 1.6) * SS, 10, 28), int(0.12 * W) * SS, int(-0.16 * H) * SS)   # Europe-Africa, big, cropped
-paste(flav, moon(int(H * 0.2) * SS), int(0.74 * W) * SS, int(0.58 * H) * SS)
-save(np.asarray(Image.fromarray((np.clip(flav, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS)) / 255, preset / "Flavor.png")
+LW, GAP = int(W * 0.383), 10                                     # left panel width, black gutter
+flav = np.zeros((H * SS, W * SS, 3))
+left = stars(H * SS, LW * SS, 4) * 0.8
+gs = int(H * 0.96) * SS
+LON0, LAT0 = 15, 30
+paste(left, globe(gs, LON0, LAT0, style="map"), (LW * SS - gs) // 2, (H * SS - gs) // 2)
+right = stars(H * SS, (W - LW - GAP) * SS, 3)
+paste(right, globe(int(H * 1.35) * SS, -55, 22), int(0.02 * W) * SS, int(0.05 * H) * SS)   # the Americas, cropped below
+paste(right, moon(int(H * 0.13) * SS), int(0.53 * W) * SS, int(0.62 * H) * SS)
+flav[:, :LW * SS] = left; flav[:, (LW + GAP) * SS:] = right
+img = Image.fromarray((np.clip(flav, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS)
+
+# labels on the map globe, as the game writes them: light, small, oceans in italics
+LABELS = [("Atlantic Ocean", -32, 22, 1), ("Mediterranean Sea", 18, 34.6, 1), ("Black Sea", 33.5, 43.4, 1),
+          ("Red Sea", 38, 20, 1), ("Norwegian Sea", 2, 68, 1), ("Indian Ocean", 62, 2, 1),
+          ("Sahara", 9, 23, 0), ("Arabian Desert", 46, 24, 0), ("Alps", 10, 46.4, 0), ("Scandinavia", 17, 63.5, 0),
+          ("Ural Mountains", 60, 58, 0), ("Congo Basin", 22, 0, 0), ("Greenland", -42, 72, 0), ("Kalahari", 22, -23, 0)]
+draw = ImageDraw.Draw(img)
+fonts = {1: ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Italic.ttf", 15),
+         0: ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 14)}
+R = rot(LON0, LAT0); rad = gs / SS * 0.46
+cx, cy = LW / 2, H / 2
+for text, lo, la, sea in LABELS:
+    l, p_ = np.radians(lo), np.radians(la)
+    u, v, w = R @ np.array([np.cos(p_) * np.cos(l), np.cos(p_) * np.sin(l), np.sin(p_)])
+    if w < 0.35: continue
+    x, y = cx + u * rad, cy - v * rad
+    bw = draw.textlength(text, font=fonts[sea])
+    draw.text((x - bw / 2 + 1, y - 7 + 1), text, font=fonts[sea], fill=(20, 24, 30))
+    draw.text((x - bw / 2, y - 7), text, font=fonts[sea], fill=(214, 214, 206) if sea else (236, 232, 222))
+img.save(preset / "Flavor.png"); print(preset / "Flavor.png")

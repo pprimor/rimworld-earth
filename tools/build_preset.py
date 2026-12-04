@@ -17,7 +17,7 @@ Inputs (see README):
   data/ecoregions/Ecoregions2017.shp  RESOLVE Ecoregions 2017 (Dinerstein et al., CC BY 4.0) -> biomes
   data/koppen/koppen_geiger_0p00833333.tif  Koppen-Geiger 1991-2020, Beck et al. 2023 (CC BY 4.0) -> alpine zones, gaps
 """
-import argparse, base64, csv, heapq, json, math, os, shutil, struct, zlib
+import argparse, base64, csv, heapq, json, math, os, re, shutil, struct, zlib
 from collections import deque
 from pathlib import Path
 
@@ -1072,6 +1072,38 @@ def add_distributaries(edges, river_dist, lon, lat, nbrs, is_water, ocean_like, 
     return mouths
 
 
+# Salt pans: lakes that are dry most years. Natural Earth's "Alkaline Lake" class mixes these with
+# wet salt lakes (Great Salt Lake, Dead Sea, Issyk-Kul), so: every Australian alkaline lake (Eyre,
+# Torrens, Gairdner, Frome, Mackay, Amadeus...) plus these. They become flat land under Geological
+# Landforms' "dry lake" landform instead of open water.
+DRY_LAKE_POINTS = {"Etosha": (16.3, -18.8), "Makgadikgadi": (25.6, -20.7), "Lop Nur": (90.3, 40.3),
+                   "Chott el Djerid": (8.4, 33.7), "Salar de Uyuni": (-67.5, -20.2)}
+AUSTRALIA = (110.0, 155.0, -45.0, -10.0)
+
+
+def dry_lake_tiles(lon, lat, nbrs, is_lake):
+    """Lake tiles of the salt pans: whole connected lake pieces near a pan."""
+    import shapely
+    from shapely.geometry import shape
+    pans = [shape(f["geometry"]) for f in json.load(open(ROOT / "data/ne_10m_lakes.geojson"))["features"]
+            if f["properties"].get("featurecla") == "Alkaline Lake" and f["geometry"]
+            and AUSTRALIA[0] <= shape(f["geometry"]).centroid.x <= AUSTRALIA[1]
+            and AUSTRALIA[2] <= shape(f["geometry"]).centroid.y <= AUSTRALIA[3]]
+    pans += [shapely.Point(x, y).buffer(0.6) for x, y in DRY_LAKE_POINTS.values()]
+    pan = shapely.union_all(pans).buffer(0.3)
+    lakes = set(int(t) for t in np.nonzero(is_lake)[0])
+    seen, out = set(), []
+    for t0 in lakes:
+        if t0 in seen: continue
+        comp, st = [], [t0]; seen.add(t0)
+        while st:
+            a = st.pop(); comp.append(a)
+            for b in nbrs[a]:
+                if b in lakes and b not in seen: seen.add(b); st.append(b)
+        if shapely.contains_xy(pan, lon[comp], lat[comp]).any(): out.extend(comp)
+    return sorted(out)
+
+
 # Real outlets of lakes whose outflow the burned terrain cannot decide: channels are burned far
 # below the land, which erases low divides (Chicago is a few metres above Lake Michigan).
 # Such a lake is entered by the priority flood only from its outlet, so all of it drains there.
@@ -1227,7 +1259,7 @@ def nice_name(props):
     return n
 
 
-def build_labels(lon, lat, nbrs, biome, names, region, xyz):
+def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
     """World features (map labels) from Natural Earth named regions, marine areas and big lakes,
     plus data/labels_extra.json. Each label owns the tiles inside its shape (land regions:
     land tiles; seas: water tiles), smaller shapes winning overlaps; it is drawn at the
@@ -1237,6 +1269,7 @@ def build_labels(lon, lat, nbrs, biome, names, region, xyz):
     from shapely.ops import polylabel
     n = len(lon); bname = np.array([names[int(b)] for b in biome])
     water = np.isin(bname, ["Ocean", "SeaIce"]); lake = bname == "Lake"; land = ~(water | lake)
+    lake = lake.copy(); lake[list(dry_tiles)] = True               # salt pans keep their lake label
     in_box = (lat >= region["lat"][0]) & (lat <= region["lat"][1]) & (lon >= region["lon"][0]) & (lon <= region["lon"][1])
     cands = []   # (name, def or 'biome'/'swamp', geometry, mask)
     for f in json.load(open(ROOT / "data/ne_10m_geography_regions_polys.geojson"))["features"]:
@@ -1679,6 +1712,26 @@ def main():
         if not hit: print(f"  delta {name}: no river mouth found")
     delta_tiles = sorted(set(delta_tiles))
     print(f"deltas: {len(delta_tiles)} river-mouth tiles")
+    # salt pans: land in the surrounding biome, flat, rivers end at their shore
+    dry_tiles = dry_lake_tiles(lon, lat, nbrs, biome == bh("Lake"))
+    dry = set(dry_tiles)
+    for k in [k for k in edges if k[0] in dry or k[1] in dry]: del edges[k]
+    todo = list(dry_tiles)
+    while todo:                                                    # fill from the shore inward
+        left = []
+        for t in todo:
+            ring = [u for u in nbrs[t] if not is_water[u] and u not in dry]
+            if not ring: left.append(t); continue
+            pick_ = lambda arr: max(set(int(arr[u]) for u in ring), key=lambda b: sum(1 for u in ring if arr[u] == b))
+            biome[t] = pick_(biome); biome_mod[t] = pick_(biome_mod)
+            seas_arr[t] = int(np.mean([seas_arr[u] for u in ring])); daily_arr[t] = int(np.mean([daily_arr[u] for u in ring]))
+            hill[t] = FLAT; swamp[t] = 0.0; is_water[t] = False
+        for t in todo:
+            if t not in left: dry.discard(t)
+        if len(left) == len(todo): break
+        todo = left
+    dry = set(dry_tiles)
+    print(f"dry lakes: {len(dry_tiles)} salt-pan tiles")
     place_oases(biome_mod, edges, nbrs, is_water, swamp, rain, bh, have)
     place_special(biome_mod, lon, lat, land_ids, bh, defs)
     names = {v: k[1] for k, v in defs.items() if k[0] == "biome"}
@@ -1691,7 +1744,7 @@ def main():
     biome_alt = np.full(n, 0xFF, np.uint8)
     for t in alt: biome_alt[t] = alt_names.index(names[int(biome_mod[t])])
     print("mod biomes (applied when loaded):", {x: int((biome_alt == i).sum()) for i, x in enumerate(alt_names)})
-    labels, tile_feature = build_labels(lon, lat, nbrs, biome, names, REGION, lonlat_to_xyz(lon, lat))
+    labels, tile_feature = build_labels(lon, lat, nbrs, biome, names, REGION, lonlat_to_xyz(lon, lat), dry_tiles)
     land_mask = ~np.isin(biome, [bh("Ocean"), bh("Lake")] + ([bh("SeaIce")] if have("SeaIce") else []))
     stones = stone_types(lon, lat, land_mask)
     sv, sc_ = np.unique([tuple(r) for r in stones[land_mask]], axis=0, return_counts=True)
@@ -1758,6 +1811,7 @@ def main():
         f.write(f"\t<seasonalAmplitudeDeflate>{deflate_b64(u16(seas_arr))}</seasonalAmplitudeDeflate>\n")
         f.write(f"\t<dailyAmplitudeDeflate>{deflate_b64(u16(daily_arr))}</dailyAmplitudeDeflate>\n")
         f.write("\t<deltaTiles>" + " ".join(map(str, delta_tiles)) + "</deltaTiles>\n")
+        f.write("\t<dryLakeTiles>" + " ".join(map(str, dry_tiles)) + "</dryLakeTiles>\n")
         f.write("\t<biomeNames>" + "".join(f"<li>{x}</li>" for x in alt_names) + "</biomeNames>\n")
         f.write(f"\t<biomesDeflate>{deflate_b64(biome_alt.tobytes())}</biomesDeflate>\n")
         f.write("\t<stoneNames>" + "".join(f"<li>{x}</li>" for x in STONES) + "</stoneNames>\n")
@@ -1768,6 +1822,11 @@ def main():
     preset = preset.replace("<name>Earth [No Factions]</name>", f"<name>{args.name}</name>", 1)
     preset = preset.replace("<name>Earth</name>", f"<name>{args.name}</name>", 1)
     preset = preset.replace("<saveIdeologies>True</saveIdeologies>", "<saveIdeologies>False</saveIdeologies>")
+    # no saved faction list: Worldbuilder then shows (and the world gets) the factions chosen in the game
+    preset = re.sub(r"<savedFactionDefs>\s*</savedFactionDefs>|<savedFactionDefs\s*/>", '<savedFactionDefs IsNull="True" />', preset)
+    preset = preset.replace("its once central place in human civilization.</description>",
+                            "its once central place in human civilization.\n\nThe real planet: its coastlines, mountains, climates, "
+                            "rivers and roads, from real data.</description>")
     (out_dir / "Preset.xml").write_text(preset, encoding="utf-8")
     print(f"wrote {out_dir}")
 

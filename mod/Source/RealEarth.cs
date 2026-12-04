@@ -41,6 +41,19 @@ namespace RealEarth
         /// River-mouth tiles of real deltas, from the preset; used once at world creation.
         public int[] DeltaTiles;
 
+        /// Salt-pan tiles (land in the preset), from the preset; used once at world creation.
+        public int[] DryLakeTiles;
+
+        private static int[] TileList(XmlDocument doc, string xpath, int n)
+        {
+            XmlNode node = doc.SelectSingleNode(xpath);
+            if (node == null) return null;
+            var list = new System.Collections.Generic.List<int>();
+            foreach (string w in node.InnerText.Split(new[] { ' ', '\n', '\t', '\r' }, StringSplitOptions.RemoveEmptyEntries))
+                if (int.TryParse(w, out int t) && t >= 0 && t < n) list.Add(t);
+            return list.ToArray();
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -90,15 +103,8 @@ namespace RealEarth
                 }
             }
             ApplyModBiomes(doc, surface, n);
-            DeltaTiles = null;
-            XmlNode deltaNode = doc.SelectSingleNode("//deltaTiles");
-            if (deltaNode != null)
-            {
-                var list = new System.Collections.Generic.List<int>();
-                foreach (string w in deltaNode.InnerText.Split(new[] { ' ', '\n', '\t', '\r' }, StringSplitOptions.RemoveEmptyEntries))
-                    if (int.TryParse(w, out int t) && t >= 0 && t < n) list.Add(t);
-                DeltaTiles = list.ToArray();
-            }
+            DeltaTiles = TileList(doc, "//deltaTiles", n);
+            DryLakeTiles = TileList(doc, "//dryLakeTiles", n);
             Decode();
         }
 
@@ -286,6 +292,9 @@ namespace RealEarth
                 // (it otherwise picks deltas at random among coastal landforms)
                 int deltas = Compat.PinLandform(__instance, comp.DeltaTiles, "RiverDelta");
                 if (deltas > 0) { Compat.InvalidateGL(); Log.Message($"[Real Earth] river deltas on {deltas} tiles."); }
+                // Salt pans: GL's dry lake (it would otherwise be a rare random pick on dry flats)
+                int dryLakes = Compat.PinLandform(__instance, comp.DryLakeTiles, "DryLake");
+                if (dryLakes > 0) { Compat.InvalidateGL(); Log.Message($"[Real Earth] dry lakes on {dryLakes} tiles."); }
                 foreach (Tile t in surface.Tiles) t.mutatorsNullable = null;
                 Rand.PushState(GenText.StableStringHash(__instance.info?.seedString ?? "RealEarth") ^ 0x5EA);
                 try { WorldGenStep_Mutators.AddMutatorsFromTile(surface); }
