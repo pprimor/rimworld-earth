@@ -14,8 +14,9 @@ from PIL import Image, ImageFilter
 from scipy.spatial import cKDTree
 
 RW = Path.home() / "Library/Application Support/RimWorld"
+from presets import find_preset
 name = sys.argv[1] if len(sys.argv) > 1 else "Real Earth"
-preset = RW / "Worldbuilder" / name
+preset = find_preset(name)
 txt = (preset / "TerrainData.xml").read_text(encoding="utf-8-sig")
 L = {k: zlib.decompress(base64.b64decode("".join(v.split())), -15) for k, v in re.findall(r"<(tile\w+)Deflate>(.*?)</\1Deflate>", txt, re.S)}
 biome = np.frombuffer(L["tileBiome"], "<u2")
@@ -179,3 +180,18 @@ for text, lo, la, sea in LABELS:
     draw.text((x - bw / 2 + 1, y - 7 + 1), text, font=fonts[sea], fill=(20, 24, 30))
     draw.text((x - bw / 2, y - 7), text, font=fonts[sea], fill=(214, 214, 206) if sea else (236, 232, 222))
 img.save(preset / "Flavor.png"); print(preset / "Flavor.png")
+
+# About/Preview.png, the Workshop picture (16:9), when the preset ships in the mod
+about = preset.parent.parent / "About"
+if preset.parent.name == "Worldbuilder" and about.is_dir():
+    PH, PW = 576, 1024
+    pv = stars(PH * SS, PW * SS, 5)
+    paste(pv, globe(int(PH * 1.25) * SS, 10, 30), int(0.30 * PW) * SS, int(0.10 * PH) * SS)
+    paste(pv, moon(int(PH * 0.12) * SS), int(0.10 * PW) * SS, int(0.62 * PH) * SS)
+    img = Image.fromarray((np.clip(pv, 0, 1) * 255).astype(np.uint8)).resize((PW, PH), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    title = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 64)
+    sub = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 24)
+    d.text((48, 44), "Real Earth", font=title, fill=(238, 234, 224))
+    d.text((52, 120), "The real planet, tile for tile", font=sub, fill=(200, 200, 192))
+    img.save(about / "Preview.png"); print(about / "Preview.png")

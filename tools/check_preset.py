@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 RW = Path.home() / "Library/Application Support/RimWorld"
+from presets import find_preset
 name = sys.argv[1] if len(sys.argv) > 1 else "Real Earth"
-txt = (RW / "Worldbuilder" / name / "TerrainData.xml").read_text(encoding="utf-8-sig")
+txt = (find_preset(name) / "TerrainData.xml").read_text(encoding="utf-8-sig")
 L = {k: zlib.decompress(base64.b64decode("".join(v.split())), -15) for k, v in re.findall(r"<(tile\w+)Deflate>(.*?)</\1Deflate>", txt, re.S)}
 biome = np.frombuffer(L["tileBiome"], "<u2"); elev = np.frombuffer(L["tileElevation"], "<u2").astype(int) - 8192
 temp = np.frombuffer(L["tileTemperature"], "<u2") / 10 - 300; rain = np.frombuffer(L["tileRainfall"], "<u2"); hill = np.frombuffer(L["tileHilliness"], "u1")
@@ -36,7 +37,7 @@ ro = np.frombuffer(L["tileRiverOrigins"], "<i4"); ra = np.frombuffer(L["tileRive
 links = {}
 for o, a, d in zip(ro, ra, rd):
     b = nb[int(o)][a]; links.setdefault(int(o), []).append(rdefs[d]); links.setdefault(b, []).append(rdefs[d])
-cx = (RW / "Worldbuilder" / name / "RealEarthClimate.xml").read_text()
+cx = (find_preset(name) / "RealEarthClimate.xml").read_text()
 C = {k: np.frombuffer(zlib.decompress(base64.b64decode("".join(v.split())), -15), "<u2") / 100 for k, v in re.findall(r"<(\w+)Deflate>(.*?)</\1Deflate>", cx, re.S)}
 print()
 for city, lo, la in [("Coimbra", -8.43, 40.21), ("Lisboa", -9.14, 38.72), ("Porto", -8.61, 41.15), ("Madrid", -3.70, 40.42), ("Zaragoza", -0.88, 41.65), ("Sevilla", -5.98, 37.39), ("Burgos", -3.70, 42.34)]:

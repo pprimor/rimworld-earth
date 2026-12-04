@@ -41,6 +41,9 @@ namespace RealEarth
         /// River-mouth tiles of real deltas, from the preset; used once at world creation.
         public int[] DeltaTiles;
 
+        /// Tiles given a biome from another mod at world creation (for the summary log line).
+        public static int ModBiomeTiles;
+
         /// Salt-pan tiles (land in the preset), from the preset; used once at world creation.
         public int[] DryLakeTiles;
 
@@ -103,6 +106,7 @@ namespace RealEarth
                 }
             }
             ApplyModBiomes(doc, surface, n);
+            ModBiomeTiles = 0;
             DeltaTiles = TileList(doc, "//deltaTiles", n);
             DryLakeTiles = TileList(doc, "//dryLakeTiles", n);
             Decode();
@@ -135,9 +139,15 @@ namespace RealEarth
                 tile.PrimaryBiome = defs[i];
                 applied[i]++;
             }
-            var parts = new System.Collections.Generic.List<string>();
-            for (int i = 0; i < names.Count; i++) parts.Add(names[i] + (defs[i] == null ? " (not loaded)" : "=" + applied[i]));
-            Log.Message("[Real Earth] mod biomes: " + string.Join(", ", parts));
+            int total = 0;
+            for (int i = 0; i < names.Count; i++) total += applied[i];
+            ModBiomeTiles = total;
+            if (Prefs.DevMode)
+            {
+                var parts = new System.Collections.Generic.List<string>();
+                for (int i = 0; i < names.Count; i++) parts.Add(names[i] + (defs[i] == null ? " (not loaded)" : "=" + applied[i]));
+                Log.Message("[Real Earth] mod biomes: " + string.Join(", ", parts));
+            }
         }
 
         /// Raw-deflate decode, refusing to expand past maxBytes (a crafted file could otherwise
@@ -218,10 +228,24 @@ namespace RealEarth
     /// load its climate ranges and run the game's own tile-feature (mutator) assignment,
     /// which Worldbuilder skips. That gives coasts, caves, mountains, river features and
     /// Geological Landforms features from the real terrain.
-    [HarmonyPatch(typeof(World_FinalizeInit_Patch), nameof(World_FinalizeInit_Patch.RestoreWorld))]
+    [HarmonyPatch]
     public static class Patch_RestoreWorld
     {
         public const string ClimateFile = "RealEarthClimate.xml";
+
+        private static System.Reflection.MethodBase target;
+
+        // Worldbuilder's own method: if an update renames it, say so instead of failing silently
+        public static bool Prepare()
+        {
+            target ??= AccessTools.Method(AccessTools.TypeByName("Worldbuilder.World_FinalizeInit_Patch"), "RestoreWorld");
+            if (target == null)
+                Log.Error("[Real Earth] this Worldbuilder version has no World_FinalizeInit_Patch.RestoreWorld; "
+                    + "Real Earth worlds will load without their climate, labels and tile features. Please report it.");
+            return target != null;
+        }
+
+        public static System.Reflection.MethodBase TargetMethod() => target;
 
         // RestoreWorld is static but its first parameter is literally named "__instance", which
         // Harmony reserves (null for static methods). Take the arguments by position instead.
@@ -282,7 +306,7 @@ namespace RealEarth
                     if (lf?.GetValue(c) is System.Collections.Generic.List<bool> learned)
                         while (learned.Count < __instance.features.features.Count) learned.Add(false);
                 }
-                if (labels > 0) Log.Message($"[Real Earth] {labels} map labels placed.");
+
 
                 step = "add tile features";
                 // Geological Landforms caches per-tile info and mutators; it was filled from the
@@ -291,10 +315,10 @@ namespace RealEarth
                 // Real deltas: pin Geological Landforms' RiverDelta on the big rivers' mouth tiles
                 // (it otherwise picks deltas at random among coastal landforms)
                 int deltas = Compat.PinLandform(__instance, comp.DeltaTiles, "RiverDelta");
-                if (deltas > 0) { Compat.InvalidateGL(); Log.Message($"[Real Earth] river deltas on {deltas} tiles."); }
+                if (deltas > 0) Compat.InvalidateGL();
                 // Salt pans: GL's dry lake (it would otherwise be a rare random pick on dry flats)
                 int dryLakes = Compat.PinLandform(__instance, comp.DryLakeTiles, "DryLake");
-                if (dryLakes > 0) { Compat.InvalidateGL(); Log.Message($"[Real Earth] dry lakes on {dryLakes} tiles."); }
+                if (dryLakes > 0) Compat.InvalidateGL();
                 foreach (Tile t in surface.Tiles) t.mutatorsNullable = null;
                 Rand.PushState(GenText.StableStringHash(__instance.info?.seedString ?? "RealEarth") ^ 0x5EA);
                 try { WorldGenStep_Mutators.AddMutatorsFromTile(surface); }
@@ -314,8 +338,10 @@ namespace RealEarth
                     withMutators++;
                     foreach (var m in effective) counts[m.defName] = counts.TryGetValue(m.defName, out int c) ? c + 1 : 1;
                 }
-                Log.Message("[Real Earth] river tiles: " + riverTiles + "; features: " + string.Join(", ", System.Linq.Enumerable.Select(counts, kv => kv.Key + "=" + kv.Value)));
-                Log.Message($"[Real Earth] '{preset.name}': climate ranges loaded ({comp.Active}), tile features on {withMutators} tiles.");
+                if (Prefs.DevMode)
+                    Log.Message("[Real Earth] river tiles: " + riverTiles + "; features: " + string.Join(", ", System.Linq.Enumerable.Select(counts, kv => kv.Key + "=" + kv.Value)));
+                Log.Message($"[Real Earth] '{preset.name}' loaded: real climate {(comp.Active ? "on" : "OFF")}, {labels} map labels, "
+                    + $"{WorldComponent_RealEarthClimate.ModBiomeTiles} tiles with mod biomes, {deltas} river deltas, {dryLakes} dry lakes, tile features on {withMutators} tiles.");
             }
             catch (Exception e)
             {
@@ -357,7 +383,7 @@ namespace RealEarth
             foreach (WorldComponent c in world.components) if (dataType.IsInstanceOfType(c)) { store = c; break; }
             if (get == null || ctor == null || commit == null || landforms == null || store == null)
             {
-                Log.Warning("[Real Earth] Geological Landforms API not as expected; river deltas left to chance.");
+                Log.WarningOnce("[Real Earth] Geological Landforms API not as expected; river deltas and dry lakes left to chance.", 0x5EA1);
                 return 0;
             }
             int done = 0;

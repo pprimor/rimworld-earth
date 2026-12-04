@@ -1,0 +1,45 @@
+Real Earth: credits and data sources
+
+The world is built from the data below. Each source keeps its own licence; the CC BY sources
+require this attribution. The tiles hold values derived from them (averaged per ~30 km tile), not
+the original datasets.
+
+Elevation
+  Amante, C. and B.W. Eakins, 2009. ETOPO1 1 Arc-Minute Global Relief Model: Procedures, Data
+  Sources and Analysis. NOAA Technical Memorandum NESDIS NGDC-24. NOAA National Geophysical Data
+  Center (ice surface, via ERDDAP, used at 3 arc-minutes). Public domain.
+
+Climate
+  Fick, S.E. and R.J. Hijmans, 2017. WorldClim 2: new 1-km spatial resolution climate surfaces for
+  global land areas. International Journal of Climatology 37 (12): 4302-4315. CC BY 4.0.
+
+Climate zones (Koppen-Geiger)
+  Beck, H.E. et al., 2023. High-resolution (1 km) Koppen-Geiger maps for 1901-2099 based on
+  constrained CMIP6 projections. Scientific Data 10, 724. CC BY 4.0.
+
+Ecoregions
+  Dinerstein, E. et al., 2017. An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.
+  BioScience 67 (6): 534-545. RESOLVE Ecoregions 2017. CC BY 4.0.
+
+Wetlands
+  Lehner, B. et al., 2025. Mapping the world's inland surface waters: an upgrade to the Global Lakes
+  and Wetlands Database (GLWD v2). Earth System Science Data 17 (6): 2277-2329.
+  doi:10.5194/essd-17-2277-2025. CC BY 4.0.
+
+Sea ice
+  National Snow and Ice Data Center. Sea Ice Index, Version 4 (G02135). Boulder, Colorado USA.
+  doi:10.7265/a98x-0f50.
+
+Rock types
+  Hartmann, J. and N. Moosdorf, 2012. The new global lithological map database GLiM: A
+  representation of rock properties at the Earth surface. Geochemistry, Geophysics, Geosystems 13,
+  Q12004. Data: PANGAEA, doi:10.1594/PANGAEA.788537. CC BY 3.0.
+
+Rivers, lakes, coastlines, regions, roads and towns
+  Natural Earth, 1:10m. Public domain. naturalearthdata.com
+
+Map labels
+  Wikidata. CC0.
+
+The world loads through Worldbuilder (ferny); deltas and dry lakes use Geological Landforms
+(m00nl1ght) when it is loaded.

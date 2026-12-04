@@ -15,19 +15,21 @@ trunk roads ancient asphalt roads, other roads dirt roads.
 
 ## Build
 
-    uv run tools/build_preset.py --region world     # ~90 s, ~5.5 GB RAM
+    uv run tools/build_preset.py --region world     # ~2.5 min, ~5.5 GB RAM
+    uv run tools/render_globe.py                     # preset pictures + About/Preview.png
 
-Writes `~/Library/Application Support/RimWorld/Worldbuilder/Real Earth/`. The tile grid and def
-hashes come from an in-game dump (`<SaveData>/EarthDump/`, written by `helper/` when that folder
-exists). The build prints river checks (each named river must reach its real mouth).
+The world preset goes in the mod, `mod/Worldbuilder/Real Earth/` (Worldbuilder loads presets from a
+mod's `Worldbuilder/` folder; built, so not in git). Test regions (`--region iberia`) go to the
+game's own `<SaveData>/Worldbuilder/`. The tile grid and def hashes come from an in-game dump
+(`<SaveData>/EarthDump/`, written by `helper/` when that folder exists). The build prints river
+checks (each named river must reach its real mouth).
 `uv run tools/render_preset.py "Real Earth" out.png lonmin,lonmax,latmin,latmax` draws a region.
-`uv run tools/render_globe.py` draws the preset's pictures (`Thumbnail.png`, `Flavor.png`) from its tiles.
 
 Mod: `cd mod/Source && dotnet build -c Release` builds `mod/1.7/Assemblies/RealEarth.dll` (.NET 10,
-against the 1.7 game in `RimWorld.app/Contents/MacOS`). Copy `mod/About` and `mod/1.7` into
-`<RimWorld>/Mods/RealEarth/` (1.7 reads local mods there, no longer inside the app; copies, not
-links; restart the game). 1.6 is not supported: its DLL was a .NET 4.8 build that the current
-source no longer targets.
+against the 1.7 game in `RimWorld.app/Contents/MacOS`). Install by copying `mod/About`, `mod/1.7`,
+`mod/Worldbuilder` and `mod/Credits.txt` into `<RimWorld>/Mods/RealEarth/` (1.7 reads local mods
+there; copies, not links; restart the game). That folder is also what gets uploaded. 1.6 is not
+supported: its DLL was a .NET 4.8 build that the current source no longer targets.
 
 ## Data
 
@@ -37,7 +39,7 @@ downloaded and ignored by git:
 
 | Data | Source | Licence |
 |---|---|---|
-| Elevation `data/etopo_world/` | NOAA ETOPO global relief, 3′, via ERDDAP | public domain |
+| Elevation `data/etopo_world/` | NOAA ETOPO1 (ice surface), 3′, via ERDDAP | public domain |
 | Climate `data/worldclim/` | WorldClim 2.1, 10′ bioclim | CC BY 4.0 |
 | Köppen `data/koppen/` | Beck et al. 2023 | CC BY 4.0 |
 | Ecoregions `data/ecoregions/` | RESOLVE Ecoregions 2017, Dinerstein et al. | CC BY 4.0 |

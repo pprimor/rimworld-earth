@@ -888,8 +888,16 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
     if kind is None: return None
     if kind == "forest_steppe": return "RRP_Prairie" if have("RRP_Prairie") else "TemperateForest"
     if kind == "grass":
+        # wet mountain grassland (Southern Alps tussock, 2000+ mm): alpine above, beech forest in
+        # the valleys a ~30 km tile spans; never dry scrub
+        if biome_num == 10 and rain >= 1000: return "Tundra" if warm_q < 10 else "TemperateForest"
         if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"   # Kazakh, Lower Volga, Anatolia
-        return "RRP_Prairie" if have("RRP_Prairie") else "AridShrubland"               # forest steppe, Pontic black earth
+        if have("RRP_Prairie"): return "RRP_Prairie"                                     # forest steppe, Pontic black earth
+        # no grassland biome: grass that gets enough rain for its warmth (Canterbury Plains, Pampas,
+        # tallgrass prairie, western Ukraine) grows like temperate forest country; the dry steppes
+        # (Central Otago, Patagonia, Mongolia, Kazakhstan) are shrubland
+        if biome_num == 8 and rain >= 500 and rain >= 27.0 * (temp + 10.0): return "TemperateForest"
+        return "AridShrubland"
     if kind == "med":
         return "AridShrubland" if rain < 520 and rain < 30.0 * (temp + 7.0) else "TemperateForest"
     if kind == "desert":
@@ -901,7 +909,12 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         if rain >= 200: return "AridShrubland"
         return "Desert" if rain >= 90 else "ExtremeDesert"
     if eco in FOREST_SAVANNA and rain >= 1300: return "TropicalRainforest"
-    if kind == "savanna": return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
+    if kind == "savanna":
+        if have("RRP_Savanna"): return "RRP_Savanna"
+        # subtropical grassland with a cool season and plenty of rain (Uruguayan savanna, ~1200 mm,
+        # Espinal) is temperate country; the tropical savannas stay shrubland
+        if cold_q < 18 and rain >= 500 and rain >= 27.0 * (temp + 10.0): return "TemperateForest"
+        return "AridShrubland"
     if kind == "dry_tropical":
         if have("RRP_Savanna"): return "RRP_Savanna"
         # without a savanna biome, grade by rain: the Caatinga, South Deccan and Sonoran dry
@@ -1528,11 +1541,78 @@ def deflate_b64(raw: bytes) -> str:
     return "\n".join(s[i:i + 100] for i in range(0, len(s), 100))
 
 
+PRESET_DESCRIPTION = (
+    "Earth, tile for tile. Coastlines, mountains, climate, rivers, lakes and roads come from real "
+    "elevation, climate and map data, so every tile sits where it does on the real planet, with its "
+    "real seasons.\n\nThe land is real; the factions are RimWorld's.")
+
+
+def preset_dir(name, for_world):
+    """The shipped world goes in the mod (Worldbuilder loads presets from a mod's Worldbuilder/
+    folder); test regions go to the game's own presets folder."""
+    return (ROOT / "mod" / "Worldbuilder" / name) if for_world else (RW / "Worldbuilder" / name)
+
+
+def preset_xml(name, biomes):
+    """Worldbuilder's Preset.xml: terrain and map labels saved, factions and ideologies not (the
+    game's own are used), so the preset holds only the land."""
+    from xml.sax.saxutils import escape
+    li = "".join(f"\n\t\t<li>{b}</li>" for b in biomes)
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<worldPreset>
+\t<name>{escape(name)}</name>
+\t<planetType>Midworld</planetType>
+\t<difficulty>3</difficulty>
+\t<biomes>{li}
+\t</biomes>
+\t<landmarks IsNull="True" />
+\t<features>
+\t\t<li>Mountain</li>
+\t\t<li>Caves</li>
+\t\t<li>Coast</li>
+\t\t<li>River</li>
+\t</features>
+\t<description>{escape(PRESET_DESCRIPTION)}</description>
+\t<saveFactions>True</saveFactions>
+\t<saveIdeologies>False</saveIdeologies>
+\t<saveTerrain>True</saveTerrain>
+\t<saveBases>True</saveBases>
+\t<saveMapMarkers>True</saveMapMarkers>
+\t<saveMapText>True</saveMapText>
+\t<scenParts IsNull="True" />
+\t<scenPartDefs IsNull="True" />
+\t<customizationDefaults>
+\t\t<keys />
+\t\t<values />
+\t</customizationDefaults>
+\t<factionSettlementCustomizationDefaults IsNull="True" />
+\t<factionNameOverrides IsNull="True" />
+\t<factionDescriptionOverrides IsNull="True" />
+\t<presetStories />
+\t<savedFactionDefs IsNull="True" />
+\t<savedSettlementsData />
+\t<savedMapMarkersData />
+\t<savedMapTextFeaturesData />
+\t<worldInfo>
+\t\t<name>{escape(name)}</name>
+\t\t<planetCoverage>1</planetCoverage>
+\t\t<seedString>Earth</seedString>
+\t\t<persistentRandomValue>1543835476</persistentRandomValue>
+\t\t<overallRainfall>Normal</overallRainfall>
+\t\t<overallTemperature>Normal</overallTemperature>
+\t\t<initialMapSize>(250, 1, 250)</initialMapSize>
+\t\t<factions IsNull="True" />
+\t</worldInfo>
+</worldPreset>
+"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", choices=sorted(REGIONS), default="iberia")
     ap.add_argument("--name", default=None)
-    ap.add_argument("--template", default=str(Path.home() / "Library/Application Support/Steam/steamapps/workshop/content/294100/3534543546/Worldbuilder/Earth [No Factions]/Preset.xml"))
+    ap.add_argument("--out", default=None, help="preset folder (default: the mod's Worldbuilder/ for the world, "
+                    "else the game's own Worldbuilder presets folder)")
     args = ap.parse_args()
     global REGION
     REGION = REGIONS[args.region]
@@ -1786,7 +1866,7 @@ def main():
         "tileRoadAdjacency": np.asarray(g_adj, np.uint8).tobytes(),
         "tileRoadDef": u16(g_def),
     }
-    out_dir = RW / "Worldbuilder" / args.name
+    out_dir = Path(args.out) if args.out else preset_dir(args.name, for_world=args.region == "world")
     out_dir.mkdir(parents=True, exist_ok=True)
     with open(out_dir / "TerrainData.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8"?>\n<terrainData>\n')
@@ -1818,16 +1898,8 @@ def main():
         f.write(f"\t<stonesDeflate>{deflate_b64(stones.tobytes())}</stonesDeflate>\n")
         f.write("</realEarthClimate>\n")
 
-    preset = Path(args.template).read_text(encoding="utf-8-sig")
-    preset = preset.replace("<name>Earth [No Factions]</name>", f"<name>{args.name}</name>", 1)
-    preset = preset.replace("<name>Earth</name>", f"<name>{args.name}</name>", 1)
-    preset = preset.replace("<saveIdeologies>True</saveIdeologies>", "<saveIdeologies>False</saveIdeologies>")
-    # no saved faction list: Worldbuilder then shows (and the world gets) the factions chosen in the game
-    preset = re.sub(r"<savedFactionDefs>\s*</savedFactionDefs>|<savedFactionDefs\s*/>", '<savedFactionDefs IsNull="True" />', preset)
-    preset = preset.replace("its once central place in human civilization.</description>",
-                            "its once central place in human civilization.\n\nThe real planet: its coastlines, mountains, climates, "
-                            "rivers and roads, from real data.</description>")
-    (out_dir / "Preset.xml").write_text(preset, encoding="utf-8")
+    used = [b for b in sorted(CORE_BIOMES) if ("biome", b) in defs and (biome == bh(b)).any()]
+    (out_dir / "Preset.xml").write_text(preset_xml(args.name, used), encoding="utf-8")
     print(f"wrote {out_dir}")
 
 

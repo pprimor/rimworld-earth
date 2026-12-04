@@ -4,11 +4,23 @@
   <author>primor</author>
   <packageId>primor.realearth</packageId>
   <supportedVersions><li>1.7</li></supportedVersions>
-  <description>A Worldbuilder world built from real elevation, climate and river data, so coordinates, temperatures and rivers match the real Earth.
+  <description>Earth as a RimWorld world, built from real data: elevation, climate, ecoregions, wetlands, rivers, lakes, rock types and roads. Every tile sits where it does on the real planet (tiles are about 30 km across), with its real temperatures and seasons.
 
-When a Real Earth world is created this mod also adds the coast, cave, mountain and river tile features (including Geological Landforms ones) and applies each tile's real seasonal and daily temperature range.
+Pick "Real Earth" on the Choose world page. The factions are the ones you choose, placed as usual.
 
-The world uses vanilla biomes. With Realistic Planets loaded, savanna, steppe, prairie, cold desert, permafrost and oasis tiles switch to its biomes when the world is created; with Medieval Overhaul, the old-growth forests become Dark Forest.</description>
+What the mod adds at world creation:
+- each tile's real seasonal and daily temperature range
+- the real rock types (from the GLiM lithology map)
+- coast, cave, mountain and river tile features from the real terrain
+- map labels for oceans, seas, deserts, mountain ranges and big lakes
+- modern roads as ancient roads, joining real towns
+
+Optional:
+- Geological Landforms: real river deltas (with the major delta branches) and salt pans as dry lakes
+- Realistic Planets: savanna, steppe, prairie, cold desert, permafrost and oasis tiles
+- Medieval Overhaul: old-growth forests as Dark Forest
+
+Data: NOAA ETOPO1, WorldClim 2, Beck et al. Koppen-Geiger, RESOLVE Ecoregions 2017, GLWD v2, NSIDC Sea Ice Index, GLiM, Natural Earth, Wikidata. Full citations and licences in Credits.txt.</description>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
     <li><packageId>ferny.worldbuilder</packageId><displayName>Worldbuilder</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3522102833</steamWorkshopUrl></li>

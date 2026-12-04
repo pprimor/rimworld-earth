@@ -16,3 +16,6 @@ decomp/
 tools/.bin/
 __pycache__/
 .DS_Store
+
+# Built presets (regenerate with tools/build_preset.py and tools/render_globe.py)
+mod/Worldbuilder/
