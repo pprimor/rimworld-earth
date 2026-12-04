@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 RW = Path.home() / "Library/Application Support/RimWorld"
-name = sys.argv[1] if len(sys.argv) > 1 else "Real Earth (Iberia test)"
+name = sys.argv[1] if len(sys.argv) > 1 else "Real Earth"
 txt = (RW / "Worldbuilder" / name / "TerrainData.xml").read_text(encoding="utf-8-sig")
 L = {k: zlib.decompress(base64.b64decode("".join(v.split())), -15) for k, v in re.findall(r"<(tile\w+)Deflate>(.*?)</\1Deflate>", txt, re.S)}
 biome = np.frombuffer(L["tileBiome"], "<u2"); elev = np.frombuffer(L["tileElevation"], "<u2").astype(int) - 8192

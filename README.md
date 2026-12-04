@@ -21,6 +21,7 @@ Writes `~/Library/Application Support/RimWorld/Worldbuilder/Real Earth/`. The ti
 hashes come from an in-game dump (`<SaveData>/EarthDump/`, written by `helper/` when that folder
 exists). The build prints river checks (each named river must reach its real mouth).
 `uv run tools/render_preset.py "Real Earth" out.png lonmin,lonmax,latmin,latmax` draws a region.
+`uv run tools/render_globe.py` draws the preset's pictures (`Thumbnail.png`, `Flavor.png`) from its tiles.
 
 Mod: `cd mod/Source && dotnet build -c Release` builds `mod/1.7/Assemblies/RealEarth.dll` (.NET 10,
 against the 1.7 game in `RimWorld.app/Contents/MacOS`). Copy `mod/About` and `mod/1.7` into

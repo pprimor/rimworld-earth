@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 RW = Path.home() / "Library/Application Support/RimWorld"
-name = sys.argv[1] if len(sys.argv) > 1 else "Real Earth (Iberia test)"
+name = sys.argv[1] if len(sys.argv) > 1 else "Real Earth"
 out = sys.argv[2] if len(sys.argv) > 2 else "/tmp/preset.png"
 bbox = tuple(map(float, sys.argv[3].split(","))) if len(sys.argv) > 3 else (-10.5, 4.8, 35.5, 44.5)
 txt = (RW / "Worldbuilder" / name / "TerrainData.xml").read_text(encoding="utf-8-sig")

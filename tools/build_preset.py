@@ -17,7 +17,7 @@ Inputs (see README):
   data/ecoregions/Ecoregions2017.shp  RESOLVE Ecoregions 2017 (Dinerstein et al., CC BY 4.0) -> biomes
   data/koppen/koppen_geiger_0p00833333.tif  Koppen-Geiger 1991-2020, Beck et al. 2023 (CC BY 4.0) -> alpine zones, gaps
 """
-import argparse, base64, csv, json, math, os, shutil, struct, zlib
+import argparse, base64, csv, heapq, json, math, os, shutil, struct, zlib
 from collections import deque
 from pathlib import Path
 
@@ -993,6 +993,84 @@ DELTAS = [
     ("Fraser", -123.2, 49.1, 0.3), ("Colorado", -114.8, 31.8, 0.4),
 ]
 
+# Distributaries: (river, fork lon, lat, second mouth lon, lat). The drainage gives each tile one
+# downstream neighbour, so a delta reaches the sea once; these add the other big branches, one
+# river size smaller. A branch whose mouth already has the main river beside it is skipped.
+DISTRIBUTARIES = [
+    ("Nile (Damietta)", 31.15, 30.15, 31.82, 31.50),
+    ("Danube (Chilia)", 28.75, 45.25, 29.75, 45.40), ("Danube (St George)", 28.75, 45.25, 29.62, 44.88),
+    ("Rhine (IJssel)", 6.05, 51.85, 5.85, 52.55),
+    ("Ganges (Hooghly)", 87.95, 24.80, 88.05, 21.70),
+    ("Mekong (Bassac)", 104.92, 11.55, 106.30, 9.50),
+    ("Niger (Forcados)", 6.45, 5.40, 5.35, 5.35), ("Niger (Nun)", 6.45, 5.40, 6.08, 4.30),
+    ("Lena (Bykovsky)", 126.80, 72.35, 129.20, 71.85), ("Lena (Olenyok channel)", 126.80, 72.35, 123.30, 73.05),
+    ("Volga (Buzan)", 48.00, 46.40, 49.00, 45.90), ("Volga (Bakhtemir)", 48.00, 46.40, 47.50, 45.60),
+    ("Mississippi (Atchafalaya)", -91.60, 31.00, -91.30, 29.45),
+    ("Irrawaddy (Pathein)", 95.40, 17.60, 94.30, 15.95),
+    ("Orinoco (Manamo)", -62.30, 8.55, -62.20, 9.95),
+    ("Mackenzie (west)", -134.10, 67.60, -136.40, 68.90), ("Mackenzie (east)", -134.10, 67.60, -134.40, 69.45),
+    ("Rhone (Petit Rhone)", 4.63, 43.68, 4.35, 43.45),
+]
+
+
+def add_distributaries(edges, river_dist, lon, lat, nbrs, is_water, ocean_like, land_ids, elev):
+    """Route each DISTRIBUTARIES branch from the river at its fork to the coast near its real mouth,
+    over land off the river's own channels. Returns the branch mouth tiles (for the delta landform)."""
+    xyz = lonlat_to_xyz(lon, lat)
+    land = np.asarray(land_ids)
+    coast = np.array([t for t in land if any(ocean_like[u] for u in nbrs[t])])
+    ctree, ltree = cKDTree(xyz[coast]), cKDTree(xyz[land])
+    mouths, made = [], 0
+    for name, fx, fy, mx, my in DISTRIBUTARIES:
+        river_tiles = {t for e in edges for t in e}
+        # fork: the biggest river tile within two rings of the point
+        _, k = ltree.query(lonlat_to_xyz(np.array([fx]), np.array([fy]))[0]); t0 = int(land[k])
+        ring = {t0} | {u for v in nbrs[t0] for u in [v] + list(nbrs[v])}
+        size = lambda t: max((RIVER_ORDER.index(d) for e, d in edges.items() if t in e), default=-1)
+        fork = max((u for u in ring if u in river_tiles and not is_water[u]), key=size, default=None)
+        _, k = ctree.query(lonlat_to_xyz(np.array([mx]), np.array([my]))[0]); goal = int(coast[k])
+        if fork is None or size(fork) < 1:
+            print(f"  distributary {name}: no river at the fork"); continue
+        # the fork's own channels to the sea (main stem and branches already added)
+        adj = {}
+        for a, b in edges: adj.setdefault(a, []).append(b); adj.setdefault(b, []).append(a)
+        main, st = {fork}, [fork]
+        while st:
+            t = st.pop()
+            for u in adj.get(t, ()):
+                if u not in main and not is_water[u] and river_dist[u] > river_dist[t]: main.add(u); st.append(u)
+        if goal in main or any(u in main for u in nbrs[goal]):
+            print(f"  distributary {name}: the river already reaches the sea there"); continue
+        # A* over land, off the river's own channels; lower ground is cheaper (deltas run through the lowlands)
+        gx = xyz[goal]
+        h = lambda t: np.linalg.norm(xyz[t] - gx) / 0.0047
+        best, prev, pq = {fork: 0.0}, {fork: None}, [(h(fork), 0.0, fork)]
+        while pq:
+            f, c, t = heapq.heappop(pq)
+            if t == goal or c > 40: break
+            if c > best[t]: continue
+            for u in nbrs[t]:
+                if is_water[u] or u in main: continue
+                cu = c + 1.0 + min(1.0, max(0.0, elev[u]) / 200.0)
+                if cu < best.get(u, 1e18):
+                    best[u] = cu; prev[u] = t; heapq.heappush(pq, (cu + h(u), cu, u))
+        if goal not in prev:
+            print(f"  distributary {name}: no route"); continue
+        path, t = [], goal
+        while t is not None: path.append(t); t = prev[t]
+        path = path[::-1]
+        sea = min((u for u in nbrs[goal] if ocean_like[u]), key=lambda u: np.linalg.norm(xyz[u] - lonlat_to_xyz(np.array([mx]), np.array([my]))[0]))
+        path.append(sea)
+        dname = RIVER_ORDER[size(fork) - 1]
+        for i, (a, b) in enumerate(zip(path, path[1:])):
+            k = (min(a, b), max(a, b))          # crossing a smaller river: the bigger def wins
+            if k not in edges or RIVER_ORDER.index(edges[k]) < RIVER_ORDER.index(dname): edges[k] = dname
+            if not is_water[b]: river_dist[b] = max(int(river_dist[b]), min(255, int(river_dist[fork]) + i + 1))
+        mouths.append(goal); made += 1
+        print(f"  distributary {name}: {len(path) - 2} tiles, {dname}")
+    print(f"distributaries: {made} of {len(DISTRIBUTARIES)}")
+    return mouths
+
 
 # Real outlets of lakes whose outflow the burned terrain cannot decide: channels are burned far
 # below the land, which erases low divides (Chicago is a few metres above Lake Michigan).
@@ -1592,8 +1670,8 @@ def main():
     biome_mod[is_water] = biome[is_water]
     # river-mouth tiles of the major deltas (land, on a river, touching the sea)
     ocean_like = (biome == bh("Ocean")) | ((biome == bh("SeaIce")) if have("SeaIce") else False)
+    delta_tiles = add_distributaries(edges, river_dist, lon, lat, nbrs, is_water, ocean_like, land_ids, elev)
     river_tiles = {t for e in edges for t in e}
-    delta_tiles = []
     for name, x, y, r in DELTAS:
         d = np.degrees(np.arccos(np.clip(lonlat_to_xyz(lon[reg_ids], lat[reg_ids]) @ lonlat_to_xyz(np.array([x]), np.array([y]))[0], -1, 1)))
         hit = [int(t) for t in reg_ids[d <= r] if int(t) in river_tiles and not is_water[t] and any(ocean_like[u] for u in nbrs[int(t)])]
