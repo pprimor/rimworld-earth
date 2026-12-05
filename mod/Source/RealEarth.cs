@@ -16,6 +16,29 @@ namespace RealEarth
         static RealEarthMod()
         {
             new Harmony("primor.realearth").PatchAll(typeof(RealEarthMod).Assembly);
+            // Vanilla breaks every map label wider than 150 UI pixels onto two lines
+            // (WorldFeatures.TextWrapThreshold, a dev tweak value), whatever the label's size on
+            // the globe: "Hawaiian / Islands" along its chain. Labels break only where their name
+            // says so instead (see Patch_LabelLineBreaks).
+            var wrap = AccessTools.Field(typeof(WorldFeatures), "TextWrapThreshold");
+            if (wrap != null) wrap.SetValue(null, Patch_LabelLineBreaks.Threshold);
+            else Log.Warning("[Real Earth] WorldFeatures.TextWrapThreshold not found; map labels may wrap");
+        }
+    }
+
+    /// Map labels break where their name has a line break: saved as \n in the world file (the
+    /// game turns it into a break on load), or typed as \n into Worldbuilder's name field (shown
+    /// as a break right away). Only map labels are wrapped at Threshold, so other text is untouched.
+    [HarmonyPatch(typeof(GenText), nameof(GenText.WordWrapAt))]
+    public static class Patch_LabelLineBreaks
+    {
+        public const float Threshold = 100000f;
+
+        static bool Prefix(string text, float length, ref string __result)
+        {
+            if (length != Threshold) return true;
+            __result = text?.Replace("\\n", "\n");
+            return false;
         }
     }
 

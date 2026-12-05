@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Real Earth: label reference map</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1f2735; color: #dde3ea; font: 13px/1.4 -apple-system, system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; cursor: grab; }
+  canvas.drag { cursor: grabbing; }
+  #panel { position: fixed; top: 10px; left: 10px; background: rgba(20,26,36,.88); padding: 10px 12px; border-radius: 6px; width: 250px; }
+  #panel h1 { font-size: 14px; margin: 0 0 6px; }
+  #panel label { display: block; }
+  #panel input[type=search] { width: 100%; box-sizing: border-box; margin: 6px 0; padding: 4px 6px; background: #2b3546; color: #fff; border: 1px solid #45526a; border-radius: 4px; }
+  #results div { cursor: pointer; padding: 1px 0; } #results div:hover { color: #fff; text-decoration: underline; }
+  #pos { position: fixed; bottom: 10px; left: 10px; background: rgba(20,26,36,.88); padding: 4px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+  #tip { position: fixed; pointer-events: none; background: rgba(12,16,24,.94); padding: 6px 9px; border-radius: 5px; display: none; max-width: 300px; border: 1px solid #45526a; }
+  #tip b { font-size: 14px; } .k { color: #93a1b5; }
+  .hint { color: #93a1b5; font-size: 12px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>Label reference map</h1>
+  <label><input type="checkbox" id="f-region" checked> Natural Earth regions</label>
+  <label><input type="checkbox" id="f-sea" checked> Natural Earth seas</label>
+  <label><input type="checkbox" id="f-lake" checked> Natural Earth lakes</label>
+  <label><input type="checkbox" id="f-wd" checked> Wikidata features</label>
+  <label><input type="checkbox" id="f-known"> Well known only (≥ 30k views/yr)</label>
+  <label><input type="checkbox" id="f-all"> Show all (ignore zoom and overlaps)</label>
+  <input type="search" id="q" placeholder="Find a name…">
+  <div id="results"></div>
+  <div class="hint">Drag to pan, scroll to zoom. Hover a name for details. Brighter = better known.</div>
+</div>
+<div id="pos"></div>
+<div id="tip"></div>
+<script>
+const DATA = /*DATA*/[];
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const img = new Image(); img.src = "base.jpg";
+let W = 8192, H = 4096;                       // base image size (world px at scale 1)
+let scale = 0.25, ox = 0, oy = 0;             // screen = world * scale + offset
+const $ = id => document.getElementById(id);
+function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; draw(); }
+const toWorld = (lon, lat) => [(lon + 180) / 360 * W, (90 - lat) / 180 * H];
+const toLonLat = (sx, sy) => { const wx = ((sx - ox) / scale % W + W) % W, wy = (sy - oy) / scale; return [wx / W * 360 - 180, 90 - wy / H * 180]; };
+// web-map zoom equivalent: the whole world is 256 * 2^z px wide
+const zoom = () => Math.log2(W * scale / devicePixelRatio / 256);
+function kind(d) { return d.s === "Wikidata" ? "wd" : d.s.endsWith("region") ? "region" : d.s.endsWith("sea") ? "sea" : "lake"; }
+function visible(d) {
+  if (!$("f-" + kind(d)).checked) return false;
+  if ($("f-known").checked && !(d.v >= 30000)) return false;
+  return $("f-all").checked || zoom() + 0.5 >= d.z;
+}
+let shown = [];
+function draw() {
+  const dpr = devicePixelRatio;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#1f2735"; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (img.complete) {
+    ctx.imageSmoothingEnabled = scale < 1;
+    for (let k = -1; k <= 1; k++) {                       // wrap east-west
+      const x = ox + k * W * scale;
+      if (x + W * scale < 0 || x > cv.width) continue;
+      ctx.drawImage(img, x, oy, W * scale, H * scale);
+    }
+  }
+  shown = [];
+  const z = zoom();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  // like a web map: most important first (shown from further out, then better known), and a
+  // name that would overlap one already drawn waits until you zoom in
+  const list = DATA.filter(visible).sort((a, b) => a.z - b.z || (b.v || 0) - (a.v || 0));
+  const placed = [];
+  for (const d of list) {
+    const [wx, wy] = toWorld(d.x, d.y);
+    for (let k = -1; k <= 1; k++) {
+      const sx = wx * scale + ox + k * W * scale, sy = wy * scale + oy;
+      if (sx < -200 || sx > cv.width + 200 || sy < -50 || sy > cv.height + 50) continue;
+      const big = Math.max(0, 7 - d.z);                    // earlier-shown names are bigger
+      const px = (10 + big * 2.2 + Math.max(0, z - d.z) * 1.2) * dpr;
+      const known = d.v == null ? 0.55 : Math.min(1, 0.35 + Math.log10(Math.max(d.v, 1)) / 6);
+      ctx.font = `${d.s.endsWith("sea") || d.s.endsWith("lake") ? "italic " : ""}${Math.round(px)}px -apple-system, system-ui, sans-serif`;
+      const tw = ctx.measureText(d.n).width, pad = 4 * dpr;
+      const box = [sx - tw / 2 - pad, sx + tw / 2 + pad, sy - px / 2 - pad, sy + px / 2 + pad];
+      if (!$("f-all").checked && placed.some(b => box[0] < b[1] && box[1] > b[0] && box[2] < b[3] && box[3] > b[2])) continue;
+      placed.push(box);
+      ctx.lineWidth = 3 * dpr; ctx.strokeStyle = "rgba(15,20,30,.55)";
+      ctx.strokeText(d.n, sx, sy);
+      ctx.fillStyle = d.s === "Wikidata" ? `rgba(255,226,170,${known})` : d.s.endsWith("region") ? `rgba(255,255,255,${known})` : `rgba(180,215,255,${known})`;
+      ctx.fillText(d.n, sx, sy);
+      const w = ctx.measureText(d.n).width;
+      shown.push({ d, x0: sx - w / 2, x1: sx + w / 2, y0: sy - px / 2, y1: sy + px / 2 });
+    }
+  }
+}
+function tip(e) {
+  const dpr = devicePixelRatio, mx = e.clientX * dpr, my = e.clientY * dpr;
+  const [lo, la] = toLonLat(mx, my);
+  $("pos").textContent = `lon ${lo.toFixed(2)}  lat ${la.toFixed(2)}   zoom ${zoom().toFixed(1)}`;
+  const hit = shown.slice().reverse().find(s => mx >= s.x0 && mx <= s.x1 && my >= s.y0 && my <= s.y1);
+  const t = $("tip");
+  if (!hit) { t.style.display = "none"; return; }
+  const d = hit.d, fmt = v => v == null ? "–" : v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? Math.round(v / 1e3) + "k" : v;
+  t.innerHTML = `<b>${d.n}</b><br><span class="k">${d.s}${d.c ? " · " + d.c : ""}${d.r != null ? " · rank " + d.r : ""}</span><br>` +
+    `<span class="k">English Wikipedia:</span> ${fmt(d.v)} views/yr` + (d.sl ? ` · ${d.sl} languages` : "") + "<br>" +
+    (d.a ? `<span class="k">area:</span> ${d.a.toLocaleString()} km²<br>` : "") +
+    `<span class="k">suggested Worldbuilder size:</span> ${d.sz ?? "–"}<br>` +
+    `<span class="k">label point:</span> ${d.x}, ${d.y} · <span class="k">appears at zoom</span> ${d.z}`;
+  t.style.display = "block";
+  t.style.left = Math.min(e.clientX + 14, innerWidth - 310) + "px"; t.style.top = (e.clientY + 14) + "px";
+}
+let drag = null;
+cv.addEventListener("mousedown", e => { drag = [e.clientX, e.clientY, ox, oy]; cv.classList.add("drag"); });
+addEventListener("mouseup", () => { drag = null; cv.classList.remove("drag"); });
+addEventListener("mousemove", e => {
+  if (drag) { ox = drag[2] + (e.clientX - drag[0]) * devicePixelRatio; oy = drag[3] + (e.clientY - drag[1]) * devicePixelRatio; ox = ((ox % (W * scale)) + W * scale) % (W * scale) - W * scale; draw(); }
+  tip(e);
+});
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  const dpr = devicePixelRatio, mx = e.clientX * dpr, my = e.clientY * dpr;
+  const f = Math.exp(-e.deltaY * 0.0015), ns = Math.min(8, Math.max(cv.width / W / 1.2, scale * f));
+  ox = mx - (mx - ox) * ns / scale; oy = my - (my - oy) * ns / scale; scale = ns; draw(); tip(e);
+}, { passive: false });
+for (const id of ["f-region", "f-sea", "f-lake", "f-wd", "f-known", "f-all"]) $(id).addEventListener("change", draw);
+$("q").addEventListener("input", () => {
+  const q = $("q").value.trim().toLowerCase(), r = $("results"); r.innerHTML = "";
+  if (q.length < 2) return;
+  for (const d of DATA.filter(d => d.n.toLowerCase().includes(q)).slice(0, 12)) {
+    const el = document.createElement("div"); el.textContent = `${d.n} (${d.s})`;
+    el.onclick = () => { scale = Math.max(scale, 1); const [wx, wy] = toWorld(d.x, d.y); ox = cv.width / 2 - wx * scale; oy = cv.height / 2 - wy * scale; $("f-all").checked = false; draw(); };
+    r.appendChild(el);
+  }
+});
+img.onload = () => { W = img.width; H = img.height; scale = cv.width / W; oy = (cv.height - H * scale) / 2; draw(); };
+addEventListener("resize", resize); resize();
+</script>
+</body>
+</html>

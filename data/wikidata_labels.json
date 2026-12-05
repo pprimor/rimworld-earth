@@ -18,7 +18,8 @@
 "lon": 8.615,
 "lat": 46.578055555,
 "area_km2": 190000.0,
-"sitelinks": 215
+"sitelinks": 215,
+"views": 387594
 },
 {
 "qid": "Q5451",
@@ -27,7 +28,8 @@
 "lon": 84.0,
 "lat": 29.0,
 "area_km2": 600000.0,
-"sitelinks": 213
+"sitelinks": 213,
+"views": 594536
 },
 {
 "qid": "Q5456",
@@ -54,7 +56,8 @@
 "lon": -4.239166666,
 "lat": 40.24,
 "area_km2": 596740.0,
-"sitelinks": 167
+"sitelinks": 167,
+"views": 508165
 },
 {
 "qid": "Q5765",
@@ -63,7 +66,8 @@
 "lon": 3.0,
 "lat": 39.5,
 "area_km2": 4991.66,
-"sitelinks": 165
+"sitelinks": 165,
+"views": 317319
 },
 {
 "qid": "Q5463",
@@ -72,7 +76,8 @@
 "lon": -113.8,
 "lat": 44.15,
 "area_km2": null,
-"sitelinks": 163
+"sitelinks": 163,
+"views": 497276
 },
 {
 "qid": "Q35942",
@@ -90,7 +95,8 @@
 "lon": 35.0,
 "lat": 39.0,
 "area_km2": 756000.0,
-"sitelinks": 146
+"sitelinks": 146,
+"views": 708520
 },
 {
 "qid": "Q35600",
@@ -99,7 +105,8 @@
 "lon": 59.0,
 "lat": 60.0,
 "area_km2": null,
-"sitelinks": 140
+"sitelinks": 140,
+"views": 310548
 },
 {
 "qid": "Q36755",
@@ -108,7 +115,8 @@
 "lon": 34.0,
 "lat": 29.5,
 "area_km2": 60000.0,
-"sitelinks": 134
+"sitelinks": 134,
+"views": 339748
 },
 {
 "qid": "Q38095",
@@ -117,7 +125,8 @@
 "lon": -90.55,
 "lat": -0.666666666,
 "area_km2": 7880.0,
-"sitelinks": 134
+"sitelinks": 134,
+"views": 570921
 },
 {
 "qid": "Q12431",
@@ -126,7 +135,8 @@
 "lon": 0.6,
 "lat": 42.7,
 "area_km2": 19000.0,
-"sitelinks": 133
+"sitelinks": 133,
+"views": 235869
 },
 {
 "qid": "Q1288",
@@ -135,7 +145,8 @@
 "lon": 25.5,
 "lat": 47.0,
 "area_km2": null,
-"sitelinks": 129
+"sitelinks": 129,
+"views": 440318
 },
 {
 "qid": "Q583",
@@ -153,7 +164,8 @@
 "lon": -4.0,
 "lat": 55.0,
 "area_km2": 315161.56,
-"sitelinks": 124
+"sitelinks": 124,
+"views": 281537
 },
 {
 "qid": "Q42070",
@@ -162,7 +174,8 @@
 "lon": 103.0,
 "lat": 42.5,
 "area_km2": 2354460.0,
-"sitelinks": 118
+"sitelinks": 118,
+"views": 280667
 },
 {
 "qid": "Q5477",
@@ -171,7 +184,8 @@
 "lon": 45.0,
 "lat": 42.5,
 "area_km2": 477165.0,
-"sitelinks": 117
+"sitelinks": 117,
+"views": 189581
 },
 {
 "qid": "Q40556",
@@ -180,7 +194,8 @@
 "lon": 48.0,
 "lat": 9.5,
 "area_km2": 2000000.0,
-"sitelinks": 117
+"sitelinks": 117,
+"views": 229962
 },
 {
 "qid": "Q43467",
@@ -189,7 +204,8 @@
 "lon": 102.0,
 "lat": 16.0,
 "area_km2": 2413620.0,
-"sitelinks": 110
+"sitelinks": 110,
+"views": 164785
 },
 {
 "qid": "Q47700",
@@ -198,7 +214,8 @@
 "lon": 22.0,
 "lat": -23.0,
 "area_km2": 930000.0,
-"sitelinks": 106
+"sitelinks": 106,
+"views": 156153
 },
 {
 "qid": "Q3803",
@@ -207,7 +224,8 @@
 "lon": 123.590277777,
 "lat": -10.163611111,
 "area_km2": 87000.0,
-"sitelinks": 106
+"sitelinks": 106,
+"views": 72063
 },
 {
 "qid": "Q1285",
@@ -216,7 +234,8 @@
 "lon": 13.565555555,
 "lat": 42.469166666,
 "area_km2": null,
-"sitelinks": 105
+"sitelinks": 105,
+"views": 111404
 },
 {
 "qid": "Q993",
@@ -225,7 +244,8 @@
 "lon": 160.0,
 "lat": 57.0,
 "area_km2": 270000.0,
-"sitelinks": 105
+"sitelinks": 105,
+"views": 238382
 },
 {
 "qid": "Q130978",
@@ -261,7 +281,8 @@
 "lon": -69.25,
 "lat": -24.5,
 "area_km2": 1813005.0,
-"sitelinks": 104
+"sitelinks": 104,
+"views": 301606
 },
 {
 "qid": "Q145694",
@@ -270,7 +291,8 @@
 "lon": 14.0,
 "lat": 42.0,
 "area_km2": 131336.31,
-"sitelinks": 103
+"sitelinks": 103,
+"views": 92436
 },
 {
 "qid": "Q5472",
@@ -279,7 +301,8 @@
 "lon": 71.0,
 "lat": 35.0,
 "area_km2": null,
-"sitelinks": 102
+"sitelinks": 102,
+"views": 247969
 },
 {
 "qid": "Q93259",
@@ -288,7 +311,8 @@
 "lon": -61.0,
 "lat": 14.0,
 "area_km2": 14364.0,
-"sitelinks": 102
+"sitelinks": 102,
+"views": 184757
 },
 {
 "qid": "Q4204",
@@ -297,7 +321,8 @@
 "lon": 8.15,
 "lat": 48.3,
 "area_km2": 6009.2,
-"sitelinks": 101
+"sitelinks": 101,
+"views": 332637
 },
 {
 "qid": "Q25389",
@@ -306,7 +331,8 @@
 "lon": 9.20105,
 "lat": 55.62955,
 "area_km2": 29777.0,
-"sitelinks": 101
+"sitelinks": 101,
+"views": 165223
 },
 {
 "qid": "Q5469",
@@ -315,7 +341,8 @@
 "lon": 76.508888888,
 "lat": 35.883055555,
 "area_km2": null,
-"sitelinks": 100
+"sitelinks": 100,
+"views": 229330
 },
 {
 "qid": "Q5474",
@@ -324,7 +351,8 @@
 "lon": 80.125277777,
 "lat": 42.0375,
 "area_km2": null,
-"sitelinks": 100
+"sitelinks": 100,
+"views": 153178
 },
 {
 "qid": "Q78967",
@@ -333,7 +361,8 @@
 "lon": 22.3,
 "lat": 37.4,
 "area_km2": 22200.0,
-"sitelinks": 100
+"sitelinks": 100,
+"views": 220965
 },
 {
 "qid": "Q130135",
@@ -342,7 +371,8 @@
 "lon": -7.916111111,
 "lat": 31.061944444,
 "area_km2": null,
-"sitelinks": 99
+"sitelinks": 99,
+"views": 225807
 },
 {
 "qid": "Q483134",
@@ -351,7 +381,8 @@
 "lon": 127.0,
 "lat": 37.5,
 "area_km2": 220849.3,
-"sitelinks": 99
+"sitelinks": 99,
+"views": 574139
 },
 {
 "qid": "Q93332",
@@ -360,7 +391,8 @@
 "lon": -79.0,
 "lat": 38.0,
 "area_km2": null,
-"sitelinks": 98
+"sitelinks": 98,
+"views": 826171
 },
 {
 "qid": "Q162843",
@@ -369,7 +401,8 @@
 "lon": 34.916666666,
 "lat": 30.5,
 "area_km2": 13000.0,
-"sitelinks": 98
+"sitelinks": 98,
+"views": 136924
 },
 {
 "qid": "Q161750",
@@ -378,7 +411,8 @@
 "lon": 71.99975,
 "lat": 39.001944444,
 "area_km2": 120000.0,
-"sitelinks": 97
+"sitelinks": 97,
+"views": 173795
 },
 {
 "qid": "Q5955",
@@ -387,7 +421,8 @@
 "lon": 89.0,
 "lat": 49.0,
 "area_km2": null,
-"sitelinks": 96
+"sitelinks": 96,
+"views": 139710
 },
 {
 "qid": "Q18758",
@@ -396,7 +431,8 @@
 "lon": 100.0,
 "lat": 7.0,
 "area_km2": 242363.8,
-"sitelinks": 95
+"sitelinks": 95,
+"views": 88050
 },
 {
 "qid": "Q159621",
@@ -405,7 +441,8 @@
 "lon": 83.820277777,
 "lat": 28.596111111,
 "area_km2": null,
-"sitelinks": 94
+"sitelinks": 94,
+"views": 54361
 },
 {
 "qid": "Q12707",
@@ -423,7 +460,8 @@
 "lon": 82.2,
 "lat": 38.9,
 "area_km2": 337000.0,
-"sitelinks": 92
+"sitelinks": 92,
+"views": 154249
 },
 {
 "qid": "Q82613",
@@ -441,7 +479,8 @@
 "lon": 60.0,
 "lat": 39.0,
 "area_km2": 400000.0,
-"sitelinks": 91
+"sitelinks": 91,
+"views": 58108
 },
 {
 "qid": "Q73169",
@@ -450,7 +489,8 @@
 "lon": 14.0,
 "lat": 63.0,
 "area_km2": 750000.0,
-"sitelinks": 91
+"sitelinks": 91,
+"views": 73584
 },
 {
 "qid": "Q131377",
@@ -459,7 +499,8 @@
 "lon": 15.0,
 "lat": -23.0,
 "area_km2": 81000.0,
-"sitelinks": 90
+"sitelinks": 90,
+"views": 70110
 },
 {
 "qid": "Q166131",
@@ -468,7 +509,8 @@
 "lon": -67.8639,
 "lat": 18.2176,
 "area_km2": 228662.0,
-"sitelinks": 89
+"sitelinks": 89,
+"views": 113107
 },
 {
 "qid": "Q133423",
@@ -486,7 +528,8 @@
 "lon": 47.0,
 "lat": 33.666667,
 "area_km2": 533512.0,
-"sitelinks": 88
+"sitelinks": 88,
+"views": 150824
 },
 {
 "qid": "Q179842",
@@ -495,7 +538,8 @@
 "lon": 88.0,
 "lat": 33.0,
 "area_km2": 2500000.0,
-"sitelinks": 88
+"sitelinks": 88,
+"views": 181375
 },
 {
 "qid": "Q208643",
@@ -504,7 +548,8 @@
 "lon": 126.546886941,
 "lat": -2.080581841,
 "area_km2": 2000000.0,
-"sitelinks": 88
+"sitelinks": 88,
+"views": 74204
 },
 {
 "qid": "Q3237",
@@ -513,7 +558,8 @@
 "lon": 13.4,
 "lat": 54.45,
 "area_km2": 926.0,
-"sitelinks": 87
+"sitelinks": 87,
+"views": 55985
 },
 {
 "qid": "Q178543",
@@ -522,7 +568,8 @@
 "lon": -113.5,
 "lat": 28.0,
 "area_km2": 143382.4,
-"sitelinks": 86
+"sitelinks": 86,
+"views": 71096
 },
 {
 "qid": "Q153732",
@@ -531,7 +578,8 @@
 "lon": 145.78,
 "lat": 16.7,
 "area_km2": 1018.0,
-"sitelinks": 86
+"sitelinks": 86,
+"views": 234135
 },
 {
 "qid": "Q171132",
@@ -540,7 +588,8 @@
 "lon": 25.166666666,
 "lat": 37.0,
 "area_km2": 2572.0,
-"sitelinks": 86
+"sitelinks": 86,
+"views": 96141
 },
 {
 "qid": "Q172697",
@@ -549,7 +598,8 @@
 "lon": -139.6,
 "lat": -8.9,
 "area_km2": 997.0,
-"sitelinks": 86
+"sitelinks": 86,
+"views": 165083
 },
 {
 "qid": "Q165608",
@@ -558,7 +608,8 @@
 "lon": 36.0,
 "lat": 68.0,
 "area_km2": 100000.0,
-"sitelinks": 84
+"sitelinks": 84,
+"views": 98185
 },
 {
 "qid": "Q192626",
@@ -567,7 +618,8 @@
 "lon": -156.15,
 "lat": 20.75,
 "area_km2": 16636.0,
-"sitelinks": 84
+"sitelinks": 84,
+"views": 368936
 },
 {
 "qid": "Q170427",
@@ -576,7 +628,8 @@
 "lon": 24.97626,
 "lat": 42.78421,
 "area_km2": 11596.0,
-"sitelinks": 83
+"sitelinks": 83,
+"views": 62026
 },
 {
 "qid": "Q4527",
@@ -585,7 +638,8 @@
 "lon": 77.061111111,
 "lat": 10.169722222,
 "area_km2": 160000.0,
-"sitelinks": 83
+"sitelinks": 83,
+"views": 181928
 },
 {
 "qid": "Q172691",
@@ -594,7 +648,8 @@
 "lon": 71.001666666,
 "lat": 26.984444444,
 "area_km2": 200000.0,
-"sitelinks": 83
+"sitelinks": 83,
+"views": 141036
 },
 {
 "qid": "Q185018",
@@ -603,7 +658,8 @@
 "lon": 54.783333333,
 "lat": 80.566666666,
 "area_km2": 16134.0,
-"sitelinks": 83
+"sitelinks": 83,
+"views": 101665
 },
 {
 "qid": "Q151985",
@@ -612,7 +668,8 @@
 "lon": 5.666666666,
 "lat": 50.25,
 "area_km2": null,
-"sitelinks": 82
+"sitelinks": 82,
+"views": 156688
 },
 {
 "qid": "Q172556",
@@ -621,7 +678,8 @@
 "lon": 33.0019,
 "lat": 36.9964,
 "area_km2": null,
-"sitelinks": 82
+"sitelinks": 82,
+"views": 80945
 },
 {
 "qid": "Q123377",
@@ -630,7 +688,8 @@
 "lon": -7.0,
 "lat": 58.0,
 "area_km2": 7200.0,
-"sitelinks": 82
+"sitelinks": 82,
+"views": 222522
 },
 {
 "qid": "Q186233",
@@ -639,7 +698,8 @@
 "lon": 92.75,
 "lat": 12.5,
 "area_km2": 6408.0,
-"sitelinks": 82
+"sitelinks": 82,
+"views": 219012
 },
 {
 "qid": "Q186822",
@@ -648,7 +708,8 @@
 "lon": 14.666388888,
 "lat": 68.333055555,
 "area_km2": 1227.0,
-"sitelinks": 82
+"sitelinks": 82,
+"views": 106641
 },
 {
 "qid": "Q484725",
@@ -657,7 +718,8 @@
 "lon": 51.796111,
 "lat": 36.075833,
 "area_km2": 155970.0,
-"sitelinks": 81
+"sitelinks": 81,
+"views": 47529
 },
 {
 "qid": "Q26777",
@@ -666,7 +728,8 @@
 "lon": -119.57,
 "lat": 37.73,
 "area_km2": 63118.299999999996,
-"sitelinks": 81
+"sitelinks": 81,
+"views": 255634
 },
 {
 "qid": "Q1283",
@@ -675,7 +738,8 @@
 "lon": 12.163056,
 "lat": 46.613056,
 "area_km2": 15942.0,
-"sitelinks": 80
+"sitelinks": 80,
+"views": 472705
 },
 {
 "qid": "Q187871",
@@ -684,7 +748,8 @@
 "lon": 84.0,
 "lat": 36.0,
 "area_km2": null,
-"sitelinks": 79
+"sitelinks": 79,
+"views": 87849
 },
 {
 "qid": "Q118388",
@@ -693,7 +758,8 @@
 "lon": -116.865280555,
 "lat": 36.456938888,
 "area_km2": 7770.0,
-"sitelinks": 79
+"sitelinks": 79,
+"views": 303942
 },
 {
 "qid": "Q169966",
@@ -702,7 +768,8 @@
 "lon": 77.0,
 "lat": 15.0,
 "area_km2": 1000000.0,
-"sitelinks": 79
+"sitelinks": 79,
+"views": 164104
 },
 {
 "qid": "Q185605",
@@ -720,7 +787,8 @@
 "lon": -64.8,
 "lat": 18.2,
 "area_km2": 650.0,
-"sitelinks": 79
+"sitelinks": 79,
+"views": 127166
 },
 {
 "qid": "Q4526",
@@ -729,7 +797,8 @@
 "lon": 88.75,
 "lat": 21.75,
 "area_km2": 10277.0,
-"sitelinks": 78
+"sitelinks": 78,
+"views": 189161
 },
 {
 "qid": "Q183295",
@@ -738,7 +807,8 @@
 "lon": 29.533333333,
 "lat": -29.366666666,
 "area_km2": null,
-"sitelinks": 78
+"sitelinks": 78,
+"views": 84996
 },
 {
 "qid": "Q145165",
@@ -747,7 +817,8 @@
 "lon": 129.259722222,
 "lat": -29.152222222,
 "area_km2": 348750.0,
-"sitelinks": 77
+"sitelinks": 77,
+"views": 33963
 },
 {
 "qid": "Q163758",
@@ -756,7 +827,8 @@
 "lon": -85.617222222,
 "lat": -78.525555555,
 "area_km2": null,
-"sitelinks": 76
+"sitelinks": 76,
+"views": 131960
 },
 {
 "qid": "Q85377",
@@ -765,7 +837,8 @@
 "lon": -90.0,
 "lat": 75.0,
 "area_km2": 1424500.0,
-"sitelinks": 76
+"sitelinks": 76,
+"views": 57421
 },
 {
 "qid": "Q118920",
@@ -774,7 +847,8 @@
 "lon": -151.4,
 "lat": -16.85,
 "area_km2": 1590.0,
-"sitelinks": 76
+"sitelinks": 76,
+"views": 108946
 },
 {
 "qid": "Q486324",
@@ -792,7 +866,8 @@
 "lon": 170.624,
 "lat": -43.365,
 "area_km2": null,
-"sitelinks": 75
+"sitelinks": 75,
+"views": 49172
 },
 {
 "qid": "Q184382",
@@ -810,7 +885,8 @@
 "lon": 107.694722222,
 "lat": 75.361111111,
 "area_km2": 400000.0,
-"sitelinks": 75
+"sitelinks": 75,
+"views": 39244
 },
 {
 "qid": "Q179883",
@@ -828,7 +904,8 @@
 "lon": -141.76,
 "lat": -18.75,
 "area_km2": 850.0,
-"sitelinks": 75
+"sitelinks": 75,
+"views": 42358
 },
 {
 "qid": "Q755123",
@@ -846,7 +923,8 @@
 "lon": 19.973888888,
 "lat": 49.200555555,
 "area_km2": 786.0,
-"sitelinks": 74
+"sitelinks": 74,
+"views": 82320
 },
 {
 "qid": "Q186547",
@@ -855,7 +933,8 @@
 "lon": 14.0,
 "lat": 65.0,
 "area_km2": null,
-"sitelinks": 74
+"sitelinks": 74,
+"views": 50005
 },
 {
 "qid": "Q208299",
@@ -864,7 +943,8 @@
 "lon": 42.368055555,
 "lat": 18.267222222,
 "area_km2": 2330000.0,
-"sitelinks": 74
+"sitelinks": 74,
+"views": 72380
 },
 {
 "qid": "Q1002",
@@ -882,7 +962,8 @@
 "lon": -121.76,
 "lat": 46.8505,
 "area_km2": 150000.0,
-"sitelinks": 73
+"sitelinks": 73,
+"views": 211451
 },
 {
 "qid": "Q184364",
@@ -891,7 +972,8 @@
 "lon": 63.461388888,
 "lat": 42.441111111,
 "area_km2": 298000.0,
-"sitelinks": 73
+"sitelinks": 73,
+"views": 21511
 },
 {
 "qid": "Q639912",
@@ -918,7 +1000,8 @@
 "lon": 38.75,
 "lat": 33.4,
 "area_km2": 518000.0,
-"sitelinks": 72
+"sitelinks": 72,
+"views": 22904
 },
 {
 "qid": "Q72499",
@@ -936,7 +1019,8 @@
 "lon": 96.0,
 "lat": 52.75,
 "area_km2": null,
-"sitelinks": 71
+"sitelinks": 71,
+"views": 24333
 },
 {
 "qid": "Q179528",
@@ -954,7 +1038,8 @@
 "lon": 98.25,
 "lat": 79.75,
 "area_km2": 37000.0,
-"sitelinks": 71
+"sitelinks": 71,
+"views": 56885
 },
 {
 "qid": "Q190048",
@@ -963,7 +1048,8 @@
 "lon": 9.0,
 "lat": 25.666666666,
 "area_km2": 72000.0,
-"sitelinks": 70
+"sitelinks": 70,
+"views": 43064
 },
 {
 "qid": "Q192583",
@@ -972,7 +1058,8 @@
 "lon": 147.0,
 "lat": -25.0,
 "area_km2": null,
-"sitelinks": 70
+"sitelinks": 70,
+"views": 85605
 },
 {
 "qid": "Q184355",
@@ -981,7 +1068,8 @@
 "lon": -115.475,
 "lat": 35.008333333,
 "area_km2": 124000.0,
-"sitelinks": 70
+"sitelinks": 70,
+"views": 283185
 },
 {
 "qid": "Q106447",
@@ -1008,7 +1096,8 @@
 "lon": 50.0,
 "lat": 20.0,
 "area_km2": 680000.0,
-"sitelinks": 69
+"sitelinks": 69,
+"views": 122956
 },
 {
 "qid": "Q84170",
@@ -1017,7 +1106,8 @@
 "lon": -70.99884,
 "lat": 56.00027,
 "area_km2": 1400000.0,
-"sitelinks": 69
+"sitelinks": 69,
+"views": 26834
 },
 {
 "qid": "Q486986",
@@ -1026,7 +1116,8 @@
 "lon": 43.110863,
 "lat": 43.000509,
 "area_km2": null,
-"sitelinks": 68
+"sitelinks": 68,
+"views": 35588
 },
 {
 "qid": "Q237660",
@@ -1044,7 +1135,8 @@
 "lon": 29.5,
 "lat": 45.2,
 "area_km2": 4178.0,
-"sitelinks": 68
+"sitelinks": 68,
+"views": 85337
 },
 {
 "qid": "Q202207",
@@ -1053,7 +1145,8 @@
 "lon": 9.798888888,
 "lat": 45.330277777,
 "area_km2": 47820.0,
-"sitelinks": 68
+"sitelinks": 68,
+"views": 64216
 },
 {
 "qid": "Q192305",
@@ -1080,7 +1173,8 @@
 "lon": 6.813052777,
 "lat": 50.417105555,
 "area_km2": 5300.0,
-"sitelinks": 67
+"sitelinks": 67,
+"views": 44688
 },
 {
 "qid": "Q36034",
@@ -1098,7 +1192,8 @@
 "lon": -112.926111111,
 "lat": 32.26,
 "area_km2": 310800.0,
-"sitelinks": 67
+"sitelinks": 67,
+"views": 182287
 },
 {
 "qid": "Q650872",
@@ -1107,7 +1202,8 @@
 "lon": 22.9,
 "lat": -19.4,
 "area_km2": 22866.3,
-"sitelinks": 67
+"sitelinks": 67,
+"views": 101610
 },
 {
 "qid": "Q118350",
@@ -1116,7 +1212,8 @@
 "lon": 147.0375,
 "lat": 7.3825,
 "area_km2": 1160.0,
-"sitelinks": 67
+"sitelinks": 67,
+"views": 94632
 },
 {
 "qid": "Q6489",
@@ -1125,7 +1222,8 @@
 "lon": 24.574166666,
 "lat": 41.601111111,
 "area_km2": 18000.0,
-"sitelinks": 66
+"sitelinks": 66,
+"views": 34851
 },
 {
 "qid": "Q319288",
@@ -1134,7 +1232,8 @@
 "lon": 38.166666666,
 "lat": 10.0,
 "area_km2": null,
-"sitelinks": 66
+"sitelinks": 66,
+"views": 51362
 },
 {
 "qid": "Q187843",
@@ -1143,7 +1242,8 @@
 "lon": 7.0,
 "lat": 48.0,
 "area_km2": 5500.0,
-"sitelinks": 65
+"sitelinks": 65,
+"views": 67403
 },
 {
 "qid": "Q118574",
@@ -1152,7 +1252,8 @@
 "lon": -68.0,
 "lat": -19.0,
 "area_km2": null,
-"sitelinks": 65
+"sitelinks": 65,
+"views": 63400
 },
 {
 "qid": "Q181528",
@@ -1161,7 +1262,8 @@
 "lon": 25.0,
 "lat": 24.0,
 "area_km2": 1100000.0,
-"sitelinks": 65
+"sitelinks": 65,
+"views": 28056
 },
 {
 "qid": "Q767128",
@@ -1170,7 +1272,8 @@
 "lon": 59.241111111,
 "lat": 30.263888888,
 "area_km2": 22780.15,
-"sitelinks": 65
+"sitelinks": 65,
+"views": 38526
 },
 {
 "qid": "Q185032",
@@ -1197,7 +1300,8 @@
 "lon": 15.74,
 "lat": 50.73611111,
 "area_km2": 49739.0,
-"sitelinks": 64
+"sitelinks": 64,
+"views": 33379
 },
 {
 "qid": "Q4186",
@@ -1206,7 +1310,8 @@
 "lon": 10.633333333,
 "lat": 51.75,
 "area_km2": 2226.0,
-"sitelinks": 64
+"sitelinks": 64,
+"views": 48137
 },
 {
 "qid": "Q216593",
@@ -1215,7 +1320,8 @@
 "lon": 43.716666666,
 "lat": 41.35,
 "area_km2": null,
-"sitelinks": 64
+"sitelinks": 64,
+"views": 13097
 },
 {
 "qid": "Q233770",
@@ -1242,7 +1348,8 @@
 "lon": 23.95,
 "lat": 52.75,
 "area_km2": 1667.08,
-"sitelinks": 63
+"sitelinks": 63,
+"views": 81553
 },
 {
 "qid": "Q189915",
@@ -1251,7 +1358,8 @@
 "lon": 16.723858769,
 "lat": 44.028667506,
 "area_km2": 175000.0,
-"sitelinks": 63
+"sitelinks": 63,
+"views": 68249
 },
 {
 "qid": "Q211263",
@@ -1260,7 +1368,8 @@
 "lon": 44.3,
 "lat": 39.7,
 "area_km2": 400000.0,
-"sitelinks": 63
+"sitelinks": 63,
+"views": 74296
 },
 {
 "qid": "Q26955",
@@ -1269,7 +1378,8 @@
 "lon": -3.311388888,
 "lat": 37.053333333,
 "area_km2": null,
-"sitelinks": 63
+"sitelinks": 63,
+"views": 70135
 },
 {
 "qid": "Q519263",
@@ -1278,7 +1388,8 @@
 "lon": 41.159361111,
 "lat": 40.836944444,
 "area_km2": null,
-"sitelinks": 63
+"sitelinks": 63,
+"views": 18007
 },
 {
 "qid": "Q192860",
@@ -1305,7 +1416,8 @@
 "lon": -175.0,
 "lat": -85.0,
 "area_km2": 584000.0,
-"sitelinks": 62
+"sitelinks": 62,
+"views": 39432
 },
 {
 "qid": "Q190695",
@@ -1314,7 +1426,8 @@
 "lon": 2.966667,
 "lat": 45.775,
 "area_km2": 85000.0,
-"sitelinks": 62
+"sitelinks": 62,
+"views": 53673
 },
 {
 "qid": "Q243276",
@@ -1323,7 +1436,8 @@
 "lon": 36.5,
 "lat": 34.0,
 "area_km2": null,
-"sitelinks": 62
+"sitelinks": 62,
+"views": 26517
 },
 {
 "qid": "Q191566",
@@ -1341,7 +1455,8 @@
 "lon": -157.5,
 "lat": 57.16667,
 "area_km2": 1500000.0,
-"sitelinks": 62
+"sitelinks": 62,
+"views": 25307
 },
 {
 "qid": "Q187251",
@@ -1359,7 +1474,8 @@
 "lon": 36.115833333,
 "lat": 34.300833333,
 "area_km2": 4840.0,
-"sitelinks": 61
+"sitelinks": 61,
+"views": 57615
 },
 {
 "qid": "Q4198",
@@ -1368,7 +1484,8 @@
 "lon": 13.0,
 "lat": 50.5,
 "area_km2": null,
-"sitelinks": 61
+"sitelinks": 61,
+"views": 48040
 },
 {
 "qid": "Q193401",
@@ -1386,7 +1503,8 @@
 "lon": 57.75,
 "lat": -20.2,
 "area_km2": 4481.0,
-"sitelinks": 61
+"sitelinks": 61,
+"views": 48764
 },
 {
 "qid": "Q2008735",
@@ -1404,7 +1522,8 @@
 "lon": -2.486666666,
 "lat": 54.702777777,
 "area_km2": null,
-"sitelinks": 60
+"sitelinks": 60,
+"views": 98063
 },
 {
 "qid": "Q357546",
@@ -1413,7 +1532,8 @@
 "lon": -73.9239,
 "lat": 44.1125,
 "area_km2": null,
-"sitelinks": 60
+"sitelinks": 60,
+"views": 240450
 },
 {
 "qid": "Q147304",
@@ -1431,7 +1551,8 @@
 "lon": -157.2,
 "lat": 1.7,
 "area_km2": 510.16,
-"sitelinks": 60
+"sitelinks": 60,
+"views": 65189
 },
 {
 "qid": "Q841337",
@@ -1449,7 +1570,8 @@
 "lon": 29.871666666,
 "lat": 0.385833333,
 "area_km2": 1000.0,
-"sitelinks": 59
+"sitelinks": 59,
+"views": 48442
 },
 {
 "qid": "Q214644",
@@ -1458,7 +1580,8 @@
 "lon": 15.583333,
 "lat": 50.75,
 "area_km2": 631.0,
-"sitelinks": 59
+"sitelinks": 59,
+"views": 29814
 },
 {
 "qid": "Q748282",
@@ -1467,7 +1590,8 @@
 "lon": 34.24181,
 "lat": 44.609718,
 "area_km2": null,
-"sitelinks": 59
+"sitelinks": 59,
+"views": 11796
 },
 {
 "qid": "Q4085",
@@ -1494,7 +1618,8 @@
 "lon": 23.5,
 "lat": 42.1,
 "area_km2": 2629.0,
-"sitelinks": 58
+"sitelinks": 58,
+"views": 18761
 },
 {
 "qid": "Q201582",
@@ -1503,7 +1628,8 @@
 "lon": 20.75,
 "lat": 40.0,
 "area_km2": null,
-"sitelinks": 58
+"sitelinks": 58,
+"views": 20519
 },
 {
 "qid": "Q465055",
@@ -1512,7 +1638,8 @@
 "lon": 82.892147222,
 "lat": 18.391072222,
 "area_km2": null,
-"sitelinks": 58
+"sitelinks": 58,
+"views": 63838
 },
 {
 "qid": "Q213237",
@@ -1521,7 +1648,8 @@
 "lon": -63.933333,
 "lat": -42.5,
 "area_km2": 3600.0,
-"sitelinks": 58
+"sitelinks": 58,
+"views": 10768
 },
 {
 "qid": "Q81052",
@@ -1530,7 +1658,8 @@
 "lon": -6.0,
 "lat": 56.5,
 "area_km2": 4158.0,
-"sitelinks": 58
+"sitelinks": 58,
+"views": 71504
 },
 {
 "qid": "Q205711",
@@ -1548,7 +1677,8 @@
 "lon": 13.81666667,
 "lat": 46.36666667,
 "area_km2": 4400.0,
-"sitelinks": 57
+"sitelinks": 57,
+"views": 38660
 },
 {
 "qid": "Q170383",
@@ -1557,7 +1687,8 @@
 "lon": 7.999995225,
 "lat": 18.280011521,
 "area_km2": 84000.0,
-"sitelinks": 57
+"sitelinks": 57,
+"views": 19242
 },
 {
 "qid": "Q275491",
@@ -1566,7 +1697,8 @@
 "lon": -4.0,
 "lat": 35.0,
 "area_km2": null,
-"sitelinks": 57
+"sitelinks": 57,
+"views": 52785
 },
 {
 "qid": "Q14668",
@@ -1575,7 +1707,8 @@
 "lon": 7.866944,
 "lat": 45.936667,
 "area_km2": null,
-"sitelinks": 57
+"sitelinks": 57,
+"views": 42346
 },
 {
 "qid": "Q140948",
@@ -1584,7 +1717,8 @@
 "lon": -58.0,
 "lat": -62.0,
 "area_km2": 3687.0,
-"sitelinks": 57
+"sitelinks": 57,
+"views": 76248
 },
 {
 "qid": "Q192201",
@@ -1602,7 +1736,8 @@
 "lon": 57.3725,
 "lat": 38.066944,
 "area_km2": 35000.0,
-"sitelinks": 56
+"sitelinks": 56,
+"views": 14418
 },
 {
 "qid": "Q215573",
@@ -1611,7 +1746,8 @@
 "lon": 20.25,
 "lat": 49.41666667,
 "area_km2": null,
-"sitelinks": 56
+"sitelinks": 56,
+"views": 13864
 },
 {
 "qid": "Q466628",
@@ -1620,7 +1756,8 @@
 "lon": 32.833333333,
 "lat": 34.916666666,
 "area_km2": null,
-"sitelinks": 56
+"sitelinks": 56,
+"views": 28555
 },
 {
 "qid": "Q217151",
@@ -1647,7 +1784,8 @@
 "lon": -171.0,
 "lat": -14.0,
 "area_km2": 3030.0,
-"sitelinks": 56
+"sitelinks": 56,
+"views": 88360
 },
 {
 "qid": "Q207383",
@@ -1656,7 +1794,8 @@
 "lon": -45.5,
 "lat": -60.6,
 "area_km2": 622.0,
-"sitelinks": 56
+"sitelinks": 56,
+"views": 29802
 },
 {
 "qid": "Q273303",
@@ -1674,7 +1813,8 @@
 "lon": 10.333319444,
 "lat": 24.833429166,
 "area_km2": 39239.61,
-"sitelinks": 55
+"sitelinks": 55,
+"views": 9095
 },
 {
 "qid": "Q207692",
@@ -1683,7 +1823,8 @@
 "lon": 117.683333,
 "lat": 27.716667,
 "area_km2": 2802.0,
-"sitelinks": 55
+"sitelinks": 55,
+"views": 27497
 },
 {
 "qid": "Q155322",
@@ -1692,7 +1833,8 @@
 "lon": 136.167,
 "lat": 45.333,
 "area_km2": null,
-"sitelinks": 55
+"sitelinks": 55,
+"views": 22764
 },
 {
 "qid": "Q326896",
@@ -1701,7 +1843,8 @@
 "lon": 124.684722222,
 "lat": -20.916111111,
 "area_km2": 284993.0,
-"sitelinks": 55
+"sitelinks": 55,
+"views": 23007
 },
 {
 "qid": "Q208347",
@@ -1755,7 +1898,8 @@
 "lon": 8.5,
 "lat": 53.95,
 "area_km2": 1047.49,
-"sitelinks": 55
+"sitelinks": 55,
+"views": 32059
 },
 {
 "qid": "Q2361576",
@@ -1764,7 +1908,8 @@
 "lon": 74.8,
 "lat": 34.05,
 "area_km2": 15948.0,
-"sitelinks": 55
+"sitelinks": 55,
+"views": 57530
 },
 {
 "qid": "Q250937",
@@ -1773,7 +1918,8 @@
 "lon": -104.0,
 "lat": 44.0,
 "area_km2": 12950.0,
-"sitelinks": 54
+"sitelinks": 54,
+"views": 140981
 },
 {
 "qid": "Q118899",
@@ -1791,7 +1937,8 @@
 "lon": -4.851666666,
 "lat": 43.1975,
 "area_km2": null,
-"sitelinks": 54
+"sitelinks": 54,
+"views": 29030
 },
 {
 "qid": "Q215917",
@@ -1800,7 +1947,8 @@
 "lon": 129.0,
 "lat": 67.0,
 "area_km2": null,
-"sitelinks": 54
+"sitelinks": 54,
+"views": 10719
 },
 {
 "qid": "Q336969",
@@ -1809,7 +1957,8 @@
 "lon": 49.957580555,
 "lat": 40.463666666,
 "area_km2": 2110.0,
-"sitelinks": 54
+"sitelinks": 54,
+"views": 11528
 },
 {
 "qid": "Q735628",
@@ -1827,7 +1976,8 @@
 "lon": -61.2,
 "lat": 13.25,
 "area_km2": 3232.5,
-"sitelinks": 54
+"sitelinks": 54,
+"views": 70828
 },
 {
 "qid": "Q501638",
@@ -1845,7 +1995,8 @@
 "lon": 13.5,
 "lat": 49.0,
 "area_km2": null,
-"sitelinks": 53
+"sitelinks": 53,
+"views": 17763
 },
 {
 "qid": "Q626690",
@@ -1854,7 +2005,8 @@
 "lon": 74.708333333,
 "lat": 24.5925,
 "area_km2": null,
-"sitelinks": 53
+"sitelinks": 53,
+"views": 91189
 },
 {
 "qid": "Q560549",
@@ -1872,7 +2024,8 @@
 "lon": 34.333333333,
 "lat": 46.083333333,
 "area_km2": 2560.0,
-"sitelinks": 53
+"sitelinks": 53,
+"views": 15239
 },
 {
 "qid": "Q49152",
@@ -1881,7 +2034,8 @@
 "lon": -70.032794444,
 "lat": 41.700111111,
 "area_km2": 880.0,
-"sitelinks": 53
+"sitelinks": 53,
+"views": 270289
 },
 {
 "qid": "Q166479",
@@ -1917,7 +2071,8 @@
 "lon": 8.45,
 "lat": 50.23333333,
 "area_km2": 2700.0,
-"sitelinks": 52
+"sitelinks": 52,
+"views": 20355
 },
 {
 "qid": "Q83857",
@@ -1926,7 +2081,8 @@
 "lon": 20.5,
 "lat": 47.0,
 "area_km2": 100000.0,
-"sitelinks": 52
+"sitelinks": 52,
+"views": 32296
 },
 {
 "qid": "Q737742",
@@ -1989,7 +2145,8 @@
 "lon": 82.004802139,
 "lat": 24.617504804,
 "area_km2": null,
-"sitelinks": 51
+"sitelinks": 51,
+"views": 47639
 },
 {
 "qid": "Q613624",
@@ -1998,7 +2155,8 @@
 "lon": 82.4,
 "lat": 27.766666666,
 "area_km2": null,
-"sitelinks": 51
+"sitelinks": 51,
+"views": 32248
 },
 {
 "qid": "Q559784",
@@ -2007,7 +2165,8 @@
 "lon": -41.412814724,
 "lat": -21.515670063,
 "area_km2": null,
-"sitelinks": 51
+"sitelinks": 51,
+"views": 12349
 },
 {
 "qid": "Q464909",
@@ -2016,7 +2175,8 @@
 "lon": 33.0,
 "lat": 20.5,
 "area_km2": 400000.0,
-"sitelinks": 51
+"sitelinks": 51,
+"views": 10713
 },
 {
 "qid": "Q216889",
@@ -2052,7 +2212,8 @@
 "lon": 60.15,
 "lat": 65.06666667,
 "area_km2": 32800.0,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 6667
 },
 {
 "qid": "Q109773",
@@ -2061,7 +2222,8 @@
 "lon": 8.63148,
 "lat": 51.96334,
 "area_km2": null,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 45917
 },
 {
 "qid": "Q667529",
@@ -2070,7 +2232,8 @@
 "lon": 150.35,
 "lat": -33.6,
 "area_km2": 1436.0,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 75166
 },
 {
 "qid": "Q4034",
@@ -2088,7 +2251,8 @@
 "lon": 33.5,
 "lat": 57.0,
 "area_km2": null,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 17398
 },
 {
 "qid": "Q215950",
@@ -2097,7 +2261,8 @@
 "lon": 108.68972222,
 "lat": 55.56166667,
 "area_km2": null,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 6424
 },
 {
 "qid": "Q272514",
@@ -2106,7 +2271,8 @@
 "lon": 54.8271,
 "lat": 34.737555555,
 "area_km2": 55000.0,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 18311
 },
 {
 "qid": "Q749205",
@@ -2115,7 +2281,8 @@
 "lon": 41.0,
 "lat": 28.3,
 "area_km2": 78000.0,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 24364
 },
 {
 "qid": "Q821626",
@@ -2124,7 +2291,8 @@
 "lon": -3.5,
 "lat": 40.5,
 "area_km2": 400000.0,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 19211
 },
 {
 "qid": "Q141501",
@@ -2133,7 +2301,8 @@
 "lon": -67.649277777,
 "lat": 6.823111111,
 "area_km2": 375787.0,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 31506
 },
 {
 "qid": "Q1061324",
@@ -2151,7 +2320,8 @@
 "lon": -65.348861111,
 "lat": -23.199861111,
 "area_km2": 3696.488125,
-"sitelinks": 50
+"sitelinks": 50,
+"views": 6381
 },
 {
 "qid": "Q182913",
@@ -2178,7 +2348,8 @@
 "lon": 3.73926389,
 "lat": 44.42623611,
 "area_km2": null,
-"sitelinks": 49
+"sitelinks": 49,
+"views": 21413
 },
 {
 "qid": "Q390226",
@@ -2187,7 +2358,8 @@
 "lon": 148.0,
 "lat": -37.0,
 "area_km2": null,
-"sitelinks": 49
+"sitelinks": 49,
+"views": 56198
 },
 {
 "qid": "Q1133443",
@@ -2196,7 +2368,8 @@
 "lon": 48.3,
 "lat": 38.7,
 "area_km2": null,
-"sitelinks": 49
+"sitelinks": 49,
+"views": 5256
 },
 {
 "qid": "Q272577",
@@ -2205,7 +2378,8 @@
 "lon": 127.996666666,
 "lat": -23.73,
 "area_km2": 155000.0,
-"sitelinks": 49
+"sitelinks": 49,
+"views": 19041
 },
 {
 "qid": "Q837325",
@@ -2223,7 +2397,8 @@
 "lon": -134.0833333,
 "lat": 56.6666667,
 "area_km2": 35000.0,
-"sitelinks": 49
+"sitelinks": 49,
+"views": 19272
 },
 {
 "qid": "Q503712",
@@ -2250,7 +2425,8 @@
 "lon": 18.049828259,
 "lat": 20.780841937,
 "area_km2": 100000.0,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 45680
 },
 {
 "qid": "Q870258",
@@ -2268,7 +2444,8 @@
 "lon": 23.4,
 "lat": 41.777777777,
 "area_km2": 2585.0,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 6278
 },
 {
 "qid": "Q156684",
@@ -2277,7 +2454,8 @@
 "lon": -151.007,
 "lat": 63.0694,
 "area_km2": 144752.0,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 39925
 },
 {
 "qid": "Q159589",
@@ -2286,7 +2464,8 @@
 "lon": 9.35,
 "lat": 48.3,
 "area_km2": null,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 33294
 },
 {
 "qid": "Q1270",
@@ -2295,7 +2474,8 @@
 "lon": 7.659722222,
 "lat": 45.9775,
 "area_km2": null,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 14959
 },
 {
 "qid": "Q1422726",
@@ -2304,7 +2484,8 @@
 "lon": 57.27518889,
 "lat": 23.21486111,
 "area_km2": null,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 26286
 },
 {
 "qid": "Q855658",
@@ -2313,7 +2494,8 @@
 "lon": -103.837222222,
 "lat": 30.540555555,
 "area_km2": 362600.0,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 93020
 },
 {
 "qid": "Q2046004",
@@ -2322,7 +2504,8 @@
 "lon": 35.3,
 "lat": 31.7,
 "area_km2": null,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 41671
 },
 {
 "qid": "Q560198",
@@ -2349,7 +2532,8 @@
 "lon": 121.0,
 "lat": 6.0,
 "area_km2": 4068.0,
-"sitelinks": 48
+"sitelinks": 48,
+"views": 32497
 },
 {
 "qid": "Q271639",
@@ -2367,7 +2551,8 @@
 "lon": 12.666666666,
 "lat": 49.0,
 "area_km2": 6000.0,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 12854
 },
 {
 "qid": "Q208807",
@@ -2376,7 +2561,8 @@
 "lon": -60.7625,
 "lat": 5.143333,
 "area_km2": null,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 32448
 },
 {
 "qid": "Q214284",
@@ -2385,7 +2571,8 @@
 "lon": 127.5,
 "lat": 55.5,
 "area_km2": null,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 7750
 },
 {
 "qid": "Q293713",
@@ -2394,7 +2581,8 @@
 "lon": 123.15666667,
 "lat": 49.3825,
 "area_km2": null,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 25702
 },
 {
 "qid": "Q2328820",
@@ -2403,7 +2591,8 @@
 "lon": 35.166666666,
 "lat": 31.666666666,
 "area_km2": null,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 26608
 },
 {
 "qid": "Q211839",
@@ -2412,7 +2601,8 @@
 "lon": 137.42,
 "lat": -24.57,
 "area_km2": 176500.0,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 31597
 },
 {
 "qid": "Q280158",
@@ -2421,7 +2611,8 @@
 "lon": 60.5,
 "lat": 45.0,
 "area_km2": 38000.0,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 29906
 },
 {
 "qid": "Q624170",
@@ -2430,7 +2621,8 @@
 "lon": 32.6,
 "lat": 27.3,
 "area_km2": 221900.0,
-"sitelinks": 47
+"sitelinks": 47,
+"views": 17118
 },
 {
 "qid": "Q575516",
@@ -2493,7 +2685,8 @@
 "lon": 15.233333333,
 "lat": 44.533333333,
 "area_km2": 2200.0,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 10123
 },
 {
 "qid": "Q1321468",
@@ -2502,7 +2695,8 @@
 "lon": -92.5159,
 "lat": 37.1822,
 "area_km2": 122000.0,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 459249
 },
 {
 "qid": "Q615771",
@@ -2511,7 +2705,8 @@
 "lon": 19.812777777,
 "lat": 42.442222222,
 "area_km2": null,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 43234
 },
 {
 "qid": "Q625139",
@@ -2520,7 +2715,8 @@
 "lon": 13.9,
 "lat": 45.66667,
 "area_km2": null,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 17508
 },
 {
 "qid": "Q751607",
@@ -2529,7 +2725,8 @@
 "lon": 29.548333333,
 "lat": -1.429166666,
 "area_km2": null,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 24978
 },
 {
 "qid": "Q4991540",
@@ -2538,7 +2735,8 @@
 "lon": 34.833333333,
 "lat": -2.330833333,
 "area_km2": 30000.0,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 162328
 },
 {
 "qid": "Q5606",
@@ -2556,7 +2754,8 @@
 "lon": -132.0,
 "lat": 53.0,
 "area_km2": 10180.0,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 134928
 },
 {
 "qid": "Q270844",
@@ -2583,7 +2782,8 @@
 "lon": 44.25,
 "lat": -12.2,
 "area_km2": 2034.0,
-"sitelinks": 46
+"sitelinks": 46,
+"views": 82192
 },
 {
 "qid": "Q207376",
@@ -2601,7 +2801,8 @@
 "lon": 15.91194,
 "lat": 48.08722,
 "area_km2": 1000.0,
-"sitelinks": 45
+"sitelinks": 45,
+"views": 20720
 },
 {
 "qid": "Q375634",
@@ -2628,7 +2829,8 @@
 "lon": -12.2975,
 "lat": 11.315,
 "area_km2": 81952.0,
-"sitelinks": 45
+"sitelinks": 45,
+"views": 24467
 },
 {
 "qid": "Q203241",
@@ -2655,7 +2857,8 @@
 "lon": 16.3829092,
 "lat": 44.0624764,
 "area_km2": null,
-"sitelinks": 45
+"sitelinks": 45,
+"views": 12830
 },
 {
 "qid": "Q842139",
@@ -2664,7 +2867,8 @@
 "lon": 103.8,
 "lat": 18.59,
 "area_km2": null,
-"sitelinks": 45
+"sitelinks": 45,
+"views": 20324
 },
 {
 "qid": "Q391195",
@@ -2673,7 +2877,8 @@
 "lon": 20.833333236,
 "lat": 42.083634868,
 "area_km2": null,
-"sitelinks": 45
+"sitelinks": 45,
+"views": 16200
 },
 {
 "qid": "Q272521",
@@ -2682,7 +2887,8 @@
 "lon": 16.499999922,
 "lat": 22.716677103,
 "area_km2": 400000.0,
-"sitelinks": 45
+"sitelinks": 45,
+"views": 17623
 },
 {
 "qid": "Q597281",
@@ -2745,7 +2951,8 @@
 "lon": 12.5,
 "lat": 47.16666667,
 "area_km2": 1836.0,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 4027
 },
 {
 "qid": "Q645773",
@@ -2754,7 +2961,8 @@
 "lon": 137.0,
 "lat": 36.0,
 "area_km2": null,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 57013
 },
 {
 "qid": "Q686362",
@@ -2763,7 +2971,8 @@
 "lon": -3.829631478,
 "lat": 38.370097264,
 "area_km2": null,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 19746
 },
 {
 "qid": "Q863798",
@@ -2772,7 +2981,8 @@
 "lon": 107.61805557,
 "lat": 33.96333334,
 "area_km2": null,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 21669
 },
 {
 "qid": "Q584279",
@@ -2781,7 +2991,8 @@
 "lon": -7.916111111,
 "lat": 31.061944444,
 "area_km2": null,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 24169
 },
 {
 "qid": "Q141513",
@@ -2790,7 +3001,8 @@
 "lon": 40.3,
 "lat": 14.2417,
 "area_km2": 136956.0,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 23324
 },
 {
 "qid": "Q333934",
@@ -2817,7 +3029,8 @@
 "lon": 22.31,
 "lat": -32.27,
 "area_km2": 400000.0,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 48125
 },
 {
 "qid": "Q646290",
@@ -2826,7 +3039,8 @@
 "lon": 132.75,
 "lat": -1.533333,
 "area_km2": 55604.0,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 9867
 },
 {
 "qid": "Q148966",
@@ -2835,7 +3049,8 @@
 "lon": 159.0,
 "lat": -8.0,
 "area_km2": 40400.0,
-"sitelinks": 44
+"sitelinks": 44,
+"views": 41044
 },
 {
 "qid": "Q366665",
@@ -2844,7 +3059,8 @@
 "lon": 1.75,
 "lat": 19.116666666,
 "area_km2": 250000.0,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 5134
 },
 {
 "qid": "Q747843",
@@ -2853,7 +3069,8 @@
 "lon": 100.0,
 "lat": 47.5,
 "area_km2": 532385.0,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 8042
 },
 {
 "qid": "Q166755",
@@ -2862,7 +3079,8 @@
 "lon": -82.26568,
 "lat": 35.76428,
 "area_km2": null,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 300212
 },
 {
 "qid": "Q201678",
@@ -2871,7 +3089,8 @@
 "lon": 113.58333333,
 "lat": 52.05,
 "area_km2": null,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 2251
 },
 {
 "qid": "Q10094",
@@ -2880,7 +3099,8 @@
 "lon": 76.761111111,
 "lat": 11.375,
 "area_km2": null,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 39025
 },
 {
 "qid": "Q1050483",
@@ -2907,7 +3127,8 @@
 "lon": 18.733333333,
 "lat": 59.383333333,
 "area_km2": 530.0,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 27922
 },
 {
 "qid": "Q746975",
@@ -2916,7 +3137,8 @@
 "lon": 35.7,
 "lat": -15.3,
 "area_km2": 1200.0,
-"sitelinks": 43
+"sitelinks": 43,
+"views": 2561
 },
 {
 "qid": "Q217223",
@@ -2943,7 +3165,8 @@
 "lon": -119.156,
 "lat": 53.1106,
 "area_km2": 180000.0,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 64033
 },
 {
 "qid": "Q1433137",
@@ -2952,7 +3175,8 @@
 "lon": -4.5,
 "lat": 33.5,
 "area_km2": 23000.0,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 8517
 },
 {
 "qid": "Q4210",
@@ -2961,7 +3185,8 @@
 "lon": 10.833333333,
 "lat": 50.666666666,
 "area_km2": 1000.0,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 15969
 },
 {
 "qid": "Q217202",
@@ -2970,7 +3195,8 @@
 "lon": 24.73,
 "lat": 45.6,
 "area_km2": null,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 17611
 },
 {
 "qid": "Q683923",
@@ -2979,7 +3205,8 @@
 "lon": 146.00833333,
 "lat": 65.175,
 "area_km2": null,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 8967
 },
 {
 "qid": "Q748435",
@@ -2988,7 +3215,8 @@
 "lon": 109.17,
 "lat": 48.78,
 "area_km2": null,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 61247
 },
 {
 "qid": "Q515809",
@@ -2997,7 +3225,8 @@
 "lon": 22.3,
 "lat": 37.1,
 "area_km2": null,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 22338
 },
 {
 "qid": "Q117750",
@@ -3015,7 +3244,8 @@
 "lon": 49.0,
 "lat": 47.533333333,
 "area_km2": 200000.0,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 12100
 },
 {
 "qid": "Q1133636",
@@ -3042,7 +3272,8 @@
 "lon": 70.75,
 "lat": 21.8,
 "area_km2": 61000.0,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 45722
 },
 {
 "qid": "Q511957",
@@ -3060,7 +3291,8 @@
 "lon": 23.0,
 "lat": 58.5,
 "area_km2": 3933.0,
-"sitelinks": 42
+"sitelinks": 42,
+"views": 5937
 },
 {
 "qid": "Q816843",
@@ -3114,7 +3346,8 @@
 "lon": 8.3,
 "lat": 61.63333333,
 "area_km2": 3500.0,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 13231
 },
 {
 "qid": "Q495501",
@@ -3123,7 +3356,8 @@
 "lon": 128.104902777,
 "lat": 38.656763888,
 "area_km2": null,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 23786
 },
 {
 "qid": "Q1124736",
@@ -3132,7 +3366,8 @@
 "lon": -4.0,
 "lat": 56.916666666,
 "area_km2": null,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 29285
 },
 {
 "qid": "Q913329",
@@ -3141,7 +3376,8 @@
 "lon": 57.368055555,
 "lat": 44.345555555,
 "area_km2": 200000.0,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 10232
 },
 {
 "qid": "Q1163759",
@@ -3186,7 +3422,8 @@
 "lon": 166.104,
 "lat": -50.75,
 "area_km2": 764.58,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 19278
 },
 {
 "qid": "Q428570",
@@ -3195,7 +3432,8 @@
 "lon": 30.55,
 "lat": 25.25,
 "area_km2": 440098.0,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 20239
 },
 {
 "qid": "Q841050",
@@ -3204,7 +3442,8 @@
 "lon": 27.5,
 "lat": 30.0,
 "area_km2": 19605.0,
-"sitelinks": 41
+"sitelinks": 41,
+"views": 54683
 },
 {
 "qid": "Q69116",
@@ -3231,7 +3470,8 @@
 "lon": -8.5,
 "lat": 30.0,
 "area_km2": 116587.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 21809
 },
 {
 "qid": "Q630566",
@@ -3240,7 +3480,8 @@
 "lon": -74.24987,
 "lat": 42.25036,
 "area_km2": 15259.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 298649
 },
 {
 "qid": "Q738004",
@@ -3249,7 +3490,8 @@
 "lon": -7.61291667,
 "lat": 40.32188889,
 "area_km2": 882.8741,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 24303
 },
 {
 "qid": "Q74259",
@@ -3258,7 +3500,8 @@
 "lon": 6.865,
 "lat": 45.8336,
 "area_km2": 74952.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 11066
 },
 {
 "qid": "Q1266471",
@@ -3267,7 +3510,8 @@
 "lon": 20.8225,
 "lat": 43.269166666,
 "area_km2": 2700.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 12903
 },
 {
 "qid": "Q284226",
@@ -3276,7 +3520,8 @@
 "lon": 113.927777777,
 "lat": 36.994166666,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 30818
 },
 {
 "qid": "Q682334",
@@ -3285,7 +3530,8 @@
 "lon": 89.0,
 "lat": 38.6,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 7312
 },
 {
 "qid": "Q756096",
@@ -3294,7 +3540,8 @@
 "lon": 19.95,
 "lat": 47.883333333,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 6351
 },
 {
 "qid": "Q917817",
@@ -3303,7 +3550,8 @@
 "lon": 72.0,
 "lat": 39.67,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 3656
 },
 {
 "qid": "Q1510436",
@@ -3312,7 +3560,8 @@
 "lon": 35.65,
 "lat": -15.9,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 7549
 },
 {
 "qid": "Q327221",
@@ -3321,7 +3570,8 @@
 "lon": 7.693611111,
 "lat": 46.425,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 17344
 },
 {
 "qid": "Q512139",
@@ -3330,7 +3580,8 @@
 "lon": 128.067,
 "lat": 41.733,
 "area_km2": null,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 34377
 },
 {
 "qid": "Q604329",
@@ -3375,7 +3626,8 @@
 "lon": -6.6,
 "lat": 58.2,
 "area_km2": 1770.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 104968
 },
 {
 "qid": "Q850202",
@@ -3402,7 +3654,8 @@
 "lon": 40.2,
 "lat": 15.833333333,
 "area_km2": 900.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 25988
 },
 {
 "qid": "Q913470",
@@ -3411,7 +3664,8 @@
 "lon": 167.272222222,
 "lat": -20.996111111,
 "area_km2": 1980.9,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 10822
 },
 {
 "qid": "Q829084",
@@ -3429,7 +3683,8 @@
 "lon": 130.51666667,
 "lat": -0.23333333,
 "area_km2": 40000.0,
-"sitelinks": 40
+"sitelinks": 40,
+"views": 79314
 },
 {
 "qid": "Q211665",
@@ -3474,7 +3729,8 @@
 "lon": 15.25,
 "lat": 40.333333333,
 "area_km2": 1591.1000000000001,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 11418
 },
 {
 "qid": "Q539174",
@@ -3483,7 +3739,8 @@
 "lon": 27.575,
 "lat": 41.8839,
 "area_km2": 10000.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 5889
 },
 {
 "qid": "Q201496",
@@ -3492,7 +3749,8 @@
 "lon": -1.781388888,
 "lat": 41.745833333,
 "area_km2": 40000.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 5986
 },
 {
 "qid": "Q1124584",
@@ -3501,7 +3759,8 @@
 "lon": -108.057861111,
 "lat": 26.745722222,
 "area_km2": 289000.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 80209
 },
 {
 "qid": "Q159539",
@@ -3510,7 +3769,8 @@
 "lon": 14.1435,
 "lat": 50.9204,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 28196
 },
 {
 "qid": "Q163919",
@@ -3519,7 +3779,8 @@
 "lon": 12.921944444,
 "lat": 47.554444444,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 13468
 },
 {
 "qid": "Q307518",
@@ -3528,7 +3789,8 @@
 "lon": 10.8753,
 "lat": 46.8969,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 23676
 },
 {
 "qid": "Q784189",
@@ -3537,7 +3799,8 @@
 "lon": 70.166667,
 "lat": 30.5,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 17125
 },
 {
 "qid": "Q797539",
@@ -3546,7 +3809,8 @@
 "lon": 21.166666666,
 "lat": 40.916666666,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 2835
 },
 {
 "qid": "Q1898305",
@@ -3555,7 +3819,8 @@
 "lon": 2.0,
 "lat": 34.0,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 5901
 },
 {
 "qid": "Q311234",
@@ -3564,7 +3829,8 @@
 "lon": 7.5,
 "lat": 50.0,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 15798
 },
 {
 "qid": "Q475623",
@@ -3573,7 +3839,8 @@
 "lon": 143.04944444,
 "lat": -38.64055556,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 75920
 },
 {
 "qid": "Q1145416",
@@ -3582,7 +3849,8 @@
 "lon": 78.0,
 "lat": 22.0,
 "area_km2": null,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 25100
 },
 {
 "qid": "Q674262",
@@ -3591,7 +3859,8 @@
 "lon": 130.0,
 "lat": -20.0,
 "area_km2": 184500.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 11905
 },
 {
 "qid": "Q939033",
@@ -3600,7 +3869,8 @@
 "lon": 102.21,
 "lat": 40.0725,
 "area_km2": 50000.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 17240
 },
 {
 "qid": "Q1359850",
@@ -3609,7 +3879,8 @@
 "lon": 70.2,
 "lat": 46.033333333,
 "area_km2": 75000.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 2439
 },
 {
 "qid": "Q401815",
@@ -3645,7 +3916,8 @@
 "lon": 45.0,
 "lat": 67.0,
 "area_km2": 10500.0,
-"sitelinks": 39
+"sitelinks": 39,
+"views": 5159
 },
 {
 "qid": "Q216551",
@@ -3699,7 +3971,8 @@
 "lon": 9.233333333,
 "lat": 50.533333333,
 "area_km2": 2500.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 3224
 },
 {
 "qid": "Q148988",
@@ -3708,7 +3981,8 @@
 "lon": 10.033333333,
 "lat": 50.516666666,
 "area_km2": 1550.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 5767
 },
 {
 "qid": "Q198007",
@@ -3717,7 +3991,8 @@
 "lon": 14.41666667,
 "lat": 46.41666667,
 "area_km2": 5227.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 7556
 },
 {
 "qid": "Q1139110",
@@ -3726,7 +4001,8 @@
 "lon": -85.0,
 "lat": -78.75,
 "area_km2": 31400.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 9314
 },
 {
 "qid": "Q38131",
@@ -3735,7 +4011,8 @@
 "lon": 33.726111,
 "lat": 67.734722,
 "area_km2": 1300.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 5493
 },
 {
 "qid": "Q63817",
@@ -3744,7 +4021,8 @@
 "lon": 12.0,
 "lat": 47.0,
 "area_km2": 130000.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 17258
 },
 {
 "qid": "Q112568",
@@ -3753,7 +4031,8 @@
 "lon": 110.083333333,
 "lat": 34.483333333,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 124641
 },
 {
 "qid": "Q187944",
@@ -3762,7 +4041,8 @@
 "lon": 18.576944444,
 "lat": 43.726666666,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 8504
 },
 {
 "qid": "Q654527",
@@ -3771,7 +4051,8 @@
 "lon": -76.42556,
 "lat": 20.06972,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 29188
 },
 {
 "qid": "Q909107",
@@ -3780,7 +4061,8 @@
 "lon": 33.534,
 "lat": 35.283,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 5548
 },
 {
 "qid": "Q25220",
@@ -3789,7 +4071,8 @@
 "lon": 8.5,
 "lat": 46.5,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 73432
 },
 {
 "qid": "Q53715",
@@ -3798,7 +4081,8 @@
 "lon": -5.29777778,
 "lat": 40.24666667,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 8979
 },
 {
 "qid": "Q2451856",
@@ -3807,7 +4091,8 @@
 "lon": 7.176667,
 "lat": 44.231389,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 9101
 },
 {
 "qid": "Q587149",
@@ -3816,7 +4101,8 @@
 "lon": 22.9275,
 "lat": 41.338611111,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 4982
 },
 {
 "qid": "Q1129380",
@@ -3825,7 +4111,8 @@
 "lon": 12.75,
 "lat": 41.75,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 19576
 },
 {
 "qid": "Q273446",
@@ -3834,7 +4121,8 @@
 "lon": -114.2197,
 "lat": 39.0058,
 "area_km2": 492000.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 62634
 },
 {
 "qid": "Q626682",
@@ -3843,7 +4131,8 @@
 "lon": 35.151388888,
 "lat": 30.416944444,
 "area_km2": null,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 23859
 },
 {
 "qid": "Q593025",
@@ -3852,7 +4141,8 @@
 "lon": -23.050515635,
 "lat": 64.869175931,
 "area_km2": 1468.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 15470
 },
 {
 "qid": "Q1044515",
@@ -3897,7 +4187,8 @@
 "lon": -73.95,
 "lat": -42.6,
 "area_km2": 9181.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 28488
 },
 {
 "qid": "Q304371",
@@ -3906,7 +4197,8 @@
 "lon": -77.083333333,
 "lat": 26.466666666,
 "area_km2": 1146.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 34413
 },
 {
 "qid": "Q575828",
@@ -3933,7 +4225,8 @@
 "lon": 10.3475,
 "lat": 46.0075,
 "area_km2": 1347.0,
-"sitelinks": 38
+"sitelinks": 38,
+"views": 13389
 },
 {
 "qid": "Q118394",
@@ -3987,7 +4280,8 @@
 "lon": 9.021749,
 "lat": 49.583993,
 "area_km2": 2500.0,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 13195
 },
 {
 "qid": "Q26728",
@@ -3996,7 +4290,8 @@
 "lon": -73.72,
 "lat": 10.866666666,
 "area_km2": 17000.0,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 31134
 },
 {
 "qid": "Q157728",
@@ -4005,7 +4300,8 @@
 "lon": 11.85,
 "lat": 50.05,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 7939
 },
 {
 "qid": "Q285425",
@@ -4014,7 +4310,8 @@
 "lon": 23.0,
 "lat": 46.5,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 14393
 },
 {
 "qid": "Q7411906",
@@ -4023,7 +4320,8 @@
 "lon": 11.77,
 "lat": 47.64,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 27582
 },
 {
 "qid": "Q1478180",
@@ -4032,7 +4330,8 @@
 "lon": 2.0,
 "lat": 36.0,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 8498
 },
 {
 "qid": "Q1552313",
@@ -4041,7 +4340,8 @@
 "lon": 68.173,
 "lat": 38.947,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 2780
 },
 {
 "qid": "Q1753873",
@@ -4050,7 +4350,8 @@
 "lon": -102.0,
 "lat": 24.0,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 30678
 },
 {
 "qid": "Q558893",
@@ -4059,7 +4360,8 @@
 "lon": 19.5,
 "lat": 48.95,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 4362
 },
 {
 "qid": "Q1774690",
@@ -4068,7 +4370,8 @@
 "lon": 37.3475,
 "lat": 3.031666666,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 9587
 },
 {
 "qid": "Q1973934",
@@ -4077,7 +4380,8 @@
 "lon": 45.433333333,
 "lat": 24.1,
 "area_km2": null,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 6479
 },
 {
 "qid": "Q381050",
@@ -4095,7 +4399,8 @@
 "lon": 34.277344,
 "lat": 35.527756,
 "area_km2": 898.0,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 4994
 },
 {
 "qid": "Q1343019",
@@ -4131,7 +4436,8 @@
 "lon": 132.73333333,
 "lat": -5.75,
 "area_km2": 1438.0,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 8906
 },
 {
 "qid": "Q1453235",
@@ -4140,7 +4446,8 @@
 "lon": 102.831388888,
 "lat": 47.556666666,
 "area_km2": 1219.67,
-"sitelinks": 37
+"sitelinks": 37,
+"views": 14430
 },
 {
 "qid": "Q650836",
@@ -4167,7 +4474,8 @@
 "lon": -97.2667,
 "lat": 19.0167,
 "area_km2": 160000.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 26615
 },
 {
 "qid": "Q945002",
@@ -4176,7 +4484,8 @@
 "lon": -6.333333333,
 "lat": 53.083333333,
 "area_km2": 3000.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 32947
 },
 {
 "qid": "Q834521",
@@ -4185,7 +4494,8 @@
 "lon": 40.664174,
 "lat": 43.56883,
 "area_km2": 2989.03,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 7641
 },
 {
 "qid": "Q116285",
@@ -4203,7 +4513,8 @@
 "lon": 26.82916,
 "lat": 39.70442,
 "area_km2": 700.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 19193
 },
 {
 "qid": "Q1129989",
@@ -4212,7 +4523,8 @@
 "lon": 30.75,
 "lat": 12.0,
 "area_km2": 48000.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 19746
 },
 {
 "qid": "Q1274",
@@ -4221,7 +4533,8 @@
 "lon": 8.833333333,
 "lat": 46.383333333,
 "area_km2": 12639.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 3766
 },
 {
 "qid": "Q48719",
@@ -4230,7 +4543,8 @@
 "lon": -139.553888888,
 "lat": 60.826944444,
 "area_km2": 112509.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 33227
 },
 {
 "qid": "Q620493",
@@ -4239,7 +4553,8 @@
 "lon": 94.0,
 "lat": 51.0,
 "area_km2": null,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 3267
 },
 {
 "qid": "Q804012",
@@ -4248,7 +4563,8 @@
 "lon": 96.028611111,
 "lat": 74.487777777,
 "area_km2": null,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 4490
 },
 {
 "qid": "Q804330",
@@ -4257,7 +4573,8 @@
 "lon": -77.6,
 "lat": -9.116666666,
 "area_km2": null,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 10603
 },
 {
 "qid": "Q1370044",
@@ -4266,7 +4583,8 @@
 "lon": 18.833333333,
 "lat": 42.4,
 "area_km2": null,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 19004
 },
 {
 "qid": "Q593003",
@@ -4275,7 +4593,8 @@
 "lon": 91.0,
 "lat": 31.0,
 "area_km2": null,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 20203
 },
 {
 "qid": "Q342451",
@@ -4284,7 +4603,8 @@
 "lon": 105.85,
 "lat": 21.033333333,
 "area_km2": 21060.0,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 40691
 },
 {
 "qid": "Q2496723",
@@ -4302,7 +4622,8 @@
 "lon": 23.868333333,
 "lat": 40.097777777,
 "area_km2": 514.7,
-"sitelinks": 36
+"sitelinks": 36,
+"views": 5609
 },
 {
 "qid": "Q1129992",
@@ -4446,7 +4767,8 @@
 "lon": 35.2337,
 "lat": 37.8076,
 "area_km2": 550.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 8200
 },
 {
 "qid": "Q1343339",
@@ -4455,7 +4777,8 @@
 "lon": 22.0,
 "lat": 17.25,
 "area_km2": 24412.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 19083
 },
 {
 "qid": "Q144040",
@@ -4464,7 +4787,8 @@
 "lon": -100.55,
 "lat": 25.36666667,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 32382
 },
 {
 "qid": "Q291004",
@@ -4473,7 +4797,8 @@
 "lon": -18.11,
 "lat": 64.84,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 9429
 },
 {
 "qid": "Q965862",
@@ -4482,7 +4807,8 @@
 "lon": 46.32,
 "lat": 40.27,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 560
 },
 {
 "qid": "Q1251",
@@ -4491,7 +4817,8 @@
 "lon": 7.091675,
 "lat": 44.645208333,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 12294
 },
 {
 "qid": "Q53711",
@@ -4500,7 +4827,8 @@
 "lon": -3.956231,
 "lat": 40.850139,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 22496
 },
 {
 "qid": "Q2622594",
@@ -4509,7 +4837,8 @@
 "lon": 44.99222,
 "lat": 40.26361,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 2446
 },
 {
 "qid": "Q587808",
@@ -4518,7 +4847,8 @@
 "lon": 27.848333333,
 "lat": -25.786111111,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 39444
 },
 {
 "qid": "Q604529",
@@ -4527,7 +4857,8 @@
 "lon": -114.5,
 "lat": -20.0,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 15780
 },
 {
 "qid": "Q1089661",
@@ -4536,7 +4867,8 @@
 "lon": 103.25,
 "lat": 12.0,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 14223
 },
 {
 "qid": "Q1262289",
@@ -4545,7 +4877,8 @@
 "lon": 80.0,
 "lat": 45.0,
 "area_km2": null,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 4617
 },
 {
 "qid": "Q1881042",
@@ -4563,7 +4896,8 @@
 "lon": 17.0,
 "lat": 47.5,
 "area_km2": 9000.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 3784
 },
 {
 "qid": "Q6502593",
@@ -4590,7 +4924,8 @@
 "lon": 79.0,
 "lat": 70.0,
 "area_km2": 160000.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 4562
 },
 {
 "qid": "Q790092",
@@ -4599,7 +4934,8 @@
 "lon": -53.35,
 "lat": 47.29,
 "area_km2": 10360.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 49299
 },
 {
 "qid": "Q844667",
@@ -4608,7 +4944,8 @@
 "lon": 59.316666666,
 "lat": 45.15,
 "area_km2": 550.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 2719
 },
 {
 "qid": "Q748494",
@@ -4635,7 +4972,8 @@
 "lon": 153.0,
 "lat": -11.2,
 "area_km2": 1871.1,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 9076
 },
 {
 "qid": "Q577808",
@@ -4662,7 +5000,8 @@
 "lon": -75.37,
 "lat": 23.74,
 "area_km2": 14307.16,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 53673
 },
 {
 "qid": "Q739065",
@@ -4671,7 +5010,8 @@
 "lon": 92.7575,
 "lat": 50.338055555,
 "area_km2": 70000.0,
-"sitelinks": 35
+"sitelinks": 35,
+"views": 9575
 },
 {
 "qid": "Q647638",
@@ -4716,7 +5056,8 @@
 "lon": 99.0,
 "lat": 27.5,
 "area_km2": 800000.0,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 24826
 },
 {
 "qid": "Q207143",
@@ -4734,7 +5075,8 @@
 "lon": 39.0,
 "lat": 48.0,
 "area_km2": 23000.0,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 2190
 },
 {
 "qid": "Q19849",
@@ -4743,7 +5085,8 @@
 "lon": -0.916666666,
 "lat": 51.666666666,
 "area_km2": 833.0,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 45522
 },
 {
 "qid": "Q264223",
@@ -4752,7 +5095,8 @@
 "lon": 11.13,
 "lat": 47.41,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 4155
 },
 {
 "qid": "Q678687",
@@ -4761,7 +5105,8 @@
 "lon": -156.99,
 "lat": 57.07,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 5536
 },
 {
 "qid": "Q743452",
@@ -4770,7 +5115,8 @@
 "lon": 16.057222222,
 "lat": 45.931944444,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 6454
 },
 {
 "qid": "Q831469",
@@ -4779,7 +5125,8 @@
 "lon": -3.0,
 "lat": 37.0,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 7987
 },
 {
 "qid": "Q847604",
@@ -4788,7 +5135,8 @@
 "lon": 24.73,
 "lat": 45.6,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 9101
 },
 {
 "qid": "Q862078",
@@ -4797,7 +5145,8 @@
 "lon": 76.7,
 "lat": 35.716666666,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 14113
 },
 {
 "qid": "Q957600",
@@ -4806,7 +5155,8 @@
 "lon": -83.6,
 "lat": 9.5,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 5858
 },
 {
 "qid": "Q2352081",
@@ -4815,7 +5165,8 @@
 "lon": 74.488611,
 "lat": 33.893333,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 25556
 },
 {
 "qid": "Q1577859",
@@ -4824,7 +5175,8 @@
 "lon": 148.33,
 "lat": -36.5,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 46239
 },
 {
 "qid": "Q1630884",
@@ -4833,7 +5185,8 @@
 "lon": 6.5,
 "lat": 44.8,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 60000
 },
 {
 "qid": "Q426712",
@@ -4842,7 +5195,8 @@
 "lon": 17.3925,
 "lat": 48.52361111,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 8395
 },
 {
 "qid": "Q454456",
@@ -4851,7 +5205,8 @@
 "lon": 36.333333333,
 "lat": 36.75,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 10469
 },
 {
 "qid": "Q523671",
@@ -4860,7 +5215,8 @@
 "lon": 19.03111111,
 "lat": 49.18777778,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 2877
 },
 {
 "qid": "Q1028218",
@@ -4869,7 +5225,8 @@
 "lon": -3.5,
 "lat": 52.416666666,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 15476
 },
 {
 "qid": "Q1072879",
@@ -4878,7 +5235,8 @@
 "lon": 98.75,
 "lat": 38.75,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 15208
 },
 {
 "qid": "Q1256366",
@@ -4887,7 +5245,8 @@
 "lon": 69.75,
 "lat": 39.583,
 "area_km2": null,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 1880
 },
 {
 "qid": "Q936252",
@@ -4896,7 +5255,8 @@
 "lon": -110.084,
 "lat": 35.500305555,
 "area_km2": 19400.0,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 43131
 },
 {
 "qid": "Q4076",
@@ -4905,7 +5265,8 @@
 "lon": 121.86,
 "lat": -25.26,
 "area_km2": 111500.0,
-"sitelinks": 34
+"sitelinks": 34,
+"views": 4246
 },
 {
 "qid": "Q293730",
@@ -5067,7 +5428,8 @@
 "lon": -125.258333333,
 "lat": 51.375,
 "area_km2": 336962.0,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 33829
 },
 {
 "qid": "Q677415",
@@ -5076,7 +5438,8 @@
 "lon": 20.416667,
 "lat": 49.4,
 "area_km2": 750.0,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 4216
 },
 {
 "qid": "Q182470",
@@ -5085,7 +5448,8 @@
 "lon": 9.428611111,
 "lat": 49.9025,
 "area_km2": 2440.0,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 7148
 },
 {
 "qid": "Q125529",
@@ -5094,7 +5458,8 @@
 "lon": 22.58333,
 "lat": 49.13333,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 14856
 },
 {
 "qid": "Q190348",
@@ -5103,7 +5468,8 @@
 "lon": 13.0,
 "lat": 47.0,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 11814
 },
 {
 "qid": "Q649051",
@@ -5112,7 +5478,8 @@
 "lon": 102.25,
 "lat": -3.0,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 7671
 },
 {
 "qid": "Q679384",
@@ -5121,7 +5488,8 @@
 "lon": 13.0619,
 "lat": 47.4211,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 8815
 },
 {
 "qid": "Q695368",
@@ -5130,7 +5498,8 @@
 "lon": 14.64694444,
 "lat": 50.84888889,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 2944
 },
 {
 "qid": "Q866458",
@@ -5139,7 +5508,8 @@
 "lon": 145.03333333,
 "lat": -5.8,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 2592
 },
 {
 "qid": "Q929910",
@@ -5148,7 +5518,8 @@
 "lon": -143.80167,
 "lat": 69.20222,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 35545
 },
 {
 "qid": "Q1779495",
@@ -5157,7 +5528,8 @@
 "lon": 43.601111111,
 "lat": 42.215555555,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 2482
 },
 {
 "qid": "Q1364338",
@@ -5166,7 +5538,8 @@
 "lon": 58.655277777,
 "lat": 48.936944444,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 1363
 },
 {
 "qid": "Q315298",
@@ -5175,7 +5548,8 @@
 "lon": 14.12,
 "lat": 50.85,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 11498
 },
 {
 "qid": "Q482274",
@@ -5184,7 +5558,8 @@
 "lon": 14.08333333,
 "lat": 9.8,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 4429
 },
 {
 "qid": "Q1068630",
@@ -5193,7 +5568,8 @@
 "lon": 2.957916666,
 "lat": 45.783361111,
 "area_km2": null,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 11637
 },
 {
 "qid": "Q797491",
@@ -5202,7 +5578,8 @@
 "lon": 71.434777777,
 "lat": 28.405138888,
 "area_km2": 26300.0,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 17873
 },
 {
 "qid": "Q166004",
@@ -5238,7 +5615,8 @@
 "lon": -65.45106,
 "lat": 48.72375,
 "area_km2": 31075.0,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 47754
 },
 {
 "qid": "Q1136637",
@@ -5301,7 +5679,8 @@
 "lon": 29.166666666,
 "lat": 25.516666666,
 "area_km2": 2000.0,
-"sitelinks": 33
+"sitelinks": 33,
+"views": 13104
 },
 {
 "qid": "Q118525",
@@ -5355,7 +5734,8 @@
 "lon": 10.25,
 "lat": 47.4,
 "area_km2": 13900.0,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 6314
 },
 {
 "qid": "Q743382",
@@ -5364,7 +5744,8 @@
 "lon": 6.28944444,
 "lat": 44.95916667,
 "area_km2": 25405.0,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 3401
 },
 {
 "qid": "Q609634",
@@ -5373,7 +5754,8 @@
 "lon": 10.545,
 "lat": 46.50888889,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 11747
 },
 {
 "qid": "Q855526",
@@ -5382,7 +5764,8 @@
 "lon": 20.5,
 "lat": 48.033333333,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 3072
 },
 {
 "qid": "Q879414",
@@ -5391,7 +5774,8 @@
 "lon": 18.257,
 "lat": 43.704,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 6473
 },
 {
 "qid": "Q913106",
@@ -5400,7 +5784,8 @@
 "lon": 136.0,
 "lat": 58.0,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 3778
 },
 {
 "qid": "Q1262",
@@ -5409,7 +5794,8 @@
 "lon": 7.16666667,
 "lat": 45.5,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 6156
 },
 {
 "qid": "Q2393125",
@@ -5418,7 +5804,8 @@
 "lon": 58.497777777,
 "lat": 54.0075,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 4806
 },
 {
 "qid": "Q2886920",
@@ -5427,7 +5814,8 @@
 "lon": 67.62416667,
 "lat": 34.64527778,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 4441
 },
 {
 "qid": "Q1429556",
@@ -5436,7 +5824,8 @@
 "lon": 158.0,
 "lat": 56.0,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 1417
 },
 {
 "qid": "Q1544388",
@@ -5445,7 +5834,8 @@
 "lon": -111.696111111,
 "lat": 40.49,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 59933
 },
 {
 "qid": "Q404600",
@@ -5454,7 +5844,8 @@
 "lon": 127.208333333,
 "lat": 48.791666666,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 3315
 },
 {
 "qid": "Q427415",
@@ -5463,7 +5854,8 @@
 "lon": 9.91,
 "lat": 46.38,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 3851
 },
 {
 "qid": "Q599193",
@@ -5472,7 +5864,8 @@
 "lon": 6.102778,
 "lat": 50.521389,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 20446
 },
 {
 "qid": "Q1141373",
@@ -5481,7 +5874,8 @@
 "lon": -79.5328,
 "lat": 38.6997,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 88178
 },
 {
 "qid": "Q1245603",
@@ -5490,7 +5884,8 @@
 "lon": 160.0,
 "lat": 63.0,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 3863
 },
 {
 "qid": "Q1257207",
@@ -5499,7 +5894,8 @@
 "lon": 12.305556,
 "lat": 46.618611,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 42748
 },
 {
 "qid": "Q1345416",
@@ -5508,7 +5904,8 @@
 "lon": 15.25,
 "lat": 50.83333333,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 6905
 },
 {
 "qid": "Q939811",
@@ -5526,7 +5923,8 @@
 "lon": 63.019166666,
 "lat": 46.688333333,
 "area_km2": 40000.0,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 1509
 },
 {
 "qid": "Q633504",
@@ -5535,7 +5933,8 @@
 "lon": 50.516667,
 "lat": 26.033333,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 12446
 },
 {
 "qid": "Q1670841",
@@ -5544,7 +5943,8 @@
 "lon": 108.0,
 "lat": 39.0,
 "area_km2": null,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 10001
 },
 {
 "qid": "Q874816",
@@ -5571,7 +5971,8 @@
 "lon": 91.0,
 "lat": 35.15,
 "area_km2": 37356.32,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 9837
 },
 {
 "qid": "Q571337",
@@ -5589,7 +5990,8 @@
 "lon": -123.618055555,
 "lat": 47.798333333,
 "area_km2": 9324.0,
-"sitelinks": 32
+"sitelinks": 32,
+"views": 82855
 },
 {
 "qid": "Q1056122",
@@ -5715,7 +6117,8 @@
 "lon": 11.64333333,
 "lat": 50.27916667,
 "area_km2": 925.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 2093
 },
 {
 "qid": "Q640966",
@@ -5724,7 +6127,8 @@
 "lon": 7.83333,
 "lat": 50.6667,
 "area_km2": 3000.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 11120
 },
 {
 "qid": "Q660390",
@@ -5733,7 +6137,8 @@
 "lon": 13.0,
 "lat": 46.5,
 "area_km2": 9010.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 4410
 },
 {
 "qid": "Q811142",
@@ -5742,7 +6147,8 @@
 "lon": 9.0833,
 "lat": 9.5667,
 "area_km2": 7770.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 5408
 },
 {
 "qid": "Q1141172",
@@ -5751,7 +6157,8 @@
 "lon": -4.800497222,
 "lat": 43.199672222,
 "area_km2": 646.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 50899
 },
 {
 "qid": "Q203151",
@@ -5760,7 +6167,8 @@
 "lon": 11.8,
 "lat": 47.0,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 3735
 },
 {
 "qid": "Q625425",
@@ -5769,7 +6177,8 @@
 "lon": 93.95,
 "lat": 21.2667,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 11862
 },
 {
 "qid": "Q671207",
@@ -5778,7 +6187,8 @@
 "lon": 11.4375,
 "lat": 47.411389,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 5676
 },
 {
 "qid": "Q778954",
@@ -5787,7 +6197,8 @@
 "lon": 19.08333333,
 "lat": 48.9,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 2123
 },
 {
 "qid": "Q812630",
@@ -5796,7 +6207,8 @@
 "lon": 32.75,
 "lat": 18.33333333,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 2774
 },
 {
 "qid": "Q864456",
@@ -5805,7 +6217,8 @@
 "lon": 17.004775,
 "lat": 43.345155555,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 4076
 },
 {
 "qid": "Q1277",
@@ -5814,7 +6227,8 @@
 "lon": 10.0,
 "lat": 46.8,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 3145
 },
 {
 "qid": "Q41507",
@@ -5823,7 +6237,8 @@
 "lon": -72.582777777,
 "lat": 44.791666666,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 30855
 },
 {
 "qid": "Q327218",
@@ -5832,7 +6247,8 @@
 "lon": 8.983333333,
 "lat": 46.833333333,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 3011
 },
 {
 "qid": "Q1116019",
@@ -5841,7 +6257,8 @@
 "lon": 76.14372,
 "lat": 42.341239,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 6497
 },
 {
 "qid": "Q1147780",
@@ -5850,7 +6267,8 @@
 "lon": 23.249167,
 "lat": 38.184444,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 7884
 },
 {
 "qid": "Q1232266",
@@ -5859,7 +6277,8 @@
 "lon": 23.816666666,
 "lat": 37.9465,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 7878
 },
 {
 "qid": "Q1261898",
@@ -5868,7 +6287,8 @@
 "lon": 41.7,
 "lat": 36.36138889,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 13499
 },
 {
 "qid": "Q1338173",
@@ -5877,7 +6297,8 @@
 "lon": 17.67472222,
 "lat": 48.8575,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 2944
 },
 {
 "qid": "Q307143",
@@ -5886,7 +6307,8 @@
 "lon": 6.0,
 "lat": 30.0,
 "area_km2": 185000.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 7975
 },
 {
 "qid": "Q939994",
@@ -5895,7 +6317,8 @@
 "lon": -80.666666666,
 "lat": -5.833333333,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 10974
 },
 {
 "qid": "Q1358976",
@@ -5904,7 +6327,8 @@
 "lon": 49.5,
 "lat": 48.5,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 5536
 },
 {
 "qid": "Q2338833",
@@ -5913,7 +6337,8 @@
 "lon": 3.96667,
 "lat": 27.31667,
 "area_km2": null,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 9502
 },
 {
 "qid": "Q426977",
@@ -5949,7 +6374,8 @@
 "lon": 75.65,
 "lat": 57.566666666,
 "area_km2": 53000.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 18140
 },
 {
 "qid": "Q1784223",
@@ -5967,7 +6393,8 @@
 "lon": -94.4,
 "lat": 70.4333,
 "area_km2": 32300.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 8036
 },
 {
 "qid": "Q329676",
@@ -5976,7 +6403,8 @@
 "lon": 20.283333333,
 "lat": 54.833333333,
 "area_km2": 2170.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 12209
 },
 {
 "qid": "Q1210635",
@@ -6012,7 +6440,8 @@
 "lon": 24.950833,
 "lat": -20.716667,
 "area_km2": 10360.0,
-"sitelinks": 31
+"sitelinks": 31,
+"views": 25611
 },
 {
 "qid": "Q115155",
@@ -6075,7 +6504,8 @@
 "lon": -123.833333333,
 "lat": 47.833333333,
 "area_km2": 3523.35,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 41640
 },
 {
 "qid": "Q312118",
@@ -6093,7 +6523,8 @@
 "lon": -100.3,
 "lat": 17.55,
 "area_km2": 143447.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 12532
 },
 {
 "qid": "Q671343",
@@ -6111,7 +6542,8 @@
 "lon": -5.21666667,
 "lat": 40.25,
 "area_km2": 3600.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 7549
 },
 {
 "qid": "Q1360486",
@@ -6120,7 +6552,8 @@
 "lon": -83.4986,
 "lat": 35.5628,
 "area_km2": 5349.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 216007
 },
 {
 "qid": "Q1585051",
@@ -6129,7 +6562,8 @@
 "lon": 7.0180327,
 "lat": 60.0519886,
 "area_km2": 6500.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 10749
 },
 {
 "qid": "Q2629660",
@@ -6147,7 +6581,8 @@
 "lon": 49.5,
 "lat": 53.41666667,
 "area_km2": 1585.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 5007
 },
 {
 "qid": "Q153464",
@@ -6156,7 +6591,8 @@
 "lon": 7.306944444,
 "lat": 51.05,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 14107
 },
 {
 "qid": "Q190604",
@@ -6165,7 +6601,8 @@
 "lon": 54.4828,
 "lat": -34.6555,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 3766
 },
 {
 "qid": "Q616559",
@@ -6174,7 +6611,8 @@
 "lon": -143.5,
 "lat": 61.8,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 8091
 },
 {
 "qid": "Q631059",
@@ -6183,7 +6621,8 @@
 "lon": 20.9,
 "lat": 50.88333333,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 9441
 },
 {
 "qid": "Q669883",
@@ -6192,7 +6631,8 @@
 "lon": 11.60403,
 "lat": 49.25841,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 4398
 },
 {
 "qid": "Q688549",
@@ -6201,7 +6641,8 @@
 "lon": 8.5,
 "lat": 46.533333333,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 6223
 },
 {
 "qid": "Q765874",
@@ -6210,7 +6651,8 @@
 "lon": -89.04626238,
 "lat": 16.501480296,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 4909
 },
 {
 "qid": "Q920874",
@@ -6219,7 +6661,8 @@
 "lon": 46.0,
 "lat": 39.15,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 4106
 },
 {
 "qid": "Q924026",
@@ -6228,7 +6671,8 @@
 "lon": 52.187261111,
 "lat": 52.296930555,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 706
 },
 {
 "qid": "Q927233",
@@ -6237,7 +6681,8 @@
 "lon": 20.13111111,
 "lat": 49.16722222,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 25641
 },
 {
 "qid": "Q27036",
@@ -6246,7 +6691,8 @@
 "lon": -91.902777777,
 "lat": 15.033888888,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 8097
 },
 {
 "qid": "Q1888885",
@@ -6255,7 +6701,8 @@
 "lon": 13.6,
 "lat": 10.466666666,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 4988
 },
 {
 "qid": "Q2573842",
@@ -6264,7 +6711,8 @@
 "lon": 69.666666666,
 "lat": 39.333333333,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 3376
 },
 {
 "qid": "Q1366878",
@@ -6273,7 +6721,8 @@
 "lon": -9.7,
 "lat": 52.01,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 20933
 },
 {
 "qid": "Q366569",
@@ -6282,7 +6731,8 @@
 "lon": -13.111111111,
 "lat": 20.405277777,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 7458
 },
 {
 "qid": "Q525263",
@@ -6291,7 +6741,8 @@
 "lon": 25.0,
 "lat": 42.5,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 3328
 },
 {
 "qid": "Q581452",
@@ -6300,7 +6751,8 @@
 "lon": 1.5,
 "lat": 10.75,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 1570
 },
 {
 "qid": "Q1010089",
@@ -6309,7 +6761,8 @@
 "lon": 22.516666666,
 "lat": 42.158333333,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 2810
 },
 {
 "qid": "Q1134424",
@@ -6318,7 +6771,8 @@
 "lon": 8.08333333,
 "lat": 44.16666667,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 5712
 },
 {
 "qid": "Q1206886",
@@ -6327,7 +6781,8 @@
 "lon": 72.916667,
 "lat": 39.333333,
 "area_km2": null,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 2026
 },
 {
 "qid": "Q1110607",
@@ -6345,7 +6800,8 @@
 "lon": 140.0,
 "lat": 36.0,
 "area_km2": 17000.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 23664
 },
 {
 "qid": "Q370426",
@@ -6444,7 +6900,8 @@
 "lon": 121.6,
 "lat": 19.1,
 "area_km2": 600.0,
-"sitelinks": 30
+"sitelinks": 30,
+"views": 9843
 },
 {
 "qid": "Q1062438",
@@ -6507,7 +6964,8 @@
 "lon": 7.875,
 "lat": 49.29,
 "area_km2": 1771.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 19315
 },
 {
 "qid": "Q9708",
@@ -6516,7 +6974,8 @@
 "lon": 27.611333333,
 "lat": 53.9655,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 7264
 },
 {
 "qid": "Q841691",
@@ -6543,7 +7002,8 @@
 "lon": -145.33,
 "lat": 61.17,
 "area_km2": 50000.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 16395
 },
 {
 "qid": "Q644145",
@@ -6552,7 +7012,8 @@
 "lon": 172.0,
 "lat": 62.5,
 "area_km2": 225000.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 2810
 },
 {
 "qid": "Q671222",
@@ -6561,7 +7022,8 @@
 "lon": 38.42,
 "lat": -4.8,
 "area_km2": 900.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 6010
 },
 {
 "qid": "Q72307",
@@ -6570,7 +7032,8 @@
 "lon": 88.75,
 "lat": 54.13333333,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 6990
 },
 {
 "qid": "Q200635",
@@ -6579,7 +7042,8 @@
 "lon": -44.85,
 "lat": -22.41666667,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 5943
 },
 {
 "qid": "Q305058",
@@ -6588,7 +7052,8 @@
 "lon": 89.26666667,
 "lat": 53.8,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 3255
 },
 {
 "qid": "Q674485",
@@ -6597,7 +7062,8 @@
 "lon": -107.765833,
 "lat": 27.516111,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 40156
 },
 {
 "qid": "Q939398",
@@ -6606,7 +7072,8 @@
 "lon": 104.50845,
 "lat": 14.35837,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 6381
 },
 {
 "qid": "Q942698",
@@ -6615,7 +7082,8 @@
 "lon": 104.325278,
 "lat": 51.286111,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 6211
 },
 {
 "qid": "Q1982017",
@@ -6624,7 +7092,8 @@
 "lon": 38.4436,
 "lat": 13.4928,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 12459
 },
 {
 "qid": "Q1475441",
@@ -6633,7 +7102,8 @@
 "lon": 132.5,
 "lat": -23.699722,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 13097
 },
 {
 "qid": "Q1479585",
@@ -6642,7 +7112,8 @@
 "lon": 125.4,
 "lat": 58.61666667,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 1132
 },
 {
 "qid": "Q1501766",
@@ -6651,7 +7122,8 @@
 "lon": 32.0,
 "lat": -26.25,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 6260
 },
 {
 "qid": "Q1538487",
@@ -6660,7 +7132,8 @@
 "lon": 14.57611111,
 "lat": 45.47583333,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 9034
 },
 {
 "qid": "Q1549065",
@@ -6669,7 +7142,8 @@
 "lon": -3.28,
 "lat": 55.41,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 20008
 },
 {
 "qid": "Q549560",
@@ -6678,7 +7152,8 @@
 "lon": 43.953333333,
 "lat": 41.746666666,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 986
 },
 {
 "qid": "Q1072070",
@@ -6687,7 +7162,8 @@
 "lon": 137.6,
 "lat": 36.5,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 14265
 },
 {
 "qid": "Q1137982",
@@ -6696,7 +7172,8 @@
 "lon": 24.031667,
 "lat": 35.292778,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 8620
 },
 {
 "qid": "Q1254250",
@@ -6705,7 +7182,8 @@
 "lon": 72.58333333,
 "lat": 32.66666667,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 15403
 },
 {
 "qid": "Q267267",
@@ -6714,7 +7192,8 @@
 "lon": -115.27,
 "lat": 32.83,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 34444
 },
 {
 "qid": "Q1517734",
@@ -6723,7 +7202,8 @@
 "lon": 87.333333333,
 "lat": 45.133333333,
 "area_km2": 48888.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 4818
 },
 {
 "qid": "Q2088454",
@@ -6732,7 +7212,8 @@
 "lon": 65.407105555,
 "lat": 30.453408333,
 "area_km2": null,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 10135
 },
 {
 "qid": "Q2308629",
@@ -6750,7 +7231,8 @@
 "lon": 48.5,
 "lat": 40.0,
 "area_km2": 22500.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 1606
 },
 {
 "qid": "Q1404827",
@@ -6759,7 +7241,8 @@
 "lon": -0.23118,
 "lat": 52.48838,
 "area_km2": 3900.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 115681
 },
 {
 "qid": "Q1141148",
@@ -6849,7 +7332,8 @@
 "lon": 28.862375,
 "lat": 28.351489,
 "area_km2": 2000.0,
-"sitelinks": 29
+"sitelinks": 29,
+"views": 16370
 },
 {
 "qid": "Q142668",
@@ -6921,7 +7405,8 @@
 "lon": -3.6,
 "lat": 51.1,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 30246
 },
 {
 "qid": "Q897834",
@@ -6957,7 +7442,8 @@
 "lon": -132.0,
 "lat": 64.666666666,
 "area_km2": 233125.0,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 11680
 },
 {
 "qid": "Q13770",
@@ -6975,7 +7461,8 @@
 "lon": 15.804444444,
 "lat": 47.766666666,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 5347
 },
 {
 "qid": "Q153840",
@@ -6984,7 +7471,8 @@
 "lon": 70.0,
 "lat": -25.5,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 5019
 },
 {
 "qid": "Q303853",
@@ -6993,7 +7481,8 @@
 "lon": 16.0,
 "lat": 38.166666666,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 7251
 },
 {
 "qid": "Q654413",
@@ -7002,7 +7491,8 @@
 "lon": 106.986388888,
 "lat": 47.803888888,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 6357
 },
 {
 "qid": "Q679261",
@@ -7011,7 +7501,8 @@
 "lon": 11.195069444,
 "lat": 47.086955555,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 6673
 },
 {
 "qid": "Q781855",
@@ -7020,7 +7511,8 @@
 "lon": 23.7174,
 "lat": 38.1734,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 9308
 },
 {
 "qid": "Q885808",
@@ -7029,7 +7521,8 @@
 "lon": -76.66666667,
 "lat": 18.1,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 22040
 },
 {
 "qid": "Q13420030",
@@ -7038,7 +7531,8 @@
 "lon": 98.0,
 "lat": 21.5,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 6254
 },
 {
 "qid": "Q4236",
@@ -7047,7 +7541,8 @@
 "lon": 7.248333333,
 "lat": 50.679444444,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 5122
 },
 {
 "qid": "Q1420375",
@@ -7056,7 +7551,8 @@
 "lon": 137.0,
 "lat": -4.2,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 6406
 },
 {
 "qid": "Q1454300",
@@ -7065,7 +7561,8 @@
 "lon": -1.668888888,
 "lat": 15.257222222,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 1880
 },
 {
 "qid": "Q415350",
@@ -7074,7 +7571,8 @@
 "lon": 138.04,
 "lat": 35.674722,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 7452
 },
 {
 "qid": "Q562098",
@@ -7083,7 +7581,8 @@
 "lon": 128.183333333,
 "lat": 38.216666666,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 15093
 },
 {
 "qid": "Q581621",
@@ -7092,7 +7591,8 @@
 "lon": 101.3269043,
 "lat": 5.96985122,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 15385
 },
 {
 "qid": "Q1072091",
@@ -7101,7 +7601,8 @@
 "lon": 19.75,
 "lat": 49.2,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 2829
 },
 {
 "qid": "Q1132302",
@@ -7110,7 +7611,8 @@
 "lon": -67.16666667,
 "lat": -17.0,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 7197
 },
 {
 "qid": "Q1166029",
@@ -7119,7 +7621,8 @@
 "lon": 175.0,
 "lat": 75.0,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 9478
 },
 {
 "qid": "Q1330555",
@@ -7128,7 +7631,8 @@
 "lon": 120.0,
 "lat": 41.0,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 5463
 },
 {
 "qid": "Q862591",
@@ -7137,7 +7641,8 @@
 "lon": 71.666666666,
 "lat": 31.5,
 "area_km2": null,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 9180
 },
 {
 "qid": "Q27015522",
@@ -7182,7 +7687,8 @@
 "lon": -74.0,
 "lat": 59.0,
 "area_km2": 252000.0,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 11437
 },
 {
 "qid": "Q629238",
@@ -7191,7 +7697,8 @@
 "lon": 145.1,
 "lat": 44.05,
 "area_km2": 1230.0,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 9606
 },
 {
 "qid": "Q1127558",
@@ -7290,7 +7797,8 @@
 "lon": 105.666666666,
 "lat": 3.1,
 "area_km2": 637.1,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 6369
 },
 {
 "qid": "Q15844",
@@ -7299,7 +7807,8 @@
 "lon": 126.768611111,
 "lat": 4.0925,
 "area_km2": 1281.0,
-"sitelinks": 28
+"sitelinks": 28,
+"views": 0
 },
 {
 "qid": "Q119196",
@@ -7335,7 +7844,8 @@
 "lon": -102.0,
 "lat": 33.0,
 "area_km2": 97000.0,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 86189
 },
 {
 "qid": "Q143014",
@@ -7344,7 +7854,8 @@
 "lon": -73.0,
 "lat": 6.0,
 "area_km2": 144252.0,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 5469
 },
 {
 "qid": "Q153822",
@@ -7353,7 +7864,8 @@
 "lon": -61.666666666,
 "lat": 16.15,
 "area_km2": 876.0,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 6114
 },
 {
 "qid": "Q1419854",
@@ -7362,7 +7874,8 @@
 "lon": -117.65,
 "lat": 34.29,
 "area_km2": 2512.2999999999997,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 85769
 },
 {
 "qid": "Q128500",
@@ -7371,7 +7884,8 @@
 "lon": 82.529297,
 "lat": 47.129951,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 4575
 },
 {
 "qid": "Q182061",
@@ -7380,7 +7894,8 @@
 "lon": 29.0,
 "lat": -6.0,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 3048
 },
 {
 "qid": "Q634401",
@@ -7389,7 +7904,8 @@
 "lon": 77.339880555,
 "lat": 43.118619444,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 6686
 },
 {
 "qid": "Q649125",
@@ -7398,7 +7914,8 @@
 "lon": 4.966666666,
 "lat": 49.15,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 20702
 },
 {
 "qid": "Q679343",
@@ -7407,7 +7924,8 @@
 "lon": 13.7617,
 "lat": 47.2667,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 365
 },
 {
 "qid": "Q775676",
@@ -7416,7 +7934,8 @@
 "lon": 22.709722222,
 "lat": 39.016944444,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 46684
 },
 {
 "qid": "Q776842",
@@ -7425,7 +7944,8 @@
 "lon": 24.6364,
 "lat": 47.5945,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 8352
 },
 {
 "qid": "Q808171",
@@ -7434,7 +7954,8 @@
 "lon": 110.4,
 "lat": 54.7,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 1466
 },
 {
 "qid": "Q2062939",
@@ -7443,7 +7964,8 @@
 "lon": 69.98055556,
 "lat": 42.88888889,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 2385
 },
 {
 "qid": "Q2367275",
@@ -7452,7 +7974,8 @@
 "lon": 70.373056,
 "lat": 33.9875,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 8809
 },
 {
 "qid": "Q2466169",
@@ -7461,7 +7984,8 @@
 "lon": 42.368055555,
 "lat": 18.267222222,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 24047
 },
 {
 "qid": "Q2503011",
@@ -7470,7 +7994,8 @@
 "lon": 42.661277777,
 "lat": 41.832722222,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 1314
 },
 {
 "qid": "Q2585572",
@@ -7479,7 +8004,8 @@
 "lon": 72.0151,
 "lat": 38.9426,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 505
 },
 {
 "qid": "Q6435173",
@@ -7488,7 +8014,8 @@
 "lon": 21.804722222,
 "lat": 40.942222222,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 2154
 },
 {
 "qid": "Q1478931",
@@ -7497,7 +8024,8 @@
 "lon": -6.05,
 "lat": 54.15,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 28944
 },
 {
 "qid": "Q319371",
@@ -7506,7 +8034,8 @@
 "lon": 36.63333333,
 "lat": -0.41666667,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 10141
 },
 {
 "qid": "Q394286",
@@ -7515,7 +8044,8 @@
 "lon": 15.383333333,
 "lat": 45.783333333,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 3030
 },
 {
 "qid": "Q506470",
@@ -7524,7 +8054,8 @@
 "lon": 41.4,
 "lat": 37.35,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 19169
 },
 {
 "qid": "Q586241",
@@ -7533,7 +8064,8 @@
 "lon": -110.83,
 "lat": 43.75,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 59878
 },
 {
 "qid": "Q599134",
@@ -7542,7 +8074,8 @@
 "lon": 9.34315,
 "lat": 47.249419444,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 2829
 },
 {
 "qid": "Q1072062",
@@ -7551,7 +8084,8 @@
 "lon": 137.804444,
 "lat": 35.789444,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 4879
 },
 {
 "qid": "Q1112796",
@@ -7560,7 +8094,8 @@
 "lon": 176.0,
 "lat": 67.0,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 3090
 },
 {
 "qid": "Q1144299",
@@ -7569,7 +8104,8 @@
 "lon": 51.0,
 "lat": 65.0,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 1132
 },
 {
 "qid": "Q1323539",
@@ -7578,7 +8114,8 @@
 "lon": 113.72596,
 "lat": 39.67169,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 7166
 },
 {
 "qid": "Q880529",
@@ -7587,7 +8124,8 @@
 "lon": -119.063888888,
 "lat": 40.883055555,
 "area_km2": 2590.0,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 41129
 },
 {
 "qid": "Q1548386",
@@ -7596,7 +8134,8 @@
 "lon": -113.6,
 "lat": 40.7,
 "area_km2": 10500.0,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 23421
 },
 {
 "qid": "Q1191726",
@@ -7605,7 +8144,8 @@
 "lon": 68.3554,
 "lat": 40.4136,
 "area_km2": null,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 2196
 },
 {
 "qid": "Q1699095",
@@ -7614,7 +8154,8 @@
 "lon": 48.7075,
 "lat": 39.121388888,
 "area_km2": 4500.0,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 1113
 },
 {
 "qid": "Q633798",
@@ -7677,7 +8218,8 @@
 "lon": -87.0,
 "lat": 46.25,
 "area_km2": 42416.43,
-"sitelinks": 27
+"sitelinks": 27,
+"views": 186734
 },
 {
 "qid": "Q48454",
@@ -7776,7 +8318,8 @@
 "lon": -69.48,
 "lat": -54.75,
 "area_km2": 10200.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3559
 },
 {
 "qid": "Q903484",
@@ -7785,7 +8328,8 @@
 "lon": 24.69722222,
 "lat": 47.53805556,
 "area_km2": 1300.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 2342
 },
 {
 "qid": "Q917429",
@@ -7794,7 +8338,8 @@
 "lon": 28.5,
 "lat": -20.5,
 "area_km2": 3100.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 12154
 },
 {
 "qid": "Q953076",
@@ -7803,7 +8348,8 @@
 "lon": 18.31416667,
 "lat": 46.16083333,
 "area_km2": 500.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3352
 },
 {
 "qid": "Q1067900",
@@ -7821,7 +8367,8 @@
 "lon": 20.25,
 "lat": 48.75,
 "area_km2": 4000.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3242
 },
 {
 "qid": "Q695810",
@@ -7830,7 +8377,8 @@
 "lon": 17.75,
 "lat": 47.3,
 "area_km2": 4000.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 4082
 },
 {
 "qid": "Q143982",
@@ -7839,7 +8387,8 @@
 "lon": -75.8,
 "lat": 4.85,
 "area_km2": 129737.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3437
 },
 {
 "qid": "Q165620",
@@ -7848,7 +8397,8 @@
 "lon": 11.7933,
 "lat": 31.8649,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 11303
 },
 {
 "qid": "Q267127",
@@ -7857,7 +8407,8 @@
 "lon": 9.866666666,
 "lat": 46.616666666,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 2500
 },
 {
 "qid": "Q659729",
@@ -7866,7 +8417,8 @@
 "lon": 9.707222222,
 "lat": 47.053888888,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 2573
 },
 {
 "qid": "Q685984",
@@ -7875,7 +8427,8 @@
 "lon": 12.4948,
 "lat": 49.40062,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 2427
 },
 {
 "qid": "Q697614",
@@ -7884,7 +8437,8 @@
 "lon": 12.3,
 "lat": 47.56667,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 4191
 },
 {
 "qid": "Q700267",
@@ -7893,7 +8447,8 @@
 "lon": 10.4783,
 "lat": 47.1744,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 1022
 },
 {
 "qid": "Q794778",
@@ -7902,7 +8457,8 @@
 "lon": 22.68333333,
 "lat": 46.45,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 1253
 },
 {
 "qid": "Q805805",
@@ -7911,7 +8467,8 @@
 "lon": 76.516666666,
 "lat": 35.883333333,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 5870
 },
 {
 "qid": "Q871238",
@@ -7920,7 +8477,8 @@
 "lon": 15.340555555,
 "lat": 49.221111111,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 1989
 },
 {
 "qid": "Q886772",
@@ -7929,7 +8487,8 @@
 "lon": 24.27,
 "lat": 12.95,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 10488
 },
 {
 "qid": "Q1814316",
@@ -7938,7 +8497,8 @@
 "lon": 24.500278,
 "lat": 48.160278,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 2312
 },
 {
 "qid": "Q2494529",
@@ -7947,7 +8507,8 @@
 "lon": 42.92194,
 "lat": 43.135,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 1764
 },
 {
 "qid": "Q2495755",
@@ -7956,7 +8517,8 @@
 "lon": 71.0,
 "lat": 39.5,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 4629
 },
 {
 "qid": "Q1457996",
@@ -7965,7 +8527,8 @@
 "lon": -55.0,
 "lat": 2.333333333,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 1868
 },
 {
 "qid": "Q1469703",
@@ -7974,7 +8537,8 @@
 "lon": 138.0,
 "lat": -4.0,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3443
 },
 {
 "qid": "Q426767",
@@ -7983,7 +8547,8 @@
 "lon": 37.66666667,
 "lat": -7.16666667,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3139
 },
 {
 "qid": "Q483777",
@@ -7992,7 +8557,8 @@
 "lon": 172.0,
 "lat": 67.0,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 2324
 },
 {
 "qid": "Q1220857",
@@ -8001,7 +8567,8 @@
 "lon": 109.864111,
 "lat": -7.207005,
 "area_km2": null,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 10214
 },
 {
 "qid": "Q1324442",
@@ -8010,7 +8577,8 @@
 "lon": 104.7,
 "lat": 38.7,
 "area_km2": 36700.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 5919
 },
 {
 "qid": "Q3089476",
@@ -8019,7 +8587,8 @@
 "lon": 26.033333333,
 "lat": 26.9,
 "area_km2": 72000.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 15640
 },
 {
 "qid": "Q264227",
@@ -8037,7 +8606,8 @@
 "lon": 26.0,
 "lat": 42.25,
 "area_km2": 6030.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 3437
 },
 {
 "qid": "Q575240",
@@ -8073,7 +8643,8 @@
 "lon": 70.63777778,
 "lat": 24.08638889,
 "area_km2": 23310.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 49926
 },
 {
 "qid": "Q1022115",
@@ -8199,7 +8770,8 @@
 "lon": -106.455555555,
 "lat": 21.479166666,
 "area_km2": 6264.400000000001,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 19211
 },
 {
 "qid": "Q1243835",
@@ -8217,7 +8789,8 @@
 "lon": 129.05,
 "lat": 32.9,
 "area_km2": 690.0,
-"sitelinks": 26
+"sitelinks": 26,
+"views": 19047
 },
 {
 "qid": "Q119167",
@@ -8289,7 +8862,8 @@
 "lon": -2.54,
 "lat": 51.79,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 100004
 },
 {
 "qid": "Q278057",
@@ -8298,7 +8872,8 @@
 "lon": -76.0,
 "lat": 5.0,
 "area_km2": 86239.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 3528
 },
 {
 "qid": "Q584108",
@@ -8307,7 +8882,8 @@
 "lon": -0.5,
 "lat": 50.9,
 "area_km2": 670.0329999999999,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 42462
 },
 {
 "qid": "Q701621",
@@ -8325,7 +8901,8 @@
 "lon": 14.58333333,
 "lat": 46.35,
 "area_km2": 900.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 3486
 },
 {
 "qid": "Q1326780",
@@ -8334,7 +8911,8 @@
 "lon": 114.195833333,
 "lat": 26.603611111,
 "area_km2": 670.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 9137
 },
 {
 "qid": "Q1462530",
@@ -8343,7 +8921,8 @@
 "lon": 25.839722222,
 "lat": 23.441388888,
 "area_km2": 7700.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 7817
 },
 {
 "qid": "Q1796029",
@@ -8352,7 +8931,8 @@
 "lon": -160.0,
 "lat": -86.0,
 "area_km2": 92848.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 3285
 },
 {
 "qid": "Q4219",
@@ -8361,7 +8941,8 @@
 "lon": 8.25,
 "lat": 51.083333333,
 "area_km2": 2250.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1947
 },
 {
 "qid": "Q175306",
@@ -8370,7 +8951,8 @@
 "lon": 116.79125,
 "lat": 56.59069444,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1387
 },
 {
 "qid": "Q261664",
@@ -8379,7 +8961,8 @@
 "lon": 13.6,
 "lat": 47.466667,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 4027
 },
 {
 "qid": "Q622309",
@@ -8388,7 +8971,8 @@
 "lon": 10.216667,
 "lat": 43.95,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 8188
 },
 {
 "qid": "Q632794",
@@ -8397,7 +8981,8 @@
 "lon": -155.468,
 "lat": 19.8206,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 28914
 },
 {
 "qid": "Q701036",
@@ -8406,7 +8991,8 @@
 "lon": 14.9833,
 "lat": 46.8,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1503
 },
 {
 "qid": "Q745846",
@@ -8415,7 +9001,8 @@
 "lon": 138.62,
 "lat": -30.92,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 18420
 },
 {
 "qid": "Q931210",
@@ -8424,7 +9011,8 @@
 "lon": -71.0,
 "lat": 8.66666667,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 2433
 },
 {
 "qid": "Q945773",
@@ -8433,7 +9021,8 @@
 "lon": 8.7,
 "lat": 3.5,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 11729
 },
 {
 "qid": "Q2015709",
@@ -8442,7 +9031,8 @@
 "lon": -72.95777778,
 "lat": 10.01638889,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 2488
 },
 {
 "qid": "Q2569114",
@@ -8451,7 +9041,8 @@
 "lon": 74.497778,
 "lat": 38.632222,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1503
 },
 {
 "qid": "Q1363703",
@@ -8460,7 +9051,8 @@
 "lon": 21.838333333,
 "lat": 37.971388888,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 3096
 },
 {
 "qid": "Q1435038",
@@ -8469,7 +9061,8 @@
 "lon": -16.665428258,
 "lat": 64.661112247,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1411
 },
 {
 "qid": "Q1538205",
@@ -8478,7 +9071,8 @@
 "lon": 24.0,
 "lat": 48.5,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1551
 },
 {
 "qid": "Q1738171",
@@ -8487,7 +9081,8 @@
 "lon": 78.61611111,
 "lat": 42.36722222,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 919
 },
 {
 "qid": "Q1752820",
@@ -8496,7 +9091,8 @@
 "lon": 63.0,
 "lat": 69.0,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 706
 },
 {
 "qid": "Q389426",
@@ -8505,7 +9101,8 @@
 "lon": 22.86666667,
 "lat": 45.36666667,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 9563
 },
 {
 "qid": "Q422879",
@@ -8514,7 +9111,8 @@
 "lon": -68.559444444,
 "lat": -26.491944444,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 700
 },
 {
 "qid": "Q576413",
@@ -8523,7 +9121,8 @@
 "lon": 20.533333333,
 "lat": 48.55,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 1174
 },
 {
 "qid": "Q1019768",
@@ -8532,7 +9131,8 @@
 "lon": 14.25,
 "lat": 50.83333333,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 11485
 },
 {
 "qid": "Q1152132",
@@ -8541,7 +9141,8 @@
 "lon": 112.0,
 "lat": 41.0,
 "area_km2": null,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 4416
 },
 {
 "qid": "Q1419579",
@@ -8550,7 +9151,8 @@
 "lon": 138.116666666,
 "lat": -28.366666666,
 "area_km2": 15250.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 2251
 },
 {
 "qid": "Q1537020",
@@ -8559,7 +9161,8 @@
 "lon": 0.0,
 "lat": 30.666666666,
 "area_km2": 75000.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 3407
 },
 {
 "qid": "Q2356478",
@@ -8568,7 +9171,8 @@
 "lon": 63.0,
 "lat": 31.0,
 "area_km2": 150000.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 5274
 },
 {
 "qid": "Q910335",
@@ -8577,7 +9181,8 @@
 "lon": 5.25,
 "lat": 46.41666667,
 "area_km2": 4000.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 8833
 },
 {
 "qid": "Q1081023",
@@ -8622,7 +9227,8 @@
 "lon": -71.5,
 "lat": -53.466667,
 "area_km2": 6300.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 3638
 },
 {
 "qid": "Q2321302",
@@ -8712,7 +9318,8 @@
 "lon": -62.85445,
 "lat": -64.19524,
 "area_km2": 3448.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 4520
 },
 {
 "qid": "Q1396187",
@@ -8757,7 +9364,8 @@
 "lon": 9.608388888,
 "lat": 61.6605,
 "area_km2": 15340.0,
-"sitelinks": 25
+"sitelinks": 25,
+"views": 13158
 },
 {
 "qid": "Q955894",
@@ -8802,7 +9410,8 @@
 "lon": -3.0,
 "lat": 53.3,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 83402
 },
 {
 "qid": "Q359194",
@@ -8811,7 +9420,8 @@
 "lon": 168.5,
 "lat": -71.75,
 "area_km2": 14700.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 1941
 },
 {
 "qid": "Q1088296",
@@ -8820,7 +9430,8 @@
 "lon": 16.5,
 "lat": 39.366667,
 "area_km2": 1700.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 6357
 },
 {
 "qid": "Q574528",
@@ -8829,7 +9440,8 @@
 "lon": -117.868,
 "lat": 51.6567,
 "area_km2": 135952.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 11589
 },
 {
 "qid": "Q815583",
@@ -8847,7 +9459,8 @@
 "lon": 10.116667,
 "lat": 46.866667,
 "area_km2": 771.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 1868
 },
 {
 "qid": "Q1729075",
@@ -8856,7 +9469,8 @@
 "lon": 77.15,
 "lat": 9.866666666,
 "area_km2": 81830.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 10688
 },
 {
 "qid": "Q75596",
@@ -8865,7 +9479,8 @@
 "lon": -72.0,
 "lat": 47.0,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 41574
 },
 {
 "qid": "Q163177",
@@ -8874,7 +9489,8 @@
 "lon": 18.883333333,
 "lat": 44.516666666,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 2981
 },
 {
 "qid": "Q174761",
@@ -8883,7 +9499,8 @@
 "lon": -71.0135,
 "lat": -32.9756,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 9715
 },
 {
 "qid": "Q218853",
@@ -8892,7 +9509,8 @@
 "lon": 15.46666667,
 "lat": 46.53333333,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 3960
 },
 {
 "qid": "Q220441",
@@ -8901,7 +9519,8 @@
 "lon": 85.5,
 "lat": 54.25,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 760
 },
 {
 "qid": "Q252993",
@@ -8910,7 +9529,8 @@
 "lon": 116.333333333,
 "lat": 59.333333333,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 1904
 },
 {
 "qid": "Q310342",
@@ -8919,7 +9539,8 @@
 "lon": 21.5,
 "lat": 32.5,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 6698
 },
 {
 "qid": "Q615617",
@@ -8928,7 +9549,8 @@
 "lon": 40.33975,
 "lat": 43.456916666,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 1928
 },
 {
 "qid": "Q620820",
@@ -8937,7 +9559,8 @@
 "lon": 91.07,
 "lat": 33.5,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 11583
 },
 {
 "qid": "Q665399",
@@ -8946,7 +9569,8 @@
 "lon": 112.589722222,
 "lat": -7.765,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 5986
 },
 {
 "qid": "Q732567",
@@ -8955,7 +9579,8 @@
 "lon": -76.9,
 "lat": -10.3,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 10482
 },
 {
 "qid": "Q819347",
@@ -8964,7 +9589,8 @@
 "lon": 9.979952777,
 "lat": 46.080158333,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 6491
 },
 {
 "qid": "Q1969254",
@@ -8973,7 +9599,8 @@
 "lon": 96.0,
 "lat": 27.0,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 7367
 },
 {
 "qid": "Q2140102",
@@ -8982,7 +9609,8 @@
 "lon": 67.2667,
 "lat": 27.6633,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 8796
 },
 {
 "qid": "Q2303961",
@@ -8991,7 +9619,8 @@
 "lon": 113.5,
 "lat": 54.0,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 815
 },
 {
 "qid": "Q3182012",
@@ -9000,7 +9629,8 @@
 "lon": 91.633333333,
 "lat": 25.583333333,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 11875
 },
 {
 "qid": "Q1413827",
@@ -9009,7 +9639,8 @@
 "lon": 49.0,
 "lat": 59.5,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 566
 },
 {
 "qid": "Q1422867",
@@ -9018,7 +9649,8 @@
 "lon": 76.0,
 "lat": -80.5,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 13949
 },
 {
 "qid": "Q1552144",
@@ -9027,7 +9659,8 @@
 "lon": 11.833333333,
 "lat": 46.5,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 3930
 },
 {
 "qid": "Q1778649",
@@ -9036,7 +9669,8 @@
 "lon": 17.65,
 "lat": 45.533333333,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 6248
 },
 {
 "qid": "Q328393",
@@ -9045,7 +9679,8 @@
 "lon": 9.633333333,
 "lat": 46.733333333,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 468
 },
 {
 "qid": "Q337141",
@@ -9054,7 +9689,8 @@
 "lon": 35.7152,
 "lat": 31.7539,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 2731
 },
 {
 "qid": "Q383335",
@@ -9063,7 +9699,8 @@
 "lon": -2.152,
 "lat": 55.478,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 21760
 },
 {
 "qid": "Q1229470",
@@ -9072,7 +9709,8 @@
 "lon": -118.931944444,
 "lat": 34.120277777,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 54300
 },
 {
 "qid": "Q1350167",
@@ -9081,7 +9719,8 @@
 "lon": 140.41,
 "lat": -27.69,
 "area_km2": 80250.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 5554
 },
 {
 "qid": "Q637508",
@@ -9090,7 +9729,8 @@
 "lon": -71.597777777,
 "lat": 12.071666666,
 "area_km2": null,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 5548
 },
 {
 "qid": "Q1786056",
@@ -9126,7 +9766,8 @@
 "lon": -16.498611111,
 "lat": 13.835277777,
 "area_km2": 4089.06,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 3194
 },
 {
 "qid": "Q998036",
@@ -9153,7 +9794,8 @@
 "lon": 147.86,
 "lat": -43.08,
 "area_km2": 647.5,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 6132
 },
 {
 "qid": "Q2850543",
@@ -9162,7 +9804,8 @@
 "lon": 53.30966945,
 "lat": 39.4823139,
 "area_km2": 500.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 1424
 },
 {
 "qid": "Q187026",
@@ -9306,7 +9949,8 @@
 "lon": 135.916666666,
 "lat": -0.916666666,
 "area_km2": 2602.0,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 1922
 },
 {
 "qid": "Q2860218",
@@ -9315,7 +9959,8 @@
 "lon": 53.4,
 "lat": 12.5,
 "area_km2": 17409.58,
-"sitelinks": 24
+"sitelinks": 24,
+"views": 46677
 },
 {
 "qid": "Q118518",
@@ -9405,7 +10050,8 @@
 "lon": 17.914444444,
 "lat": 53.8225,
 "area_km2": 3225.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 5128
 },
 {
 "qid": "Q2302755",
@@ -9423,7 +10069,8 @@
 "lon": 35.06111111,
 "lat": 31.78055556,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1673
 },
 {
 "qid": "Q2734907",
@@ -9432,7 +10079,8 @@
 "lon": 28.9514,
 "lat": 41.1947,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 7434
 },
 {
 "qid": "Q855211",
@@ -9441,7 +10089,8 @@
 "lon": 19.0,
 "lat": 47.916667,
 "area_km2": 600.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1527
 },
 {
 "qid": "Q909889",
@@ -9459,7 +10108,8 @@
 "lon": 18.083333333,
 "lat": 47.166666666,
 "area_km2": 7200.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 2896
 },
 {
 "qid": "Q1072077",
@@ -9468,7 +10118,8 @@
 "lon": 19.95,
 "lat": 47.8833,
 "area_km2": 11400.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 2725
 },
 {
 "qid": "Q1518970",
@@ -9486,7 +10137,8 @@
 "lon": -123.3345,
 "lat": 42.00012,
 "area_km2": 25595.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 19576
 },
 {
 "qid": "Q1778845",
@@ -9495,7 +10147,8 @@
 "lon": -85.5,
 "lat": -78.17,
 "area_km2": 12000.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 4368
 },
 {
 "qid": "Q1839756",
@@ -9504,7 +10157,8 @@
 "lon": -63.66487,
 "lat": 59.00031,
 "area_km2": 30067.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 16109
 },
 {
 "qid": "Q167628",
@@ -9513,7 +10167,8 @@
 "lon": 19.5,
 "lat": 50.75,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 4277
 },
 {
 "qid": "Q253514",
@@ -9522,7 +10177,8 @@
 "lon": 20.41666667,
 "lat": 48.91666667,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1983
 },
 {
 "qid": "Q285951",
@@ -9531,7 +10187,8 @@
 "lon": 57.3946722,
 "lat": 23.2634359,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 17897
 },
 {
 "qid": "Q617268",
@@ -9540,7 +10197,8 @@
 "lon": 16.3333,
 "lat": 50.4667,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 3474
 },
 {
 "qid": "Q701516",
@@ -9549,7 +10207,8 @@
 "lon": 7.666666666,
 "lat": 48.083333333,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 7495
 },
 {
 "qid": "Q738543",
@@ -9558,7 +10217,8 @@
 "lon": -109.29708,
 "lat": 40.88274,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 28665
 },
 {
 "qid": "Q755509",
@@ -9567,7 +10227,8 @@
 "lon": 145.53333333,
 "lat": -17.16666667,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 19053
 },
 {
 "qid": "Q869491",
@@ -9576,7 +10237,8 @@
 "lon": 8.418333333,
 "lat": 46.641111111,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1685
 },
 {
 "qid": "Q967394",
@@ -9585,7 +10247,8 @@
 "lon": 44.314722222,
 "lat": 46.416388888,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1052
 },
 {
 "qid": "Q19605615",
@@ -9594,7 +10257,8 @@
 "lon": 22.0,
 "lat": -33.4,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 13621
 },
 {
 "qid": "Q15255",
@@ -9603,7 +10267,8 @@
 "lon": 6.923416666,
 "lat": 46.161,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 6144
 },
 {
 "qid": "Q1817516",
@@ -9612,7 +10277,8 @@
 "lon": 18.68333333,
 "lat": 43.88333333,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 7330
 },
 {
 "qid": "Q1957269",
@@ -9621,7 +10287,8 @@
 "lon": 16.734166666,
 "lat": 49.278055555,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 3760
 },
 {
 "qid": "Q2433305",
@@ -9630,7 +10297,8 @@
 "lon": 72.998657,
 "lat": 36.328403,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 3972
 },
 {
 "qid": "Q2641506",
@@ -9639,7 +10307,8 @@
 "lon": 64.49444,
 "lat": 66.92306,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 4550
 },
 {
 "qid": "Q2992199",
@@ -9648,7 +10317,8 @@
 "lon": 76.690021,
 "lat": 42.776166,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1265
 },
 {
 "qid": "Q3634836",
@@ -9657,7 +10327,8 @@
 "lon": 41.0,
 "lat": 23.0,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 7057
 },
 {
 "qid": "Q3741772",
@@ -9666,7 +10337,8 @@
 "lon": 46.176057,
 "lat": 39.584019,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 511
 },
 {
 "qid": "Q5288597",
@@ -9675,7 +10347,8 @@
 "lon": 99.841666666,
 "lat": 20.351666666,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 4410
 },
 {
 "qid": "Q1374803",
@@ -9684,7 +10357,8 @@
 "lon": 99.5,
 "lat": 12.0,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 12282
 },
 {
 "qid": "Q1387301",
@@ -9693,7 +10367,8 @@
 "lon": 18.5,
 "lat": 49.25,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 523
 },
 {
 "qid": "Q508454",
@@ -9702,7 +10377,8 @@
 "lon": 89.643055555,
 "lat": 42.967222222,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 11680
 },
 {
 "qid": "Q595216",
@@ -9711,7 +10387,8 @@
 "lon": 27.059152,
 "lat": 57.694543,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 645
 },
 {
 "qid": "Q978233",
@@ -9720,7 +10397,8 @@
 "lon": 36.1,
 "lat": 35.25,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 7495
 },
 {
 "qid": "Q1195285",
@@ -9729,7 +10407,8 @@
 "lon": 112.33333333,
 "lat": 25.16666667,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 11017
 },
 {
 "qid": "Q1257749",
@@ -9738,7 +10417,8 @@
 "lon": 14.2,
 "lat": 45.25,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 3662
 },
 {
 "qid": "Q1278183",
@@ -9747,7 +10427,8 @@
 "lon": 32.842,
 "lat": -18.723,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 6728
 },
 {
 "qid": "Q1296892",
@@ -9756,7 +10437,8 @@
 "lon": 34.01666667,
 "lat": -9.08333333,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1132
 },
 {
 "qid": "Q1330828",
@@ -9765,7 +10447,8 @@
 "lon": 27.083333333,
 "lat": 37.666666666,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 8261
 },
 {
 "qid": "Q14314106",
@@ -9774,7 +10457,8 @@
 "lon": 28.416666666,
 "lat": 26.583333333,
 "area_km2": 680650.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 12544
 },
 {
 "qid": "Q146219",
@@ -9783,7 +10467,8 @@
 "lon": -3.98333333,
 "lat": 31.16666667,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 21468
 },
 {
 "qid": "Q804072",
@@ -9792,7 +10477,8 @@
 "lon": -113.6,
 "lat": 27.74,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 6898
 },
 {
 "qid": "Q1810329",
@@ -9801,7 +10487,8 @@
 "lon": 58.83333333,
 "lat": 22.0,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 6363
 },
 {
 "qid": "Q1813864",
@@ -9810,7 +10497,8 @@
 "lon": 77.0,
 "lat": 45.5,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1600
 },
 {
 "qid": "Q4299931",
@@ -9819,7 +10507,8 @@
 "lon": 71.877143,
 "lat": 43.88535,
 "area_km2": null,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 1649
 },
 {
 "qid": "Q843444",
@@ -9855,7 +10544,8 @@
 "lon": 28.045277777,
 "lat": -26.203611111,
 "area_km2": 400000.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 31664
 },
 {
 "qid": "Q765881",
@@ -9891,7 +10581,8 @@
 "lon": 147.41666667,
 "lat": -6.33333333,
 "area_km2": 5680.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 3206
 },
 {
 "qid": "Q2749822",
@@ -10026,7 +10717,8 @@
 "lon": 98.36794,
 "lat": -0.23487,
 "area_km2": 1154.0,
-"sitelinks": 23
+"sitelinks": 23,
+"views": 3899
 },
 {
 "qid": "Q1670879",
@@ -10116,7 +10808,8 @@
 "lon": 26.4425,
 "lat": 53.88444444,
 "area_km2": 1900.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 7002
 },
 {
 "qid": "Q280987",
@@ -10125,7 +10818,8 @@
 "lon": 17.16666667,
 "lat": 50.08333333,
 "area_km2": 530.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2117
 },
 {
 "qid": "Q682596",
@@ -10143,7 +10837,8 @@
 "lon": 166.416666666,
 "lat": -84.333333333,
 "area_km2": 18600.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 1606
 },
 {
 "qid": "Q1722116",
@@ -10152,7 +10847,8 @@
 "lon": -109.653,
 "lat": 43.1844,
 "area_km2": 7252.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 26347
 },
 {
 "qid": "Q1766106",
@@ -10161,7 +10857,8 @@
 "lon": 75.268552777,
 "lat": 13.129511111,
 "area_km2": 600.32,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 19461
 },
 {
 "qid": "Q1868712",
@@ -10179,7 +10876,8 @@
 "lon": -94.5005,
 "lat": 34.50038,
 "area_km2": 123085.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 87326
 },
 {
 "qid": "Q2310805",
@@ -10188,7 +10886,8 @@
 "lon": -67.36,
 "lat": -23.46,
 "area_km2": 180000.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 11662
 },
 {
 "qid": "Q2512677",
@@ -10206,7 +10905,8 @@
 "lon": 26.266666666,
 "lat": 41.983333333,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 1004
 },
 {
 "qid": "Q201609",
@@ -10215,7 +10915,8 @@
 "lon": 90.583333333,
 "lat": 30.366666666,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 4690
 },
 {
 "qid": "Q619687",
@@ -10224,7 +10925,8 @@
 "lon": 98.21666667,
 "lat": 34.7,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 13310
 },
 {
 "qid": "Q628456",
@@ -10233,7 +10935,8 @@
 "lon": -4.4917,
 "lat": 39.38,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2853
 },
 {
 "qid": "Q656421",
@@ -10242,7 +10945,8 @@
 "lon": 6.333333333,
 "lat": 44.916666666,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2579
 },
 {
 "qid": "Q657786",
@@ -10251,7 +10955,8 @@
 "lon": 15.75,
 "lat": 44.783333333,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 840
 },
 {
 "qid": "Q691073",
@@ -10260,7 +10965,8 @@
 "lon": 13.275555555,
 "lat": 42.823888888,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 4629
 },
 {
 "qid": "Q697900",
@@ -10269,7 +10975,8 @@
 "lon": 14.6864,
 "lat": 47.5639,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 833
 },
 {
 "qid": "Q697920",
@@ -10278,7 +10985,8 @@
 "lon": 11.6433,
 "lat": 47.1758,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 1028
 },
 {
 "qid": "Q710305",
@@ -10287,7 +10995,8 @@
 "lon": 120.9,
 "lat": 23.183333333,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 6004
 },
 {
 "qid": "Q747064",
@@ -10296,7 +11005,8 @@
 "lon": -3.68,
 "lat": 57.1,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 82600
 },
 {
 "qid": "Q776345",
@@ -10305,7 +11015,8 @@
 "lon": 17.0,
 "lat": -12.5,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2993
 },
 {
 "qid": "Q869528",
@@ -10314,7 +11025,8 @@
 "lon": 10.095277777,
 "lat": 46.517777777,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 937
 },
 {
 "qid": "Q15139",
@@ -10323,7 +11035,8 @@
 "lon": 7.189166666,
 "lat": 46.303888888,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2963
 },
 {
 "qid": "Q2544588",
@@ -10332,7 +11045,8 @@
 "lon": 83.5,
 "lat": 28.75,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 8383
 },
 {
 "qid": "Q2655719",
@@ -10341,7 +11055,8 @@
 "lon": 93.0,
 "lat": 46.5,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 0
 },
 {
 "qid": "Q2725241",
@@ -10350,7 +11065,8 @@
 "lon": 42.5201,
 "lat": 41.39115,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 675
 },
 {
 "qid": "Q4507786",
@@ -10359,7 +11075,8 @@
 "lon": 53.18333333,
 "lat": 54.88333333,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 389
 },
 {
 "qid": "Q1365195",
@@ -10368,7 +11085,8 @@
 "lon": 18.448611,
 "lat": 49.546111,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2379
 },
 {
 "qid": "Q1378602",
@@ -10377,7 +11095,8 @@
 "lon": 127.730555555,
 "lat": 35.337777777,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 3236
 },
 {
 "qid": "Q336413",
@@ -10386,7 +11105,8 @@
 "lon": 14.2,
 "lat": 45.43333333,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 2032
 },
 {
 "qid": "Q523302",
@@ -10395,7 +11115,8 @@
 "lon": -101.200562,
 "lat": 20.473335,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 37364
 },
 {
 "qid": "Q603523",
@@ -10404,7 +11125,8 @@
 "lon": -1.0,
 "lat": 84.0,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 13055
 },
 {
 "qid": "Q1088937",
@@ -10413,7 +11135,8 @@
 "lon": -6.75,
 "lat": 40.23333333,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 864
 },
 {
 "qid": "Q1119841",
@@ -10422,7 +11145,8 @@
 "lon": 138.756133333,
 "lat": -29.797527777,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 6424
 },
 {
 "qid": "Q1132260",
@@ -10431,7 +11155,8 @@
 "lon": -77.91666667,
 "lat": -9.05416667,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 1746
 },
 {
 "qid": "Q1280576",
@@ -10440,7 +11165,8 @@
 "lon": 71.027211111,
 "lat": 42.308927777,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 590
 },
 {
 "qid": "Q1357388",
@@ -10449,7 +11175,8 @@
 "lon": 141.0,
 "lat": 39.85,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 5019
 },
 {
 "qid": "Q1430151",
@@ -10458,7 +11185,8 @@
 "lon": 140.0,
 "lat": -27.0,
 "area_km2": 29750.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 4131
 },
 {
 "qid": "Q620724",
@@ -10467,7 +11195,8 @@
 "lon": 90.583333333,
 "lat": 40.166666666,
 "area_km2": null,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 8273
 },
 {
 "qid": "Q1046643",
@@ -10521,7 +11250,8 @@
 "lon": 25.33333333,
 "lat": 43.25,
 "area_km2": 31523.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 3686
 },
 {
 "qid": "Q189923",
@@ -10602,7 +11332,8 @@
 "lon": -81.616666666,
 "lat": 22.333333333,
 "area_km2": 4189.21,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 9411
 },
 {
 "qid": "Q977613",
@@ -10611,7 +11342,8 @@
 "lon": -2.083333333,
 "lat": 54.266666666,
 "area_km2": 2179.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 64940
 },
 {
 "qid": "Q130322",
@@ -10638,7 +11370,8 @@
 "lon": -84.73,
 "lat": 43.66,
 "area_km2": 104019.57999999999,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 23853
 },
 {
 "qid": "Q1034320",
@@ -10746,7 +11479,8 @@
 "lon": 127.515,
 "lat": -0.615,
 "area_km2": 1900.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 4313
 },
 {
 "qid": "Q618573",
@@ -10827,7 +11561,8 @@
 "lon": 18.0,
 "lat": 17.0,
 "area_km2": 35000.0,
-"sitelinks": 22
+"sitelinks": 22,
+"views": 19302
 },
 {
 "qid": "Q675178",
@@ -10872,7 +11607,8 @@
 "lon": 34.679591,
 "lat": 62.887958,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 10153
 },
 {
 "qid": "Q850815",
@@ -10908,7 +11644,8 @@
 "lon": -71.31,
 "lat": 44.27,
 "area_km2": 8910.0,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 38745
 },
 {
 "qid": "Q1577959",
@@ -10917,7 +11654,8 @@
 "lon": -116.876413888,
 "lat": 34.125566666,
 "area_km2": 5343.17,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 28075
 },
 {
 "qid": "Q2913098",
@@ -10926,7 +11664,8 @@
 "lon": -55.0,
 "lat": -83.75,
 "area_km2": 86850.0,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 2695
 },
 {
 "qid": "Q120285",
@@ -10935,7 +11674,8 @@
 "lon": 76.021666666,
 "lat": 33.98,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 15087
 },
 {
 "qid": "Q152704",
@@ -10944,7 +11684,8 @@
 "lon": 13.174722222,
 "lat": 46.691944444,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 1144
 },
 {
 "qid": "Q630782",
@@ -10953,7 +11694,8 @@
 "lon": 22.193888888,
 "lat": 37.968888888,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 3023
 },
 {
 "qid": "Q633771",
@@ -10962,7 +11704,8 @@
 "lon": 148.0,
 "lat": -9.33333333,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 8012
 },
 {
 "qid": "Q666241",
@@ -10971,7 +11714,8 @@
 "lon": 9.59532,
 "lat": 46.59223,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 487
 },
 {
 "qid": "Q730673",
@@ -10980,7 +11724,8 @@
 "lon": 42.416666666,
 "lat": 18.266666666,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 7002
 },
 {
 "qid": "Q870808",
@@ -10989,7 +11734,8 @@
 "lon": 70.4878,
 "lat": 41.3939,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 876
 },
 {
 "qid": "Q893279",
@@ -10998,7 +11744,8 @@
 "lon": 133.0,
 "lat": 50.0,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 1156
 },
 {
 "qid": "Q944214",
@@ -11007,7 +11754,8 @@
 "lon": 12.05,
 "lat": 46.533333333,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 7014
 },
 {
 "qid": "Q1780121",
@@ -11016,7 +11764,8 @@
 "lon": 5.223888888,
 "lat": 43.796111111,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 16863
 },
 {
 "qid": "Q1858387",
@@ -11025,7 +11774,8 @@
 "lon": 14.016666666,
 "lat": 37.883333333,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 3820
 },
 {
 "qid": "Q1920360",
@@ -11034,7 +11784,8 @@
 "lon": -2.733333333,
 "lat": 51.3,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 19722
 },
 {
 "qid": "Q1945737",
@@ -11043,7 +11794,8 @@
 "lon": 10.833,
 "lat": 45.733,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 8717
 },
 {
 "qid": "Q2087864",
@@ -11052,7 +11804,8 @@
 "lon": 120.95,
 "lat": 17.333333333,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 12526
 },
 {
 "qid": "Q2165526",
@@ -11061,7 +11814,8 @@
 "lon": -107.454,
 "lat": 38.0717,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 43307
 },
 {
 "qid": "Q2166028",
@@ -11070,7 +11824,8 @@
 "lon": 122.0,
 "lat": 16.33333333,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 38325
 },
 {
 "qid": "Q2476466",
@@ -11079,7 +11834,8 @@
 "lon": 60.0,
 "lat": 65.0,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 0
 },
 {
 "qid": "Q2657171",
@@ -11088,7 +11844,8 @@
 "lon": 46.74361111,
 "lat": 39.58361111,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 663
 },
 {
 "qid": "Q2882563",
@@ -11097,7 +11854,8 @@
 "lon": 116.5,
 "lat": 5.75,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 3644
 },
 {
 "qid": "Q3047571",
@@ -11106,7 +11864,8 @@
 "lon": 140.877222222,
 "lat": 40.658888888,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 10555
 },
 {
 "qid": "Q4155026",
@@ -11115,7 +11874,8 @@
 "lon": 71.51666667,
 "lat": 38.56666667,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 395
 },
 {
 "qid": "Q1366819",
@@ -11124,7 +11884,8 @@
 "lon": -80.1325,
 "lat": 21.984722222,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 6972
 },
 {
 "qid": "Q1530786",
@@ -11133,7 +11894,8 @@
 "lon": -61.1524774,
 "lat": 4.4576622,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 4295
 },
 {
 "qid": "Q1547109",
@@ -11142,7 +11904,8 @@
 "lon": 14.583333333,
 "lat": 37.9,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 2835
 },
 {
 "qid": "Q1669332",
@@ -11151,7 +11914,8 @@
 "lon": 147.85725,
 "lat": 67.64066667,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 359
 },
 {
 "qid": "Q1757305",
@@ -11160,7 +11924,8 @@
 "lon": 18.548888888,
 "lat": 42.568888888,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 3778
 },
 {
 "qid": "Q369269",
@@ -11169,7 +11934,8 @@
 "lon": 12.983333333,
 "lat": 47.7,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 16887
 },
 {
 "qid": "Q371123",
@@ -11178,7 +11944,8 @@
 "lon": 12.7347,
 "lat": 47.4678,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 773
 },
 {
 "qid": "Q483187",
@@ -11187,7 +11954,8 @@
 "lon": 108.0,
 "lat": 70.0,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 2421
 },
 {
 "qid": "Q602371",
@@ -11196,7 +11964,8 @@
 "lon": 22.73,
 "lat": 37.11,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 4131
 },
 {
 "qid": "Q973504",
@@ -11205,7 +11974,8 @@
 "lon": 20.2,
 "lat": 49.583333333,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 2080
 },
 {
 "qid": "Q1054699",
@@ -11214,7 +11984,8 @@
 "lon": 19.638963,
 "lat": 40.198085,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 7817
 },
 {
 "qid": "Q1072459",
@@ -11223,7 +11994,8 @@
 "lon": 18.9185,
 "lat": 47.7319,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 1350
 },
 {
 "qid": "Q1225372",
@@ -11232,7 +12004,8 @@
 "lon": 25.5,
 "lat": 35.116667,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 4496
 },
 {
 "qid": "Q948790",
@@ -11241,7 +12014,8 @@
 "lon": 175.6745,
 "lat": -39.3116,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 8724
 },
 {
 "qid": "Q973450",
@@ -11250,7 +12024,8 @@
 "lon": 90.2667,
 "lat": 42.7,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 4648
 },
 {
 "qid": "Q1384782",
@@ -11259,7 +12034,8 @@
 "lon": -1.8944,
 "lat": 22.59606,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 10336
 },
 {
 "qid": "Q1969338",
@@ -11268,7 +12044,8 @@
 "lon": -114.57106,
 "lat": 32.52783,
 "area_km2": null,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 6673
 },
 {
 "qid": "Q1294308",
@@ -11538,7 +12315,8 @@
 "lon": 134.550555555,
 "lat": -6.192222222,
 "area_km2": 8563.0,
-"sitelinks": 21
+"sitelinks": 21,
+"views": 20872
 },
 {
 "qid": "Q307456",
@@ -11592,7 +12370,8 @@
 "lon": 102.05,
 "lat": 14.33,
 "area_km2": 6155.0,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1825
 },
 {
 "qid": "Q632261",
@@ -11601,7 +12380,8 @@
 "lon": 23.522,
 "lat": 46.774,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 58905
 },
 {
 "qid": "Q264667",
@@ -11610,7 +12390,8 @@
 "lon": 14.0,
 "lat": 50.58333333,
 "area_km2": 1266.0,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2372
 },
 {
 "qid": "Q358361",
@@ -11637,7 +12418,8 @@
 "lon": 19.0833,
 "lat": -32.3333,
 "area_km2": 710.0,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 9119
 },
 {
 "qid": "Q1921255",
@@ -11646,7 +12428,8 @@
 "lon": 59.0,
 "lat": 58.0,
 "area_km2": 25000.0,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 0
 },
 {
 "qid": "Q2107098",
@@ -11664,7 +12447,8 @@
 "lon": 9.468,
 "lat": 51.971,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2062
 },
 {
 "qid": "Q83788",
@@ -11673,7 +12457,8 @@
 "lon": -71.00527778,
 "lat": 19.03305556,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 4739
 },
 {
 "qid": "Q167951",
@@ -11682,7 +12467,8 @@
 "lon": 140.443,
 "lat": 38.141,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 10585
 },
 {
 "qid": "Q653527",
@@ -11691,7 +12477,8 @@
 "lon": 133.966666666,
 "lat": -1.083333333,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1959
 },
 {
 "qid": "Q668584",
@@ -11700,7 +12487,8 @@
 "lon": 12.305,
 "lat": 47.0922,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 663
 },
 {
 "qid": "Q701681",
@@ -11709,7 +12497,8 @@
 "lon": 14.0,
 "lat": 46.91667,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 754
 },
 {
 "qid": "Q702826",
@@ -11718,7 +12507,8 @@
 "lon": 8.5,
 "lat": 52.25,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2397
 },
 {
 "qid": "Q733842",
@@ -11727,7 +12517,8 @@
 "lon": 143.39526,
 "lat": 62.01814,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1642
 },
 {
 "qid": "Q781166",
@@ -11736,7 +12527,8 @@
 "lon": 14.962505555,
 "lat": 45.272169444,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1016
 },
 {
 "qid": "Q840948",
@@ -11745,7 +12537,8 @@
 "lon": -60.1,
 "lat": -62.666666666,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2458
 },
 {
 "qid": "Q921987",
@@ -11754,7 +12547,8 @@
 "lon": -61.1138,
 "lat": 14.6982,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 961
 },
 {
 "qid": "Q1849107",
@@ -11763,7 +12557,8 @@
 "lon": 76.83333333,
 "lat": 35.4,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 5177
 },
 {
 "qid": "Q2167183",
@@ -11772,7 +12567,8 @@
 "lon": 11.65,
 "lat": 46.466666666,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2677
 },
 {
 "qid": "Q2379316",
@@ -11781,7 +12577,8 @@
 "lon": 2.57766667,
 "lat": 41.68932222,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 493
 },
 {
 "qid": "Q2590014",
@@ -11790,7 +12587,8 @@
 "lon": 43.942166666,
 "lat": 41.238638888,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 773
 },
 {
 "qid": "Q2670029",
@@ -11799,7 +12597,8 @@
 "lon": 60.2225,
 "lat": 55.2575,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1125
 },
 {
 "qid": "Q2992677",
@@ -11808,7 +12607,8 @@
 "lon": 23.267777777,
 "lat": 50.476111111,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2561
 },
 {
 "qid": "Q3566939",
@@ -11817,7 +12617,8 @@
 "lon": 25.0833,
 "lat": 34.9667,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1557
 },
 {
 "qid": "Q4226126",
@@ -11826,7 +12627,8 @@
 "lon": 118.166666666,
 "lat": 57.25,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2543
 },
 {
 "qid": "Q6978160",
@@ -11835,7 +12637,8 @@
 "lon": 33.870019444,
 "lat": 41.080661111,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1539
 },
 {
 "qid": "Q1413786",
@@ -11844,7 +12647,8 @@
 "lon": 141.5,
 "lat": 63.25,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 3407
 },
 {
 "qid": "Q1511240",
@@ -11853,7 +12657,8 @@
 "lon": 44.99611111,
 "lat": 36.54111111,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 9429
 },
 {
 "qid": "Q1640059",
@@ -11862,7 +12667,8 @@
 "lon": 22.16666667,
 "lat": 48.91666667,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1138
 },
 {
 "qid": "Q1686864",
@@ -11871,7 +12677,8 @@
 "lon": 93.264177,
 "lat": 59.490255,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 925
 },
 {
 "qid": "Q1703862",
@@ -11880,7 +12687,8 @@
 "lon": 6.8275,
 "lat": 45.40527778,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1758
 },
 {
 "qid": "Q1767121",
@@ -11889,7 +12697,8 @@
 "lon": 114.0,
 "lat": 66.75,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 882
 },
 {
 "qid": "Q331762",
@@ -11898,7 +12707,8 @@
 "lon": -109.331,
 "lat": 43.9614,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 19637
 },
 {
 "qid": "Q453700",
@@ -11907,7 +12717,8 @@
 "lon": 18.1233,
 "lat": 54.2236,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 955
 },
 {
 "qid": "Q473095",
@@ -11916,7 +12727,8 @@
 "lon": 10.883333,
 "lat": 47.433333,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2044
 },
 {
 "qid": "Q492781",
@@ -11925,7 +12737,8 @@
 "lon": 126.333055555,
 "lat": 40.018611111,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 3985
 },
 {
 "qid": "Q599804",
@@ -11934,7 +12747,8 @@
 "lon": 15.333333333,
 "lat": 38.05,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1393
 },
 {
 "qid": "Q1293127",
@@ -11943,7 +12757,8 @@
 "lon": 12.57,
 "lat": 65.95,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 2074
 },
 {
 "qid": "Q1327960",
@@ -11952,7 +12767,8 @@
 "lon": 139.41666667,
 "lat": -4.35,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 3346
 },
 {
 "qid": "Q449583",
@@ -11970,7 +12786,8 @@
 "lon": -68.0,
 "lat": -30.066667,
 "area_km2": 460000.0,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 3449
 },
 {
 "qid": "Q3279679",
@@ -11979,7 +12796,8 @@
 "lon": 37.260555555,
 "lat": -2.396666666,
 "area_km2": null,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 4569
 },
 {
 "qid": "Q254077",
@@ -12024,7 +12842,8 @@
 "lon": 16.817257,
 "lat": 45.360238,
 "area_km2": 511.73290000000003,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 1411
 },
 {
 "qid": "Q906916",
@@ -12069,7 +12888,8 @@
 "lon": -76.2,
 "lat": -14.1,
 "area_km2": 3350.0,
-"sitelinks": 20
+"sitelinks": 20,
+"views": 5311
 },
 {
 "qid": "Q2841453",
@@ -12321,7 +13141,8 @@
 "lon": 20.59833333,
 "lat": 52.32361111,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2616
 },
 {
 "qid": "Q298176",
@@ -12330,7 +13151,8 @@
 "lon": 6.0,
 "lat": 50.0,
 "area_km2": 828.2,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 3322
 },
 {
 "qid": "Q937042",
@@ -12348,7 +13170,8 @@
 "lon": 22.3542,
 "lat": -33.3667,
 "area_km2": 1120.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 3930
 },
 {
 "qid": "Q646665",
@@ -12357,7 +13180,8 @@
 "lon": 21.923888888,
 "lat": 44.182694444,
 "area_km2": 730.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2731
 },
 {
 "qid": "Q697915",
@@ -12366,7 +13190,8 @@
 "lon": 14.0642,
 "lat": 47.7175,
 "area_km2": 1130.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 4070
 },
 {
 "qid": "Q1641485",
@@ -12375,7 +13200,8 @@
 "lon": 67.0,
 "lat": -72.0,
 "area_km2": 114027.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 6150
 },
 {
 "qid": "Q1660972",
@@ -12384,7 +13210,8 @@
 "lon": -91.34694444,
 "lat": 15.41638889,
 "area_km2": 16350.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2890
 },
 {
 "qid": "Q1719533",
@@ -12393,7 +13220,8 @@
 "lon": -64.47611111,
 "lat": -30.84416667,
 "area_km2": 22500.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 3808
 },
 {
 "qid": "Q2721690",
@@ -12402,7 +13230,8 @@
 "lon": 19.71666667,
 "lat": 42.85,
 "area_km2": 630.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1697
 },
 {
 "qid": "Q149533",
@@ -12411,7 +13240,8 @@
 "lon": 15.6878,
 "lat": 47.6894,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1843
 },
 {
 "qid": "Q206587",
@@ -12420,7 +13250,8 @@
 "lon": 14.646944444,
 "lat": 50.848888888,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2044
 },
 {
 "qid": "Q666965",
@@ -12429,7 +13260,8 @@
 "lon": 10.402778,
 "lat": 46.705833,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 426
 },
 {
 "qid": "Q696846",
@@ -12438,7 +13270,8 @@
 "lon": 16.4756,
 "lat": 47.8756,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1983
 },
 {
 "qid": "Q728955",
@@ -12447,7 +13280,8 @@
 "lon": 103.6005,
 "lat": 33.63875,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 4033
 },
 {
 "qid": "Q750973",
@@ -12456,7 +13290,8 @@
 "lon": 29.628333,
 "lat": 67.406111,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1375
 },
 {
 "qid": "Q761964",
@@ -12465,7 +13300,8 @@
 "lon": 75.0,
 "lat": 63.0,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 852
 },
 {
 "qid": "Q811056",
@@ -12474,7 +13310,8 @@
 "lon": 74.516666666,
 "lat": 36.5,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2914
 },
 {
 "qid": "Q820200",
@@ -12483,7 +13320,8 @@
 "lon": 87.937222222,
 "lat": 52.838333333,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2154
 },
 {
 "qid": "Q854649",
@@ -12492,7 +13330,8 @@
 "lon": 27.526808333,
 "lat": 37.498108333,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 3498
 },
 {
 "qid": "Q31552633",
@@ -12501,7 +13340,8 @@
 "lon": -70.9925,
 "lat": 8.556944444,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2871
 },
 {
 "qid": "Q59897",
@@ -12510,7 +13350,8 @@
 "lon": -110.788,
 "lat": 32.443,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 12416
 },
 {
 "qid": "Q1785716",
@@ -12519,7 +13360,8 @@
 "lon": 19.19367,
 "lat": 42.10286,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2020
 },
 {
 "qid": "Q1785758",
@@ -12528,7 +13370,8 @@
 "lon": 16.97742,
 "lat": 44.97098,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 5597
 },
 {
 "qid": "Q1811912",
@@ -12537,7 +13380,8 @@
 "lon": 16.637333333,
 "lat": 43.527166666,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2208
 },
 {
 "qid": "Q1981857",
@@ -12546,7 +13390,8 @@
 "lon": 22.171111111,
 "lat": 43.1825,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 286
 },
 {
 "qid": "Q2026822",
@@ -12555,7 +13400,8 @@
 "lon": 42.78475,
 "lat": 42.907166666,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 803
 },
 {
 "qid": "Q2501518",
@@ -12564,7 +13410,8 @@
 "lon": 18.717222222,
 "lat": 43.232222222,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1223
 },
 {
 "qid": "Q2598563",
@@ -12573,7 +13420,8 @@
 "lon": 72.354167,
 "lat": 38.51,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 608
 },
 {
 "qid": "Q2658989",
@@ -12582,7 +13430,8 @@
 "lon": -7.566666666,
 "lat": 53.1,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 8237
 },
 {
 "qid": "Q2667865",
@@ -12591,7 +13440,8 @@
 "lon": 88.813681,
 "lat": 49.457792,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 511
 },
 {
 "qid": "Q2961771",
@@ -12600,7 +13450,8 @@
 "lon": 140.0,
 "lat": -5.0,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 36293
 },
 {
 "qid": "Q2961875",
@@ -12609,7 +13460,8 @@
 "lon": 72.124786111,
 "lat": 37.074902777,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 773
 },
 {
 "qid": "Q2985840",
@@ -12618,7 +13470,8 @@
 "lon": 113.833,
 "lat": 52.1667,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 511
 },
 {
 "qid": "Q3095116",
@@ -12627,7 +13480,8 @@
 "lon": 85.13,
 "lat": 28.3925,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 7075
 },
 {
 "qid": "Q3109835",
@@ -12636,7 +13490,8 @@
 "lon": 95.0,
 "lat": 26.0,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 7787
 },
 {
 "qid": "Q3430420",
@@ -12645,7 +13500,8 @@
 "lon": 28.416666666,
 "lat": -29.0,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 14253
 },
 {
 "qid": "Q3648707",
@@ -12654,7 +13510,8 @@
 "lon": 43.683333333,
 "lat": 41.529361111,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 383
 },
 {
 "qid": "Q3736530",
@@ -12663,7 +13520,8 @@
 "lon": 71.00000001,
 "lat": 39.00000001,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 438
 },
 {
 "qid": "Q5646378",
@@ -12672,7 +13530,8 @@
 "lon": 43.6463889,
 "lat": 35.0325,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 6296
 },
 {
 "qid": "Q1373786",
@@ -12681,7 +13540,8 @@
 "lon": 16.504722222,
 "lat": 50.668055555,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 7841
 },
 {
 "qid": "Q1501836",
@@ -12690,7 +13550,8 @@
 "lon": 77.51666667,
 "lat": 10.28333333,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 11498
 },
 {
 "qid": "Q1507669",
@@ -12699,7 +13560,8 @@
 "lon": 54.55,
 "lat": 39.66666667,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1752
 },
 {
 "qid": "Q1514701",
@@ -12708,7 +13570,8 @@
 "lon": -150.615555555,
 "lat": 59.692222222,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2920
 },
 {
 "qid": "Q1566089",
@@ -12717,7 +13580,8 @@
 "lon": -121.769,
 "lat": 44.1035,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 35697
 },
 {
 "qid": "Q1577258",
@@ -12726,7 +13590,8 @@
 "lon": 34.544055,
 "lat": 67.849057,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2531
 },
 {
 "qid": "Q1669849",
@@ -12735,7 +13600,8 @@
 "lon": -121.845,
 "lat": 37.1108,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 28373
 },
 {
 "qid": "Q428530",
@@ -12744,7 +13610,8 @@
 "lon": -83.85416667,
 "lat": 9.97694444,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1405
 },
 {
 "qid": "Q429528",
@@ -12753,7 +13620,8 @@
 "lon": 85.5667,
 "lat": 47.0667,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1576
 },
 {
 "qid": "Q556594",
@@ -12762,7 +13630,8 @@
 "lon": 47.243341666,
 "lat": -19.349777777,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1247
 },
 {
 "qid": "Q572571",
@@ -12771,7 +13640,8 @@
 "lon": 12.55,
 "lat": 47.7167,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2963
 },
 {
 "qid": "Q589487",
@@ -12780,7 +13650,8 @@
 "lon": 10.1883,
 "lat": 47.0375,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 541
 },
 {
 "qid": "Q603574",
@@ -12789,7 +13660,8 @@
 "lon": 40.711777777,
 "lat": 43.310777777,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 444
 },
 {
 "qid": "Q975280",
@@ -12798,7 +13670,8 @@
 "lon": 40.0,
 "lat": 40.5,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 8000
 },
 {
 "qid": "Q1062643",
@@ -12807,7 +13680,8 @@
 "lon": 24.0,
 "lat": 48.5,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 13377
 },
 {
 "qid": "Q1156557",
@@ -12816,7 +13690,8 @@
 "lon": 115.0,
 "lat": 31.25,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 5779
 },
 {
 "qid": "Q1296693",
@@ -12825,7 +13700,8 @@
 "lon": 23.61938,
 "lat": 37.99679,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 4100
 },
 {
 "qid": "Q1641514",
@@ -12834,7 +13710,8 @@
 "lon": 134.9,
 "lat": -26.9,
 "area_km2": 1250.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1217
 },
 {
 "qid": "Q2731170",
@@ -12843,7 +13720,8 @@
 "lon": 71.033333333,
 "lat": 29.383333333,
 "area_km2": 19540.0,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 1995
 },
 {
 "qid": "Q398398",
@@ -12852,7 +13730,8 @@
 "lon": 55.0,
 "lat": 81.0,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 11637
 },
 {
 "qid": "Q2624332",
@@ -12861,7 +13740,8 @@
 "lon": -118.252,
 "lat": 34.7514,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 44043
 },
 {
 "qid": "Q11294590",
@@ -12870,7 +13750,8 @@
 "lon": 46.33333333,
 "lat": 15.7,
 "area_km2": null,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 2190
 },
 {
 "qid": "Q2906584",
@@ -12897,7 +13778,8 @@
 "lon": 35.483333333,
 "lat": 36.866666666,
 "area_km2": 38585.16,
-"sitelinks": 19
+"sitelinks": 19,
+"views": 14344
 },
 {
 "qid": "Q1251026",
@@ -13257,7 +14139,8 @@
 "lon": 34.98333333,
 "lat": 31.8,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 712
 },
 {
 "qid": "Q2118990",
@@ -13266,7 +14149,8 @@
 "lon": 35.061666666,
 "lat": 31.3425,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4344
 },
 {
 "qid": "Q1073657",
@@ -13275,7 +14159,8 @@
 "lon": 25.168,
 "lat": 47.127,
 "area_km2": 6400.0,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4763
 },
 {
 "qid": "Q674017",
@@ -13284,7 +14169,8 @@
 "lon": -74.9,
 "lat": 81.93,
 "area_km2": 196235.0,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 22849
 },
 {
 "qid": "Q1156502",
@@ -13320,7 +14206,8 @@
 "lon": -25.0,
 "lat": -80.5,
 "area_km2": 14000.0,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1685
 },
 {
 "qid": "Q2648558",
@@ -13329,7 +14216,8 @@
 "lon": -2.316666666,
 "lat": 42.95,
 "area_km2": 7200.0,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4356
 },
 {
 "qid": "Q84155",
@@ -13338,7 +14226,8 @@
 "lon": 15.806388888,
 "lat": 45.241666666,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 5749
 },
 {
 "qid": "Q181115",
@@ -13347,7 +14236,8 @@
 "lon": 14.820477777,
 "lat": 37.116366666,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 3954
 },
 {
 "qid": "Q643243",
@@ -13356,7 +14246,8 @@
 "lon": -107.175555555,
 "lat": 44.382222222,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 18864
 },
 {
 "qid": "Q648502",
@@ -13365,7 +14256,8 @@
 "lon": -71.3,
 "lat": -13.766666666,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1582
 },
 {
 "qid": "Q651349",
@@ -13374,7 +14266,8 @@
 "lon": 23.0,
 "lat": 46.5,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1758
 },
 {
 "qid": "Q667237",
@@ -13383,7 +14276,8 @@
 "lon": 10.378333333,
 "lat": 46.900277777,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 462
 },
 {
 "qid": "Q784733",
@@ -13392,7 +14286,8 @@
 "lon": 79.0,
 "lat": 41.67,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1928
 },
 {
 "qid": "Q913080",
@@ -13401,7 +14296,8 @@
 "lon": 18.583333333,
 "lat": 48.583333333,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 328
 },
 {
 "qid": "Q925336",
@@ -13410,7 +14306,8 @@
 "lon": 16.833333333,
 "lat": 43.733333333,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1265
 },
 {
 "qid": "Q955286",
@@ -13419,7 +14316,8 @@
 "lon": 9.32,
 "lat": 40.02,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4757
 },
 {
 "qid": "Q958383",
@@ -13428,7 +14326,8 @@
 "lon": -43.783306,
 "lat": -17.694417,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 2494
 },
 {
 "qid": "Q9177711",
@@ -13437,7 +14336,8 @@
 "lon": 83.166666666,
 "lat": 44.1,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1363
 },
 {
 "qid": "Q10295900",
@@ -13446,7 +14346,8 @@
 "lon": 89.66666667,
 "lat": 43.58333333,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4070
 },
 {
 "qid": "Q1818961",
@@ -13455,7 +14356,8 @@
 "lon": 27.533888888,
 "lat": -25.859722222,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 11710
 },
 {
 "qid": "Q1855359",
@@ -13464,7 +14366,8 @@
 "lon": 100.16666667,
 "lat": 27.1,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 2202
 },
 {
 "qid": "Q1954879",
@@ -13473,7 +14376,8 @@
 "lon": 128.517,
 "lat": -20.267,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 2884
 },
 {
 "qid": "Q2052132",
@@ -13482,7 +14386,8 @@
 "lon": 37.74822222,
 "lat": -3.99763056,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1259
 },
 {
 "qid": "Q2120979",
@@ -13491,7 +14396,8 @@
 "lon": -56.5,
 "lat": 3.75,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1284
 },
 {
 "qid": "Q2166811",
@@ -13500,7 +14406,8 @@
 "lon": 15.516666666,
 "lat": 44.9,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1405
 },
 {
 "qid": "Q2216872",
@@ -13509,7 +14416,8 @@
 "lon": 160.796666666,
 "lat": 55.471666666,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1655
 },
 {
 "qid": "Q2373883",
@@ -13518,7 +14426,8 @@
 "lon": 100.59708,
 "lat": 51.718896,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 0
 },
 {
 "qid": "Q2578947",
@@ -13527,7 +14436,8 @@
 "lon": 78.441689,
 "lat": 33.397411,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 7762
 },
 {
 "qid": "Q2597340",
@@ -13536,7 +14446,8 @@
 "lon": 93.5,
 "lat": 22.5,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 5000
 },
 {
 "qid": "Q2986362",
@@ -13545,7 +14456,8 @@
 "lon": 88.33333333,
 "lat": 50.3,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 432
 },
 {
 "qid": "Q2997163",
@@ -13554,7 +14466,8 @@
 "lon": 68.25,
 "lat": 39.166667,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 7647
 },
 {
 "qid": "Q3143042",
@@ -13563,7 +14476,8 @@
 "lon": 51.4375,
 "lat": 30.951666666,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 18372
 },
 {
 "qid": "Q3392962",
@@ -13572,7 +14486,8 @@
 "lon": 21.937809,
 "lat": 40.627471,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 3218
 },
 {
 "qid": "Q3621380",
@@ -13581,7 +14496,8 @@
 "lon": -57.5,
 "lat": 1.83333,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1241
 },
 {
 "qid": "Q3693409",
@@ -13590,7 +14506,8 @@
 "lon": -85.15277778,
 "lat": 10.74833333,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 955
 },
 {
 "qid": "Q1388756",
@@ -13599,7 +14516,8 @@
 "lon": -105.75193,
 "lat": 33.12648,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 8456
 },
 {
 "qid": "Q1471431",
@@ -13608,7 +14526,8 @@
 "lon": 19.0,
 "lat": 48.41666667,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 973
 },
 {
 "qid": "Q1529966",
@@ -13617,7 +14536,8 @@
 "lon": 16.82417,
 "lat": 50.19306,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 791
 },
 {
 "qid": "Q1539705",
@@ -13626,7 +14546,8 @@
 "lon": -19.67,
 "lat": 63.92,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 377
 },
 {
 "qid": "Q1557099",
@@ -13635,7 +14556,8 @@
 "lon": 147.13293,
 "lat": 65.88344,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 645
 },
 {
 "qid": "Q1692082",
@@ -13644,7 +14566,8 @@
 "lon": 38.33,
 "lat": -3.417,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 3650
 },
 {
 "qid": "Q1734011",
@@ -13653,7 +14576,8 @@
 "lon": 20.15,
 "lat": -33.8167,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 2306
 },
 {
 "qid": "Q331635",
@@ -13662,7 +14586,8 @@
 "lon": 13.56194444,
 "lat": 42.46861111,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 0
 },
 {
 "qid": "Q462120",
@@ -13671,7 +14596,8 @@
 "lon": 135.263888888,
 "lat": 34.777777777,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 6497
 },
 {
 "qid": "Q581005",
@@ -13680,7 +14606,8 @@
 "lon": 5.75,
 "lat": 43.316666666,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 6765
 },
 {
 "qid": "Q584688",
@@ -13689,7 +14616,8 @@
 "lon": 101.34611111,
 "lat": 16.23972222,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 2871
 },
 {
 "qid": "Q592088",
@@ -13698,7 +14626,8 @@
 "lon": 7.859166666,
 "lat": 46.093611111,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 9283
 },
 {
 "qid": "Q600408",
@@ -13707,7 +14636,8 @@
 "lon": -7.083,
 "lat": 54.8,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 8334
 },
 {
 "qid": "Q1062622",
@@ -13716,7 +14646,8 @@
 "lon": -41.372222,
 "lat": -12.880278,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 11723
 },
 {
 "qid": "Q1093773",
@@ -13725,7 +14656,8 @@
 "lon": -9.81,
 "lat": 53.5,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 10384
 },
 {
 "qid": "Q1143317",
@@ -13734,7 +14666,8 @@
 "lon": -6.2,
 "lat": 57.2,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 23719
 },
 {
 "qid": "Q1191690",
@@ -13743,7 +14676,8 @@
 "lon": 138.878055555,
 "lat": 36.476944444,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 13748
 },
 {
 "qid": "Q1244234",
@@ -13752,7 +14686,8 @@
 "lon": 22.142922,
 "lat": 38.679831,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1831
 },
 {
 "qid": "Q1266739",
@@ -13761,7 +14696,8 @@
 "lon": 155.0,
 "lat": 66.0,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 882
 },
 {
 "qid": "Q1382079",
@@ -13770,7 +14706,8 @@
 "lon": -67.6637769,
 "lat": -22.614984,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 3680
 },
 {
 "qid": "Q1517727",
@@ -13779,7 +14716,8 @@
 "lon": 134.836,
 "lat": -27.9059,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 1119
 },
 {
 "qid": "Q1790940",
@@ -13788,7 +14726,8 @@
 "lon": 109.317,
 "lat": 40.3333,
 "area_km2": null,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4617
 },
 {
 "qid": "Q2461026",
@@ -13932,7 +14871,8 @@
 "lon": -9.222,
 "lat": 38.414,
 "area_km2": 164279.6,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 2336
 },
 {
 "qid": "Q1063180",
@@ -14067,7 +15007,8 @@
 "lon": -55.75,
 "lat": -63.25,
 "area_km2": 2124.6,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 925
 },
 {
 "qid": "Q2855202",
@@ -14076,7 +15017,8 @@
 "lon": 21.633333333,
 "lat": 42.3,
 "area_km2": 1249.0,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 27040
 },
 {
 "qid": "Q1354236",
@@ -14085,7 +15027,8 @@
 "lon": 9.166666666,
 "lat": 60.916666666,
 "area_km2": 5406.0,
-"sitelinks": 18
+"sitelinks": 18,
+"views": 4739
 },
 {
 "qid": "Q92615",
@@ -14229,7 +15172,8 @@
 "lon": 21.107856,
 "lat": 1.067217,
 "area_km2": 2680000.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 88701
 },
 {
 "qid": "Q293941",
@@ -14247,7 +15191,8 @@
 "lon": 11.166666666,
 "lat": 50.5,
 "area_km2": 700.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1278
 },
 {
 "qid": "Q550060",
@@ -14256,7 +15201,8 @@
 "lon": 16.53333333,
 "lat": 47.36666667,
 "area_km2": 851.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 2731
 },
 {
 "qid": "Q662715",
@@ -14283,7 +15229,8 @@
 "lon": 12.333333333,
 "lat": -71.583333333,
 "area_km2": 25673.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 931
 },
 {
 "qid": "Q1755306",
@@ -14292,7 +15239,8 @@
 "lon": 16.166666666,
 "lat": -24.166666666,
 "area_km2": 850.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 2269
 },
 {
 "qid": "Q116749",
@@ -14301,7 +15249,8 @@
 "lon": 131.135509,
 "lat": 53.812891,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 2074
 },
 {
 "qid": "Q136916",
@@ -14310,7 +15259,8 @@
 "lon": 16.7499,
 "lat": 45.6125,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 474
 },
 {
 "qid": "Q661926",
@@ -14319,7 +15269,8 @@
 "lon": 13.665277777,
 "lat": 41.322222222,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1570
 },
 {
 "qid": "Q689164",
@@ -14328,7 +15279,8 @@
 "lon": 10.66667,
 "lat": 46.5,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 4556
 },
 {
 "qid": "Q929453",
@@ -14337,7 +15289,8 @@
 "lon": 14.5,
 "lat": 40.65,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 3388
 },
 {
 "qid": "Q7984158",
@@ -14346,7 +15299,8 @@
 "lon": 6.95769444,
 "lat": 45.20641667,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 7695
 },
 {
 "qid": "Q12029082",
@@ -14355,7 +15309,8 @@
 "lon": 75.5,
 "lat": 35.0,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 8790
 },
 {
 "qid": "Q15179857",
@@ -14364,7 +15319,8 @@
 "lon": 2.06666667,
 "lat": 34.05,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1125
 },
 {
 "qid": "Q62139994",
@@ -14373,7 +15329,8 @@
 "lon": 22.0,
 "lat": 49.25,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1363
 },
 {
 "qid": "Q1861057",
@@ -14382,7 +15339,8 @@
 "lon": 36.63333333,
 "lat": -1.4,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 8961
 },
 {
 "qid": "Q1974954",
@@ -14391,7 +15349,8 @@
 "lon": 92.5,
 "lat": 52.4,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 0
 },
 {
 "qid": "Q2029454",
@@ -14400,7 +15359,8 @@
 "lon": 43.155666666,
 "lat": 42.704638888,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 213
 },
 {
 "qid": "Q2297663",
@@ -14409,7 +15369,8 @@
 "lon": 111.133055555,
 "lat": 53.833055555,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 444
 },
 {
 "qid": "Q2371368",
@@ -14418,7 +15379,8 @@
 "lon": 59.978333333,
 "lat": 65.006388888,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 0
 },
 {
 "qid": "Q2385666",
@@ -14427,7 +15389,8 @@
 "lon": 41.51225,
 "lat": 43.166694444,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 310
 },
 {
 "qid": "Q2415499",
@@ -14436,7 +15399,8 @@
 "lon": 139.083333333,
 "lat": -2.6,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 7118
 },
 {
 "qid": "Q2474500",
@@ -14445,7 +15409,8 @@
 "lon": 43.461916666,
 "lat": 42.473111111,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 304
 },
 {
 "qid": "Q2533207",
@@ -14454,7 +15419,8 @@
 "lon": 141.0,
 "lat": -5.0,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 5913
 },
 {
 "qid": "Q2554147",
@@ -14463,7 +15429,8 @@
 "lon": 39.8193,
 "lat": 6.8263,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 8803
 },
 {
 "qid": "Q2601335",
@@ -14472,7 +15439,8 @@
 "lon": 72.189167,
 "lat": 37.889167,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 572
 },
 {
 "qid": "Q2604847",
@@ -14481,7 +15449,8 @@
 "lon": 70.0,
 "lat": 39.5,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 292
 },
 {
 "qid": "Q2627644",
@@ -14490,7 +15459,8 @@
 "lon": 113.28333333,
 "lat": 56.15,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 304
 },
 {
 "qid": "Q2732722",
@@ -14499,7 +15469,8 @@
 "lon": 6.5,
 "lat": 46.25,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 2129
 },
 {
 "qid": "Q2997153",
@@ -14508,7 +15479,8 @@
 "lon": -65.0,
 "lat": 10.0,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 3528
 },
 {
 "qid": "Q3071063",
@@ -14517,7 +15489,8 @@
 "lon": 44.782569,
 "lat": 26.411082,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 18317
 },
 {
 "qid": "Q3163385",
@@ -14526,7 +15499,8 @@
 "lon": -7.62138889,
 "lat": 30.70388889,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 2166
 },
 {
 "qid": "Q3519511",
@@ -14535,7 +15509,8 @@
 "lon": 77.125,
 "lat": 10.36666667,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 11254
 },
 {
 "qid": "Q3544493",
@@ -14544,7 +15519,8 @@
 "lon": -126.1,
 "lat": -76.83,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 3504
 },
 {
 "qid": "Q3545380",
@@ -14553,7 +15529,8 @@
 "lon": 71.66666667,
 "lat": 37.0,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 225
 },
 {
 "qid": "Q3652973",
@@ -14562,7 +15539,8 @@
 "lon": 44.583607,
 "lat": 40.670282,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 0
 },
 {
 "qid": "Q4140852",
@@ -14571,7 +15549,8 @@
 "lon": 101.576667,
 "lat": 44.896667,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 0
 },
 {
 "qid": "Q6227775",
@@ -14580,7 +15559,8 @@
 "lon": -76.354636111,
 "lat": 18.053497222,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1740
 },
 {
 "qid": "Q6921721",
@@ -14589,7 +15569,8 @@
 "lon": 131.24083333,
 "lat": 33.08222222,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 6235
 },
 {
 "qid": "Q1358366",
@@ -14598,7 +15579,8 @@
 "lon": 21.116666666,
 "lat": 39.683333333,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1125
 },
 {
 "qid": "Q1470027",
@@ -14607,7 +15589,8 @@
 "lon": -105.817,
 "lat": 39.6339,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 39980
 },
 {
 "qid": "Q1510626",
@@ -14616,7 +15599,8 @@
 "lon": 12.198611111,
 "lat": 63.02,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 876
 },
 {
 "qid": "Q1543751",
@@ -14625,7 +15609,8 @@
 "lon": -3.1256,
 "lat": 42.1135,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1180
 },
 {
 "qid": "Q1702343",
@@ -14634,7 +15619,8 @@
 "lon": 16.443786111,
 "lat": 43.809755555,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 766
 },
 {
 "qid": "Q368819",
@@ -14643,7 +15629,8 @@
 "lon": -73.90055556,
 "lat": 2.96916667,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 2531
 },
 {
 "qid": "Q419247",
@@ -14652,7 +15639,8 @@
 "lon": 140.803611111,
 "lat": 39.760833333,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1211
 },
 {
 "qid": "Q444958",
@@ -14661,7 +15649,8 @@
 "lon": 66.946688,
 "lat": 48.644496,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1284
 },
 {
 "qid": "Q511672",
@@ -14670,7 +15659,8 @@
 "lon": 46.88499,
 "lat": -22.19496,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1588
 },
 {
 "qid": "Q516536",
@@ -14679,7 +15669,8 @@
 "lon": 23.0,
 "lat": -33.75,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 7142
 },
 {
 "qid": "Q1074716",
@@ -14688,7 +15679,8 @@
 "lon": -109.38228,
 "lat": 31.92981,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 29979
 },
 {
 "qid": "Q1080344",
@@ -14697,7 +15689,8 @@
 "lon": -94.95,
 "lat": 18.45,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1874
 },
 {
 "qid": "Q1132237",
@@ -14706,7 +15699,8 @@
 "lon": -69.0,
 "lat": -25.0,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1223
 },
 {
 "qid": "Q1166369",
@@ -14715,7 +15709,8 @@
 "lon": 116.1293963,
 "lat": -32.9202567,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 12483
 },
 {
 "qid": "Q1288045",
@@ -14724,7 +15719,8 @@
 "lon": 20.36166667,
 "lat": 42.83222222,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1746
 },
 {
 "qid": "Q1291525",
@@ -14733,7 +15729,8 @@
 "lon": 18.05,
 "lat": 43.316666666,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1448
 },
 {
 "qid": "Q1319361",
@@ -14742,7 +15739,8 @@
 "lon": 130.866666666,
 "lat": 31.916666666,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 5548
 },
 {
 "qid": "Q1322040",
@@ -14751,7 +15749,8 @@
 "lon": 123.33333333,
 "lat": 40.5,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 797
 },
 {
 "qid": "Q3297553",
@@ -14760,7 +15759,8 @@
 "lon": -116.557,
 "lat": 36.6019,
 "area_km2": 6734.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 4477
 },
 {
 "qid": "Q1062302",
@@ -14769,7 +15769,8 @@
 "lon": -119.5395,
 "lat": 47.5622,
 "area_km2": null,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 37534
 },
 {
 "qid": "Q257376",
@@ -14832,7 +15833,8 @@
 "lon": 136.833,
 "lat": 35.25,
 "area_km2": 1800.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 3735
 },
 {
 "qid": "Q658898",
@@ -14859,7 +15861,8 @@
 "lon": 153.25,
 "lat": -27.25,
 "area_km2": 1206.56,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 16997
 },
 {
 "qid": "Q2940431",
@@ -14913,7 +15916,8 @@
 "lon": 18.216666666,
 "lat": 59.166666666,
 "area_km2": 1207.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 5645
 },
 {
 "qid": "Q2653976",
@@ -14922,7 +15926,8 @@
 "lon": 53.75,
 "lat": 36.8833,
 "area_km2": 688.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1752
 },
 {
 "qid": "Q5679744",
@@ -15174,7 +16179,8 @@
 "lon": 92.83333333,
 "lat": 12.5,
 "area_km2": 4823.5,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 4830
 },
 {
 "qid": "Q13383295",
@@ -15192,7 +16198,8 @@
 "lon": 11.6,
 "lat": 46.67,
 "area_km2": 624.0,
-"sitelinks": 17
+"sitelinks": 17,
+"views": 1752
 },
 {
 "qid": "Q525820",
@@ -15300,7 +16307,8 @@
 "lon": 23.344572222,
 "lat": 53.889772222,
 "area_km2": 1600.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1570
 },
 {
 "qid": "Q6533204",
@@ -15309,7 +16317,8 @@
 "lon": 29.53729,
 "lat": 45.31754,
 "area_km2": 5246.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1734
 },
 {
 "qid": "Q833646",
@@ -15318,7 +16327,8 @@
 "lon": 4.377778,
 "lat": 50.806944,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 3109
 },
 {
 "qid": "Q256766",
@@ -15327,7 +16337,8 @@
 "lon": 18.5,
 "lat": 47.666666666,
 "area_km2": 850.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1010
 },
 {
 "qid": "Q847449",
@@ -15336,7 +16347,8 @@
 "lon": -120.25,
 "lat": 52.92,
 "area_km2": 7700.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4429
 },
 {
 "qid": "Q885809",
@@ -15345,7 +16357,8 @@
 "lon": -118.0,
 "lat": 45.5,
 "area_km2": 10500.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 25818
 },
 {
 "qid": "Q897633",
@@ -15354,7 +16367,8 @@
 "lon": 21.4167,
 "lat": 48.4,
 "area_km2": 1000.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1180
 },
 {
 "qid": "Q580119",
@@ -15363,7 +16377,8 @@
 "lon": -8.6,
 "lat": 37.31666667,
 "area_km2": 765.4074,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2184
 },
 {
 "qid": "Q1102439",
@@ -15372,7 +16387,8 @@
 "lon": 13.494644444,
 "lat": -15.499341666,
 "area_km2": 23000.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1490
 },
 {
 "qid": "Q1146118",
@@ -15390,7 +16406,8 @@
 "lon": 11.344999248,
 "lat": 16.041956098,
 "area_km2": 3500.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1819
 },
 {
 "qid": "Q3116470",
@@ -15408,7 +16425,8 @@
 "lon": 9.985,
 "lat": 47.186111111,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 468
 },
 {
 "qid": "Q163009",
@@ -15417,7 +16435,8 @@
 "lon": 14.2783,
 "lat": 51.075,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1174
 },
 {
 "qid": "Q636706",
@@ -15426,7 +16445,8 @@
 "lon": -122.855008,
 "lat": 40.03682,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 29881
 },
 {
 "qid": "Q669197",
@@ -15435,7 +16455,8 @@
 "lon": 43.4,
 "lat": 43.0,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1077
 },
 {
 "qid": "Q694555",
@@ -15444,7 +16465,8 @@
 "lon": 11.8758,
 "lat": 47.5367,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 511
 },
 {
 "qid": "Q697095",
@@ -15453,7 +16475,8 @@
 "lon": 15.0747,
 "lat": 47.6853,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 341
 },
 {
 "qid": "Q705583",
@@ -15462,7 +16485,8 @@
 "lon": 127.9,
 "lat": 38.666667,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 8225
 },
 {
 "qid": "Q717495",
@@ -15471,7 +16495,8 @@
 "lon": 120.728611111,
 "lat": 23.5275,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4867
 },
 {
 "qid": "Q749507",
@@ -15480,7 +16505,8 @@
 "lon": 23.08333,
 "lat": 38.0,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1320
 },
 {
 "qid": "Q811362",
@@ -15489,7 +16515,8 @@
 "lon": 6.166667,
 "lat": 45.633333,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1095
 },
 {
 "qid": "Q872024",
@@ -15498,7 +16525,8 @@
 "lon": 19.5,
 "lat": 47.91666667,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 821
 },
 {
 "qid": "Q909648",
@@ -15507,7 +16535,8 @@
 "lon": 119.23,
 "lat": 30.18,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 3565
 },
 {
 "qid": "Q942677",
@@ -15516,7 +16545,8 @@
 "lon": -116.825,
 "lat": 34.0992,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 30283
 },
 {
 "qid": "Q15298",
@@ -15525,7 +16555,8 @@
 "lon": 8.5,
 "lat": 47.283333333,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1995
 },
 {
 "qid": "Q46047",
@@ -15534,7 +16565,8 @@
 "lon": 21.893333333,
 "lat": 43.776111111,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 9928
 },
 {
 "qid": "Q59585",
@@ -15543,7 +16575,8 @@
 "lon": 146.1,
 "lat": -5.8,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4064
 },
 {
 "qid": "Q1908889",
@@ -15552,7 +16585,8 @@
 "lon": -55.5,
 "lat": -15.5,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 107815
 },
 {
 "qid": "Q1955037",
@@ -15561,7 +16595,8 @@
 "lon": 36.8167,
 "lat": -7.76667,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2841
 },
 {
 "qid": "Q1991030",
@@ -15570,7 +16605,8 @@
 "lon": 22.1775,
 "lat": 40.235,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2202
 },
 {
 "qid": "Q2064507",
@@ -15579,7 +16615,8 @@
 "lon": 6.11,
 "lat": 43.98,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4039
 },
 {
 "qid": "Q2072493",
@@ -15588,7 +16625,8 @@
 "lon": 58.795,
 "lat": 54.181111111,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 225
 },
 {
 "qid": "Q2302492",
@@ -15597,7 +16635,8 @@
 "lon": 21.358611111,
 "lat": 40.6875,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1278
 },
 {
 "qid": "Q2426779",
@@ -15606,7 +16645,8 @@
 "lon": 86.330109,
 "lat": 49.791904,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 0
 },
 {
 "qid": "Q2549014",
@@ -15615,7 +16655,8 @@
 "lon": 102.5,
 "lat": 57.0,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 876
 },
 {
 "qid": "Q2603094",
@@ -15624,7 +16665,8 @@
 "lon": -70.409041,
 "lat": -13.908875,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 268
 },
 {
 "qid": "Q2604604",
@@ -15633,7 +16675,8 @@
 "lon": 43.411111111,
 "lat": 43.1925,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 432
 },
 {
 "qid": "Q2607215",
@@ -15642,7 +16685,8 @@
 "lon": 70.666666666,
 "lat": 41.833333333,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 748
 },
 {
 "qid": "Q2631355",
@@ -15651,7 +16695,8 @@
 "lon": 111.0,
 "lat": 57.0,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2020
 },
 {
 "qid": "Q2961863",
@@ -15660,7 +16705,8 @@
 "lon": 72.227,
 "lat": 37.6005,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 231
 },
 {
 "qid": "Q2982654",
@@ -15669,7 +16715,8 @@
 "lon": 19.3183,
 "lat": 49.5272,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 7501
 },
 {
 "qid": "Q3033100",
@@ -15678,7 +16725,8 @@
 "lon": 4.228333333,
 "lat": 36.4475,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 6844
 },
 {
 "qid": "Q3073175",
@@ -15687,7 +16735,8 @@
 "lon": -23.68333333,
 "lat": 15.17916667,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1235
 },
 {
 "qid": "Q3082696",
@@ -15696,7 +16745,8 @@
 "lon": -73.9586,
 "lat": 5.19626,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 6515
 },
 {
 "qid": "Q3128625",
@@ -15705,7 +16755,8 @@
 "lon": 47.0,
 "lat": -20.0,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 5317
 },
 {
 "qid": "Q3323145",
@@ -15714,7 +16765,8 @@
 "lon": 13.5,
 "lat": -5.5,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 7373
 },
 {
 "qid": "Q3503061",
@@ -15723,7 +16775,8 @@
 "lon": 114.4391667,
 "lat": 55.97722222,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 316
 },
 {
 "qid": "Q3545121",
@@ -15732,7 +16785,8 @@
 "lon": 45.373272222,
 "lat": 39.969602777,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 280
 },
 {
 "qid": "Q3545382",
@@ -15741,7 +16795,8 @@
 "lon": 72.0167,
 "lat": 38.55,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 310
 },
 {
 "qid": "Q3545429",
@@ -15750,7 +16805,8 @@
 "lon": 66.55,
 "lat": 37.666666666,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1265
 },
 {
 "qid": "Q3815925",
@@ -15759,7 +16815,8 @@
 "lon": -29.63,
 "lat": 68.75,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4386
 },
 {
 "qid": "Q3862446",
@@ -15768,7 +16825,8 @@
 "lon": 70.29944444,
 "lat": 40.87638889,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 639
 },
 {
 "qid": "Q4105349",
@@ -15777,7 +16835,8 @@
 "lon": 73.257222222,
 "lat": 37.145277777,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 298
 },
 {
 "qid": "Q4222434",
@@ -15786,7 +16845,8 @@
 "lon": 141.5,
 "lat": 39.5,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1436
 },
 {
 "qid": "Q4849508",
@@ -15795,7 +16855,8 @@
 "lon": 9.66666667,
 "lat": 4.96666667,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 554
 },
 {
 "qid": "Q5616476",
@@ -15804,7 +16865,8 @@
 "lon": -10.0,
 "lat": 9.5,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 8316
 },
 {
 "qid": "Q1398778",
@@ -15813,7 +16875,8 @@
 "lon": 14.0408,
 "lat": 45.8386,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1776
 },
 {
 "qid": "Q1437589",
@@ -15822,7 +16885,8 @@
 "lon": 11.65,
 "lat": 47.65,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1819
 },
 {
 "qid": "Q1488228",
@@ -15831,7 +16895,8 @@
 "lon": 20.15638889,
 "lat": 44.10944444,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 6041
 },
 {
 "qid": "Q1493437",
@@ -15840,7 +16905,8 @@
 "lon": 84.609722222,
 "lat": 29.8325,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4337
 },
 {
 "qid": "Q1547157",
@@ -15849,7 +16915,8 @@
 "lon": 16.06666667,
 "lat": 44.76666667,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2129
 },
 {
 "qid": "Q1559442",
@@ -15858,7 +16925,8 @@
 "lon": -118.58,
 "lat": 34.95,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 22082
 },
 {
 "qid": "Q1582651",
@@ -15867,7 +16935,8 @@
 "lon": 76.330277777,
 "lat": 35.628611111,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1509
 },
 {
 "qid": "Q1646490",
@@ -15876,7 +16945,8 @@
 "lon": 98.48694444,
 "lat": 18.58777778,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2975
 },
 {
 "qid": "Q1762938",
@@ -15885,7 +16955,8 @@
 "lon": -7.566666666,
 "lat": 52.283333333,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 5943
 },
 {
 "qid": "Q1763730",
@@ -15894,7 +16965,8 @@
 "lon": 84.56666667,
 "lat": 28.55,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 1758
 },
 {
 "qid": "Q378887",
@@ -15903,7 +16975,8 @@
 "lon": 9.04,
 "lat": 46.4936,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 931
 },
 {
 "qid": "Q394529",
@@ -15912,7 +16985,8 @@
 "lon": 16.03222222,
 "lat": 49.67055556,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 481
 },
 {
 "qid": "Q604327",
@@ -15921,7 +16995,8 @@
 "lon": 15.8469444,
 "lat": 50.9630556,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 566
 },
 {
 "qid": "Q986939",
@@ -15930,7 +17005,8 @@
 "lon": 32.783333333,
 "lat": -19.1,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2859
 },
 {
 "qid": "Q1035274",
@@ -15939,7 +17015,8 @@
 "lon": 121.15,
 "lat": 16.18333,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4313
 },
 {
 "qid": "Q1067917",
@@ -15948,7 +17025,8 @@
 "lon": 17.473888888,
 "lat": 27.140277777,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 13572
 },
 {
 "qid": "Q1069966",
@@ -15957,7 +17035,8 @@
 "lon": 18.33333333,
 "lat": 48.5,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2379
 },
 {
 "qid": "Q1132209",
@@ -15966,7 +17045,8 @@
 "lon": -69.233333333,
 "lat": -14.65,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 718
 },
 {
 "qid": "Q1230182",
@@ -15975,7 +17055,8 @@
 "lon": 21.64944444,
 "lat": 39.13972222,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 4337
 },
 {
 "qid": "Q1357545",
@@ -15984,7 +17065,8 @@
 "lon": 174.978333,
 "lat": 66.140278,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 189
 },
 {
 "qid": "Q3297566",
@@ -15993,7 +17075,8 @@
 "lon": -134.695,
 "lat": 60.1872,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 17824
 },
 {
 "qid": "Q2991819",
@@ -16002,7 +17085,8 @@
 "lon": 64.344166666,
 "lat": 28.013611111,
 "area_km2": null,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2604
 },
 {
 "qid": "Q620627",
@@ -16389,7 +17473,8 @@
 "lon": 9.2,
 "lat": 60.0,
 "area_km2": 3513.0,
-"sitelinks": 16
+"sitelinks": 16,
+"views": 2087
 },
 {
 "qid": "Q257965",
@@ -16542,7 +17627,8 @@
 "lon": -0.604166666,
 "lat": 51.444444444,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 50686
 },
 {
 "qid": "Q1515785",
@@ -16551,7 +17637,8 @@
 "lon": 173.557819,
 "lat": -35.614518,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 5706
 },
 {
 "qid": "Q283784",
@@ -16560,7 +17647,8 @@
 "lon": -137.27,
 "lat": 64.37,
 "area_km2": 43000.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 6041
 },
 {
 "qid": "Q815473",
@@ -16569,7 +17657,8 @@
 "lon": 31.25,
 "lat": -72.583333333,
 "area_km2": 60200.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 3753
 },
 {
 "qid": "Q1877573",
@@ -16587,7 +17676,8 @@
 "lon": -105.486,
 "lat": 37.5775,
 "area_km2": 44529.869999999995,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 49524
 },
 {
 "qid": "Q2745292",
@@ -16596,7 +17686,8 @@
 "lon": -75.2486,
 "lat": 41.2486,
 "area_km2": 6200.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 145063
 },
 {
 "qid": "Q3066648",
@@ -16605,7 +17696,8 @@
 "lon": -76.5,
 "lat": 1.75,
 "area_km2": 32682.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2184
 },
 {
 "qid": "Q3140586",
@@ -16614,7 +17706,8 @@
 "lon": -121.0,
 "lat": -85.3833,
 "area_km2": 30310.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1156
 },
 {
 "qid": "Q626055",
@@ -16623,7 +17716,8 @@
 "lon": 73.022222222,
 "lat": 33.744444444,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 28829
 },
 {
 "qid": "Q659679",
@@ -16632,7 +17726,8 @@
 "lon": 33.347777777,
 "lat": -9.976388888,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1119
 },
 {
 "qid": "Q682619",
@@ -16641,7 +17736,8 @@
 "lon": 12.3581,
 "lat": 46.8717,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 414
 },
 {
 "qid": "Q690698",
@@ -16650,7 +17746,8 @@
 "lon": 14.9583,
 "lat": 47.0742,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 706
 },
 {
 "qid": "Q692982",
@@ -16659,7 +17756,8 @@
 "lon": -104.86,
 "lat": 31.8911,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 20908
 },
 {
 "qid": "Q713776",
@@ -16668,7 +17766,8 @@
 "lon": 121.396111111,
 "lat": 24.533333333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2026
 },
 {
 "qid": "Q734559",
@@ -16677,7 +17776,8 @@
 "lon": 24.466666666,
 "lat": 38.059722222,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1259
 },
 {
 "qid": "Q745507",
@@ -16686,7 +17786,8 @@
 "lon": 75.18333333,
 "lat": 36.33333333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1186
 },
 {
 "qid": "Q783445",
@@ -16695,7 +17796,8 @@
 "lon": 12.1777,
 "lat": 42.3582,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1332
 },
 {
 "qid": "Q784416",
@@ -16704,7 +17806,8 @@
 "lon": 6.86666667,
 "lat": 45.96666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 5420
 },
 {
 "qid": "Q792472",
@@ -16713,7 +17816,8 @@
 "lon": 6.0,
 "lat": 45.166666666,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1801
 },
 {
 "qid": "Q840300",
@@ -16722,7 +17826,8 @@
 "lon": 109.48875,
 "lat": 28.56288,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 7945
 },
 {
 "qid": "Q892416",
@@ -16731,7 +17836,8 @@
 "lon": 23.145972222,
 "lat": 9.135888888,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 730
 },
 {
 "qid": "Q905515",
@@ -16740,7 +17846,8 @@
 "lon": 12.833333333,
 "lat": 42.216666666,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 979
 },
 {
 "qid": "Q946828",
@@ -16749,7 +17856,8 @@
 "lon": 7.75,
 "lat": 61.4,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1302
 },
 {
 "qid": "Q7987628",
@@ -16758,7 +17866,8 @@
 "lon": 18.4475,
 "lat": 49.5458,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1594
 },
 {
 "qid": "Q15240675",
@@ -16767,7 +17876,8 @@
 "lon": 0.48333333,
 "lat": 32.86666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1478
 },
 {
 "qid": "Q18210461",
@@ -16776,7 +17886,8 @@
 "lon": 10.8906,
 "lat": 23.6714,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 6759
 },
 {
 "qid": "Q31296373",
@@ -16785,7 +17896,8 @@
 "lon": 46.75,
 "lat": 40.83333333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 347
 },
 {
 "qid": "Q31582944",
@@ -16794,7 +17906,8 @@
 "lon": 41.3025,
 "lat": 39.833055555,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1308
 },
 {
 "qid": "Q16547",
@@ -16803,7 +17916,8 @@
 "lon": 9.298055555,
 "lat": 47.151944444,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2573
 },
 {
 "qid": "Q1859297",
@@ -16812,7 +17926,8 @@
 "lon": 18.5,
 "lat": 48.91666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 462
 },
 {
 "qid": "Q1963069",
@@ -16821,7 +17936,8 @@
 "lon": 41.865472222,
 "lat": 42.988583333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 164
 },
 {
 "qid": "Q2042668",
@@ -16830,7 +17946,8 @@
 "lon": 25.833333333,
 "lat": 57.0,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 766
 },
 {
 "qid": "Q2064009",
@@ -16839,7 +17956,8 @@
 "lon": 35.0,
 "lat": 23.0,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 3766
 },
 {
 "qid": "Q2163296",
@@ -16848,7 +17966,8 @@
 "lon": -7.971388888,
 "lat": 54.7575,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 4155
 },
 {
 "qid": "Q2337721",
@@ -16857,7 +17976,8 @@
 "lon": -116.6792,
 "lat": 33.8144,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 17161
 },
 {
 "qid": "Q2383259",
@@ -16866,7 +17986,8 @@
 "lon": 107.495658,
 "lat": -7.2953,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 4538
 },
 {
 "qid": "Q2423200",
@@ -16875,7 +17996,8 @@
 "lon": 104.05,
 "lat": 10.61666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2488
 },
 {
 "qid": "Q2603124",
@@ -16884,7 +18006,8 @@
 "lon": -73.0,
 "lat": -13.0,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1405
 },
 {
 "qid": "Q2604908",
@@ -16893,7 +18016,8 @@
 "lon": 11.166666666,
 "lat": -2.533333333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2446
 },
 {
 "qid": "Q2667485",
@@ -16902,7 +18026,8 @@
 "lon": 22.05,
 "lat": 45.91666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1490
 },
 {
 "qid": "Q2698608",
@@ -16911,7 +18036,8 @@
 "lon": -8.05,
 "lat": 55.016666666,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 3632
 },
 {
 "qid": "Q2740752",
@@ -16920,7 +18046,8 @@
 "lon": -37.0,
 "lat": -7.0,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1612
 },
 {
 "qid": "Q2961786",
@@ -16929,7 +18056,8 @@
 "lon": -116.25,
 "lat": 49.92,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 13389
 },
 {
 "qid": "Q2961829",
@@ -16938,7 +18066,8 @@
 "lon": 138.97452,
 "lat": -33.42604,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 5743
 },
 {
 "qid": "Q3036349",
@@ -16947,7 +18076,8 @@
 "lon": 90.333333333,
 "lat": 25.5,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 9125
 },
 {
 "qid": "Q3121157",
@@ -16956,7 +18086,8 @@
 "lon": -65.4333,
 "lat": 66.55,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 9849
 },
 {
 "qid": "Q3296826",
@@ -16965,7 +18096,8 @@
 "lon": 31.78333333,
 "lat": 40.66666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1868
 },
 {
 "qid": "Q3322331",
@@ -16974,7 +18106,8 @@
 "lon": -6.392743,
 "lat": 42.345364,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1478
 },
 {
 "qid": "Q3360096",
@@ -16983,7 +18116,8 @@
 "lon": 35.666666666,
 "lat": -71.5,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 694
 },
 {
 "qid": "Q3651831",
@@ -16992,7 +18126,8 @@
 "lon": 42.421222222,
 "lat": 42.789861111,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 754
 },
 {
 "qid": "Q3751102",
@@ -17001,7 +18136,8 @@
 "lon": -3.19444442,
 "lat": 42.73444366,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 280
 },
 {
 "qid": "Q4452299",
@@ -17010,7 +18146,8 @@
 "lon": 144.0327778,
 "lat": 63.81388889,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 322
 },
 {
 "qid": "Q7710615",
@@ -17019,7 +18156,8 @@
 "lon": 98.4869,
 "lat": 18.5878,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2372
 },
 {
 "qid": "Q1367704",
@@ -17028,7 +18166,8 @@
 "lon": -16.538055555,
 "lat": 64.254444444,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 724
 },
 {
 "qid": "Q1394137",
@@ -17037,7 +18176,8 @@
 "lon": 1.635761,
 "lat": 42.285691,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 833
 },
 {
 "qid": "Q1433124",
@@ -17046,7 +18186,8 @@
 "lon": 54.378662,
 "lat": 31.378027,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1296
 },
 {
 "qid": "Q1437075",
@@ -17055,7 +18196,8 @@
 "lon": 19.0,
 "lat": 48.66666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 438
 },
 {
 "qid": "Q1476263",
@@ -17064,7 +18206,8 @@
 "lon": -106.446944444,
 "lat": 35.208888888,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 34693
 },
 {
 "qid": "Q1522169",
@@ -17073,7 +18216,8 @@
 "lon": -83.0,
 "lat": -79.75,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1052
 },
 {
 "qid": "Q1579454",
@@ -17082,7 +18226,8 @@
 "lon": 78.972143288,
 "lat": 16.013311052,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 12933
 },
 {
 "qid": "Q1624531",
@@ -17091,7 +18236,8 @@
 "lon": 2.9469441,
 "lat": 42.481944,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1241
 },
 {
 "qid": "Q1630819",
@@ -17100,7 +18246,8 @@
 "lon": 134.37720833,
 "lat": 70.39616667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 3498
 },
 {
 "qid": "Q1659738",
@@ -17109,7 +18256,8 @@
 "lon": 32.85,
 "lat": 4.1,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2768
 },
 {
 "qid": "Q1674377",
@@ -17118,7 +18266,8 @@
 "lon": 77.73333333,
 "lat": 34.83333333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 979
 },
 {
 "qid": "Q1757258",
@@ -17127,7 +18276,8 @@
 "lon": 11.27638889,
 "lat": 46.73694444,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 614
 },
 {
 "qid": "Q351585",
@@ -17136,7 +18286,8 @@
 "lon": 10.67,
 "lat": 46.23,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1338
 },
 {
 "qid": "Q405015",
@@ -17145,7 +18296,8 @@
 "lon": 101.324722222,
 "lat": 24.2175,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 8292
 },
 {
 "qid": "Q509970",
@@ -17154,7 +18306,8 @@
 "lon": 9.08,
 "lat": 62.85,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1989
 },
 {
 "qid": "Q518979",
@@ -17163,7 +18316,8 @@
 "lon": 23.5396,
 "lat": 45.34,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1156
 },
 {
 "qid": "Q526310",
@@ -17172,7 +18326,8 @@
 "lon": 6.92305556,
 "lat": 46.16083333,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1016
 },
 {
 "qid": "Q577061",
@@ -17181,7 +18336,8 @@
 "lon": 105.0,
 "lat": 55.5,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 0
 },
 {
 "qid": "Q1055034",
@@ -17190,7 +18346,8 @@
 "lon": 89.7,
 "lat": 36.3,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 0
 },
 {
 "qid": "Q1081467",
@@ -17199,7 +18356,8 @@
 "lon": 21.5,
 "lat": 48.75,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 840
 },
 {
 "qid": "Q1179025",
@@ -17208,7 +18366,8 @@
 "lon": 101.3296481,
 "lat": 30.9758453,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 5706
 },
 {
 "qid": "Q1188762",
@@ -17217,7 +18376,8 @@
 "lon": -18.906944444,
 "lat": 65.949722222,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1381
 },
 {
 "qid": "Q1329317",
@@ -17226,7 +18386,8 @@
 "lon": -36.533333333,
 "lat": -54.416666666,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1782
 },
 {
 "qid": "Q8770950",
@@ -17244,7 +18405,8 @@
 "lon": -155.296666666,
 "lat": 19.408611111,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 5390
 },
 {
 "qid": "Q2064799",
@@ -17253,7 +18415,8 @@
 "lon": -6.666666666,
 "lat": 21.416666666,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 3242
 },
 {
 "qid": "Q2303867",
@@ -17262,7 +18425,8 @@
 "lon": -18.11666667,
 "lat": 64.86666667,
 "area_km2": null,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1728
 },
 {
 "qid": "Q939366",
@@ -17379,7 +18543,8 @@
 "lon": 10.633333333,
 "lat": 56.333333333,
 "area_km2": 1200.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 3109
 },
 {
 "qid": "Q1296587",
@@ -17397,7 +18562,8 @@
 "lon": -69.421233333,
 "lat": 19.250219444,
 "area_km2": 1400.0,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 6594
 },
 {
 "qid": "Q3142013",
@@ -17424,7 +18590,8 @@
 "lon": 173.0,
 "lat": -34.7,
 "area_km2": 1103.19,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2792
 },
 {
 "qid": "Q1016312",
@@ -17631,7 +18798,8 @@
 "lon": 116.68333333,
 "lat": -20.53333333,
 "area_km2": 2936.9,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 2707
 },
 {
 "qid": "Q645941",
@@ -17694,7 +18862,8 @@
 "lon": 15.566666666,
 "lat": 40.4,
 "area_km2": 1591.1000000000001,
-"sitelinks": 15
+"sitelinks": 15,
+"views": 1636
 },
 {
 "qid": "Q164040",
@@ -17795,5 +18964,6 @@
 "area_km2": null,
 "sitelinks": 15
 }
-]
+],
+"views": "English Wikipedia page views a year (last 60 days, scaled), fetched 2026-12-05"
 }

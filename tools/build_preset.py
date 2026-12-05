@@ -704,10 +704,13 @@ def fix_connectivity(kind, reg_ids, groups, nbrs, elon, elat, e_land, frac_land,
         _, kk = ttree.query(lonlat_to_xyz(np.array([q.x for q in pts]), np.array([q.y for q in pts])))
         area = {}
         for k_, q in zip(kk, tiny): area[int(k_)] = area.get(int(k_), 0.0) + q.area
+        def dense(k_):
+            return any(x0 <= tlon[k_] <= x1 and y0 <= tlat[k_] <= y1 for _, x0, x1, y0, y1 in ATOLL_GROUPS)
         for k_, a_ in sorted(area.items(), key=lambda x: -x[1]):
-            if a_ < 1.2e-3 or kind[k_] != 0: continue          # >= ~15 km2 of island
+            d_ = dense(k_)
+            if a_ < (2.5e-5 if d_ else 1.2e-3) or kind[k_] != 0: continue   # >= ~0.3 / ~15 km2 of island
             ring, near = {k_}, False
-            for _ in range(5):                                  # one tile per atoll group, not per islet
+            for _ in range(1 if d_ else 5):                     # one tile per atoll group, not per islet
                 ring = ring | {b for a in ring for b in nb(a)}
             if any(kind[b] == 1 for b in ring): continue
             kind[k_] = 1; remote += 1
@@ -1009,6 +1012,21 @@ KIND_OVERRIDES = [
     ("Bolayir neck", 26.58, 40.52, 1),
     ("Dardanelles mouth (Kumkale)", 26.31, 40.06, 0),
     ("Dardanelles (Canakkale-Lapseki)", 26.61, 40.23, 0),
+    # Channel Islands: Guernsey is under the island rule's share of a tile (Jersey, 22 km off
+    # Cotentin, already shows as a point of the coast)
+    ("Guernsey", -2.58, 49.46, 1),
+]
+
+
+# Island chains made of atolls (lon0, lon1, lat0, lat1): every atoll of ~0.3 km2 or more gets a
+# tile unless a neighbouring tile is land already, instead of one tile per ~150 km. Elsewhere only
+# atolls of ~15 km2 count, so the Bahamas or the Maldives don't turn into a land bridge.
+ATOLL_GROUPS = [
+    ("Northwestern Hawaiian Islands", -179.9, -160.5, 22.5, 29.0),
+    ("Gilbert Islands", 172.0, 177.5, -3.0, 4.0),
+    ("Phoenix Islands", -175.0, -170.0, -5.0, -2.0),
+    ("Line Islands", -162.0, -149.5, -12.0, 7.0),
+    ("Caroline Islands", 131.0, 164.0, 0.5, 11.0),
 ]
 
 
@@ -1288,7 +1306,43 @@ def nice_name(props):
     if n.isupper():
         small = {"of", "the", "de", "del", "and", "da", "do", "al"}
         n = " ".join(w.lower() if i and w.lower() in small else w.capitalize() for i, w in enumerate(n.lower().split()))
+    n = n[:1].upper() + n[1:]
+    n = re.sub(r"\b(mountains|hills|range|plateau|peninsula|desert|islands?|basin|valley)\b", lambda m: m.group(1).capitalize(), n)
+    n = re.sub(r"\bIs\.$", "Islands", n); n = re.sub(r"\bI\.$", "Island", n)
     return n
+
+
+FILL_RANK_REGION = 5      # Natural Earth regions to this rank are second-tier labels (first tier: <= 2)
+FILL_RANK_EXTRA = 2       # marine areas and lakes: second tier = up to this many ranks past the first
+NE_PROMOTE_VIEWS = 60_000 # ... and with this many it is labelled like a first-tier one
+NE_FILL_VIEWS = 30_000    # page views a year a second-tier Natural Earth name needs
+FILL_KM = 480             # a second-tier label needs no other label within this distance
+WD_VIEWS_SMALL, WD_VIEWS_MID, WD_VIEWS_BIG, WD_VIEWS_NOAREA = 40_000, 30_000, 10_000, 40_000   # views/yr, by area <5k / <50k / more km2
+WD_MIN_SITELINKS = 30     # ...and known beyond English (The Fens, Yorkshire Dales: many readers, few languages)
+WD_FILL_SHARE = 0.3       # a Wikidata feature with this share of the views it needs is second tier
+LABEL_TILT_GROW = 1.0
+GROUP_MIN_SHARE = 0.25    # a label whose pieces outside the biggest hold this share is an island group...
+GROUP_KEEP_ISLAND = 40    # tiles: a smaller island inside a labelled group gets no label of its own
+GROUP_GROW = 2.5          # ... labelled across the group, up to this times the vanilla size
+LABEL_TILT_ELONGATION = 2.2   # a feature this many times longer than wide is labelled along its length...
+LABEL_TILT_MIN, LABEL_TILT_MAX = 12, 65   # ... if that tilts the text by this much (degrees)
+
+
+def wd_tier(e, area):
+    """How well known a Wikidata feature is: 1 = label it, 2 = only where the map is empty, 0 =
+    never. Readers, not bot-written articles: English Wikipedia page views per year (the smaller
+    the feature, the more it needs) plus articles in WD_MIN_SITELINKS languages, so neither
+    Cebuano stubs (Belgica Mountains) nor English-only fame (The Fens) is enough. Falls back to
+    sitelinks without views."""
+    if "views" not in e:
+        need = (60 if e["kind"] == "range" else 50) if area is None else 50 if area < 5000 else 35 if area < 50000 else 15
+        return 1 if e["sitelinks"] >= need else 0
+    v = e["views"]
+    # no recorded area: a famous mountain or park is not a map region; many Wikipedias suggests a range
+    if area is None and e["sitelinks"] < 50: return 0
+    if e["sitelinks"] < WD_MIN_SITELINKS: return 0
+    need = WD_VIEWS_NOAREA if area is None else WD_VIEWS_SMALL if area < 5000 else WD_VIEWS_MID if area < 50000 else WD_VIEWS_BIG
+    return 1 if v >= need else 2 if v >= need * WD_FILL_SHARE else 0
 
 
 def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
@@ -1303,45 +1357,59 @@ def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
     water = np.isin(bname, ["Ocean", "SeaIce"]); lake = bname == "Lake"; land = ~(water | lake)
     lake = lake.copy(); lake[list(dry_tiles)] = True               # salt pans keep their lake label
     in_box = (lat >= region["lat"][0]) & (lat <= region["lat"][1]) & (lon >= region["lon"][0]) & (lon <= region["lon"][1])
-    cands = []   # (name, def or 'biome'/'swamp', geometry, mask)
+    # tier 1 = well known, labelled anywhere there is room; tier 2 = the next rank down, labelled
+    # only where no other label is near (open oceans, Pacific island groups)
+    cands = []   # (name, def or 'biome'/'swamp', geometry, mask, tier)
     for f in json.load(open(ROOT / "data/ne_10m_geography_regions_polys.geojson"))["features"]:
         p = f["properties"]; d = REGION_FEATURE.get(p["FEATURECLA"])
-        if not (d and p["SCALERANK"] <= 2 and f["geometry"]): continue
+        if not (d and p["SCALERANK"] <= FILL_RANK_REGION and f["geometry"]): continue
         g = shape(f["geometry"])
+        if p["SCALERANK"] > 2 and g.bounds[3] < -60: continue          # no second-tier Antarctic names
         # Antarctica keeps East/West Antarctica and its peninsula, not every named land
         if g.bounds[3] < -60 and (p["FEATURECLA"] in ("Geoarea", "Plateau") and p["NAME"] not in ("East Antarctica", "West Antarctica")
                                   or p["FEATURECLA"] == "Range/mtn" and p["SCALERANK"] > 1): continue
-        cands.append((nice_name(p), d, g, land))
+        cands.append((nice_name(p), d, g, land, 1 if p["SCALERANK"] <= 2 else 2, p.get("WIKIDATAID")))
     for f in json.load(open(ROOT / "data/ne_10m_geography_marine_polys.geojson"))["features"]:
         p = f["properties"]; d = MARINE_FEATURE.get(p["featurecla"])
         if p["name"] == "Caspian Sea": d = "Lake"
         if d and f["geometry"] and shape(f["geometry"]).bounds[3] < -60 and p["featurecla"] not in ("ocean", "sea"): continue   # Antarctic inlets
         # oceans, seas and gulfs to rank 4; bays, straits, sounds and channels only the major ones
         max_rank = 4 if p["featurecla"] in ("ocean", "sea", "gulf") else 3
-        if d and p["scalerank"] <= max_rank and f["geometry"]: cands.append((nice_name(p), d, shape(f["geometry"]), water | lake if d == "Lake" else water))
+        if d and p["scalerank"] <= max_rank + FILL_RANK_EXTRA and f["geometry"]:
+            cands.append((nice_name(p), d, shape(f["geometry"]), water | lake if d == "Lake" else water, 1 if p["scalerank"] <= max_rank else 2, p.get("wikidataid")))
     for f in json.load(open(ROOT / "data/ne_10m_lakes.geojson"))["features"]:
         p = f["properties"]
-        if p.get("scalerank") is not None and p["scalerank"] <= 2 and p.get("name") and p.get("featurecla") != "Reservoir" and f["geometry"]:
-            cands.append((nice_name(p), "Lake", shape(f["geometry"]), lake))
+        if p.get("scalerank") is not None and p["scalerank"] <= 2 + FILL_RANK_EXTRA and p.get("name") and p.get("featurecla") != "Reservoir" and f["geometry"]:
+            cands.append((nice_name(p), "Lake", shape(f["geometry"]), lake, 1 if p["scalerank"] <= 2 else 2, p.get("wikidataid")))
     extra = json.load(open(ROOT / "data/labels_extra.json"))
     seen = set(extra.get("exclude", []))                         # blacklisted names, from any source
     feats = []
-    for nm, d, g, mask in cands:
+    cands.sort(key=lambda c: c[4])                               # a name goes to its tier-1 shape first
+    # second-tier Natural Earth names must be known too (English Wikipedia readers; see fetch_pageviews.py)
+    nev = ROOT / "data/ne_pageviews.json"
+    ne_views = json.load(open(nev))["views"] if nev.exists() else {}
+    for nm, d, g, mask, tier, qid in cands:
         if not nm or nm in seen: continue
+        fame = ne_views.get(qid) if qid else None                  # None: no Wikidata link (Falkland Is.)
+        if tier == 2 and fame is not None and fame < NE_FILL_VIEWS: continue
+        if tier == 2 and fame is not None and fame >= NE_PROMOTE_VIEWS: tier = 1   # Colorado Plateau
+        fame = fame or 0
+        if d in ("Island", "Archipelago"): g = g.buffer(0.2)          # islands smaller than a tile (Tonga, Samoa)
         x0, y0, x1, y1 = g.bounds
         sel = np.nonzero(mask & in_box & (lon >= x0) & (lon <= x1) & (lat >= y0) & (lat <= y1))[0]
         if len(sel) == 0: continue
         sel = sel[shapely.contains_xy(g, lon[sel], lat[sel])]
-        if len(sel) < 2: continue
+        if os.environ.get("LABEL_PROBE_NAME") and nm in os.environ["LABEL_PROBE_NAME"].split(";"): print(f"  probe cand {nm} tier {tier}: {len(sel)} tiles")
+        if len(sel) < (1 if d in ("Island", "Archipelago") else 2): continue
         part = max(g.geoms, key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
         try: c = polylabel(part, tolerance=0.05)
         except Exception: c = part.representative_point()
-        seen.add(nm); feats.append(dict(name=nm, d=d, tiles=sel, at=(c.x, c.y)))
+        seen.add(nm); feats.append(dict(name=nm, d=d, tiles=sel, at=(c.x, c.y), tier=tier, fame=fame))
     for e in extra["labels"]:
         dist = 6371.0 * np.arccos(np.clip(np.sin(np.radians(lat)) * np.sin(np.radians(e["lat"])) + np.cos(np.radians(lat)) *
                                           np.cos(np.radians(e["lat"])) * np.cos(np.radians(lon - e["lon"])), -1, 1))
         sel = np.nonzero(land & in_box & (dist <= e["radius_km"]))[0]
-        if len(sel): feats.append(dict(name=e["name"], d=e["def"], tiles=sel, at=(e["lon"], e["lat"])))
+        if len(sel): feats.append(dict(name=e["name"], d=e["def"], tiles=sel, at=(e["lon"], e["lat"]), tier=1))
     # Wikidata (CC0): named forests, ranges, regions... that Natural Earth lacks. A label needs
     # a real extent (>= 500 km2, or 50+ Wikipedias when no area is recorded), not continent
     # scale, and no Natural Earth label of the same name nearby.
@@ -1351,7 +1419,7 @@ def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
         def norm(x):
             x = _re.sub(r"\b(the|mountains?|mts?|range|forest|desert|plateau|plain|region|peninsula|pen|islands?|is|valley|basin)\b\.?", " ", x.lower())
             return " ".join(_re.sub(r"[^a-z0-9 ]", " ", x).split())
-        have = [(norm(f["name"]), f["at"]) for f in feats]
+        have = [(norm(f["name"]), f["at"], f) for f in feats]
         WD_DEF = {"forest": "forest", "range": "MountainRange", "plateau": "MountainRange", "desert": "Desert", "wetland": "swamp",
                   "peninsula": "Peninsula", "archipelago": "Archipelago", "plain": "biome", "region": "biome", "valley": "biome", "depression": "biome"}
         WD_RADIUS = {"forest": 40, "range": 120, "plateau": 150, "desert": 200, "wetland": 50, "peninsula": 100, "archipelago": 80,
@@ -1360,46 +1428,62 @@ def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
         for e in json.load(open(wd))["items"]:
             a = extra.get("area_km2", {}).get(e["name"], e["area_km2"])   # hand fixes for bad Wikidata areas
             if a is not None and not (500 <= a <= 3e6): continue
-            # the smaller the feature, the better known it must be: a big obscure range (Arctic
-            # Cordillera) stays, a small local one (Vallo di Diano, La Sila) does not
-            if a is not None and e["sitelinks"] < (50 if a < 5000 else 35 if a < 50000 else 15): continue
-            # with no recorded area only well-known ranges, deserts and forests (Alps, Mojave);
             # capes, single volcanoes and summits have no area and are too small to label
-            if a is None and (e["kind"] not in ("range", "desert", "forest") or e["sitelinks"] < (60 if e["kind"] == "range" else 50)): continue
-            if e["name"] in seen: continue
+            if a is None and e["kind"] not in ("range", "desert", "forest"): continue
+            tier = wd_tier(e, a)
+            if not tier: continue
+            if e["name"] in seen:       # same name already labelled: a second-tier shape becomes first tier if this is well known
+                for f_ in feats:
+                    if f_["name"] == e["name"]: f_["tier"] = min(f_["tier"], tier)
+                continue
             nm = norm(e["name"])
             def near(p_, dlat, dlon): return abs(e["lat"] - p_[1]) < dlat and abs(((e["lon"] - p_[0] + 180) % 360) - 180) < dlon
             # same name within ~2500 km (big features' label points differ a lot), or one name
             # inside the other nearby; two Sierra Nevadas on two continents both stay
-            if not nm or any((nm == h and near(p_, 22, 30)) or (len(nm) > 3 and (nm in h or h in nm) and near(p_, 8, 12))
-                             for h, p_ in have): continue
+            dup = [f_ for h, p_, f_ in have if (nm == h and near(p_, 22, 30)) or (len(nm) > 3 and (nm in h or h in nm) and near(p_, 8, 12))]
+            if not nm: continue
+            if dup:                     # already there (a second-tier Natural Earth shape is promoted if this one is well known)
+                for f_ in dup:
+                    if f_["tier"] == 2 and tier == 1 and e["name"] not in seen:   # promoted: Wikipedia's name (Kola -> Kola Peninsula)
+                        seen.add(e["name"]); f_["name"] = e["name"]
+                    f_["tier"] = min(f_["tier"], tier)
+                continue
             r_km = math.sqrt(a / math.pi) if a else WD_RADIUS[e["kind"]]
             dist = 6371.0 * np.arccos(np.clip(np.sin(np.radians(lat)) * np.sin(np.radians(e["lat"])) + np.cos(np.radians(lat)) *
                                               np.cos(np.radians(e["lat"])) * np.cos(np.radians(lon - e["lon"])), -1, 1))
             sel = np.nonzero(land & in_box & (dist <= max(r_km, 20.0)))[0]
             if len(sel) == 0: continue
-            feats.append(dict(name=e["name"], d=WD_DEF[e["kind"]], tiles=sel, at=(e["lon"], e["lat"])))
-            have.append((nm, (e["lon"], e["lat"]))); added_wd += 1
+            feats.append(dict(name=e["name"], d=WD_DEF[e["kind"]], tiles=sel, at=(e["lon"], e["lat"]), tier=tier, fame=e.get("views", 0)))
+            have.append((nm, (e["lon"], e["lat"]), feats[-1])); added_wd += 1
         print(f"  wikidata: {added_wd} labels added")
 
     # a label mostly inside a bigger one of the same kind is redundant at this scale
     # (Queen Elizabeth Islands in the Canadian Arctic Archipelago, sub-ranges of the Alps)
-    feats.sort(key=lambda f: -len(f["tiles"]))
+    feats.sort(key=lambda f: (f["tier"], -len(f["tiles"])))
     keep, nested = [], 0
     for f in feats:
         ts = set(int(t) for t in f["tiles"])
         if any(k["d"] == f["d"] and len(k["tiles"]) > len(ts) and len(ts & k["set"]) >= 0.7 * len(ts) for k in keep):
+            if os.environ.get("LABEL_PROBE_NAME") and f["name"] in os.environ["LABEL_PROBE_NAME"].split(";"): print(f"  probe nested {f['name']}")
             nested += 1; continue
         f["set"] = ts; keep.append(f)
     feats = keep
+    # an island group is named as a whole: its small islands are not (Hawaiian Islands, not
+    # Niihau and Molokai); big ones (North Island, Great Britain) keep their own label if it fits
+    groups_ = [k for k in feats if k["d"] == "Archipelago"]
+    keep = []
+    for f in feats:
+        inside = [k for k in groups_ if k is not f and len(k["set"]) > len(f["set"]) and len(f["set"] & k["set"]) >= 0.7 * len(f["set"])]
+        if f["d"] in ("Island", "Archipelago") and len(f["set"]) < GROUP_KEEP_ISLAND and inside:
+            for k in inside: k["tier"] = min(k["tier"], f["tier"])
+            nested += 1; continue
+        keep.append(f)
+    feats = keep
     print(f"  nested: {nested} labels inside a bigger one of the same kind dropped")
-    # tiles: biggest first, so smaller (more specific) shapes win the overlaps
-    owner = np.full(n, -1, np.int64)
-    feats.sort(key=lambda f: -len(f["tiles"]))
-    for i, f in enumerate(feats): owner[f["tiles"]] = i
+    pins = extra.get("pin", {})
     out = []
-    for i, f in enumerate(feats):
-        members = set(int(t) for t in f["tiles"])
+    for f in feats:
+        members = f["set"]
         # like vanilla FeatureWorker: the label goes on the tile deepest inside the feature
         # (polylabel of a multi-part polygon picked one part: the Sahara landed in Sudan), and its
         # size is 2.4 x that tile's distance to the edge. Ties go to the tile nearest the source point.
@@ -1417,10 +1501,79 @@ def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
         tl = np.array(sorted(t for t, v in depth.items() if v == best_d))
         q = lonlat_to_xyz(np.array([f["at"][0]]), np.array([f["at"][1]]))[0]
         t0 = int(tl[np.argmin(np.linalg.norm(xyz[tl] - q, axis=1))])
-        dist_ = best_d
+        if f["d"] in ("Ocean", "Sea", "Bay") and best_d >= 2:
+            # seas: the middle of the sea, not its single deepest point, which sits off to one side
+            # (Bering Sea, North Pacific): the tile nearest the sea's centre that is at least half
+            # as deep as the deepest, so the name still clears the coasts
+            ok_ = np.array(sorted(t for t, v_ in depth.items() if v_ >= 0.5 * best_d))
+            c_ = xyz[np.fromiter(members, np.int64)].mean(axis=0)
+            t0 = int(ok_[np.argmin(np.linalg.norm(xyz[ok_] - c_ / np.linalg.norm(c_), axis=1))])
         if best_d > 0: f["at"] = (float(lon[t0]), float(lat[t0]))
-        if f["name"] in extra.get("pin", {}): f["at"] = tuple(extra["pin"][f["name"]])   # hand-placed (lon, lat)
-        if f["name"] in extra.get("pin", {}): f["at"] = tuple(extra["pin"][f["name"]])   # hand-placed (lon, lat)
+        size = max(1.0, best_d * 2.4)
+        # island groups (New Zealand, Fiji, Svalbard): the deepest tile is always on the biggest
+        # island, so the name goes over the middle of the whole group instead, sized to its length
+        pieces, left = [], set(members)
+        while left:
+            t = left.pop(); comp = [t]; stack = [t]
+            while stack:
+                a = stack.pop()
+                for u in nbrs[a]:
+                    u = int(u)
+                    if u in left: left.remove(u); comp.append(u); stack.append(u)
+            pieces.append(comp)
+        strait_angle = None
+        group = len(pieces) >= 2 and 1 - max(len(c) for c in pieces) / len(members) >= GROUP_MIN_SHARE
+        if group:
+            # the middle of the group's extent along its own axes (a tile-weighted mean is pulled
+            # onto the biggest island: New Zealand's name sat on the South Island)
+            ts_ = np.fromiter(members, np.int64)
+            v = xyz[ts_].mean(axis=0); lo_c = math.degrees(math.atan2(v[1], v[0])); la_c = math.degrees(math.asin(v[2] / np.linalg.norm(v)))
+            X = (((lon[ts_] - lo_c + 180) % 360) - 180) * 111.0 * math.cos(math.radians(la_c))
+            Y = (lat[ts_] - la_c) * 111.0
+            _, evec = np.linalg.eigh(np.cov(np.vstack([X, Y])))
+            P = np.vstack([X, Y]).T @ evec                                     # km along the minor, major axes
+            mid = evec @ ((P.min(axis=0) + P.max(axis=0)) / 2)                 # back to km east, north
+            la_m = la_c + mid[1] / 111.0
+            f["at"] = ((lo_c + mid[0] / (111.0 * math.cos(math.radians(la_c))) + 180) % 360 - 180, la_m)
+            # two main islands (New Zealand): across the strait between them, along the line joining them
+            pieces.sort(key=len, reverse=True)
+            if len(pieces[1]) >= GROUP_MIN_SHARE * len(members) and len(pieces[0]) + len(pieces[1]) >= 0.8 * len(members):
+                A, B = np.array(pieces[0]), np.array(pieces[1])
+                dd = np.linalg.norm(xyz[A][:, None, :] - xyz[B][None, :, :], axis=2)
+                i_, j_ = np.unravel_index(np.argmin(dd), dd.shape)
+                v = xyz[A[i_]] + xyz[B[j_]]
+                f["at"] = (math.degrees(math.atan2(v[1], v[0])), math.degrees(math.asin(v[2] / np.linalg.norm(v))))
+                ca, cb = xyz[A].mean(axis=0), xyz[B].mean(axis=0)
+                lla = [(math.degrees(math.atan2(c[1], c[0])), math.degrees(math.asin(c[2] / np.linalg.norm(c)))) for c in (ca, cb)]
+                dx = (((lla[1][0] - lla[0][0] + 180) % 360) - 180) * math.cos(math.radians((lla[0][1] + lla[1][1]) / 2))
+                strait_angle = (math.degrees(math.atan2(lla[1][1] - lla[0][1], dx)) + 90) % 180 - 90
+        if f["name"] in pins: f["at"] = tuple(pins[f["name"]])   # hand-placed (lon, lat)
+        # long, narrow features (Red Sea, Andes, Japan) are written along their length, like a
+        # paper map: the angle of the tiles' main axis in the local east/north plane
+        angle = 0.0
+        tiles_ = np.fromiter(members, np.int64)
+        if len(tiles_) >= 12:
+            X = (((lon[tiles_] - f["at"][0] + 180) % 360) - 180) * 111.0 * np.cos(np.radians(lat[tiles_]))   # km east
+            Y = (lat[tiles_] - f["at"][1]) * 111.0                                                        # km north
+            ev, evec = np.linalg.eigh(np.cov(np.vstack([X, Y])))
+            if ev[0] > 0 and math.sqrt(ev[1] / ev[0]) >= LABEL_TILT_ELONGATION:
+                ang = math.degrees(math.atan2(evec[1, 1], evec[0, 1]))
+                ang = (ang + 90) % 180 - 90                           # -90..90: text reads left to right
+                if LABEL_TILT_MIN <= abs(ang) <= LABEL_TILT_MAX:
+                    angle = ang
+                    # along its length the name can be bigger than the width allows: up to
+                    # 0.8 x the length, at most twice the vanilla size
+                    length = 2 * math.sqrt(3 * ev[1]) / 31.5                               # tiles
+                    e_fit = 0.8 * length * 30 / max(6, len(f["name"]))
+                    size = max(size, min(LABEL_TILT_GROW * size, float(np.interp(e_fit, [15, 40, 90, 150, 200], [10, 25, 50, 100, 200]))))
+        if strait_angle is not None and f["name"] not in pins:
+            angle = strait_angle if LABEL_TILT_MIN <= abs(strait_angle) <= LABEL_TILT_MAX else 0.0
+        if group and len(tiles_) >= 3:
+            X = (((lon[tiles_] - f["at"][0] + 180) % 360) - 180) * 111.0 * np.cos(np.radians(lat[tiles_]))
+            Y = (lat[tiles_] - f["at"][1]) * 111.0
+            length = 2 * math.sqrt(3 * max(np.linalg.eigvalsh(np.cov(np.vstack([X, Y]))))) / 31.5   # tiles
+            e_fit = 0.7 * length * 30 / max(6, len(f["name"]))
+            size = min(GROUP_GROW * size, max(size, float(np.interp(e_fit, [15, 40, 90, 150, 200], [10, 25, 50, 100, 200]))))
         d = f["d"]
         if d == "forest":
             b, cnt = np.unique(bname[f["tiles"]], return_counts=True)
@@ -1430,54 +1583,86 @@ def build_labels(lon, lat, nbrs, biome, names, region, xyz, dry_tiles=()):
             d = BIOME_FEATURE.get(b[np.argmax(cnt)], "TemperateForest")
             if f["d"] == "swamp" and d not in ("TemperateSwamp", "TropicalSwamp", "ColdBog"):
                 d = "TropicalSwamp" if abs(lat[t0]) < 23.5 else "TemperateSwamp"
-        if not (owner == i).any(): owner[t0] = i                  # every label keeps at least its centre tile
         la, lo = math.radians(f["at"][1]), math.radians(f["at"][0])
-        out.append(dict(uid=i + 1, name=f["name"], def_=d, size=max(1.0, dist_ * 2.4),
+        out.append(dict(name=f["name"], def_=d, size=size, angle=angle, tier=f["tier"], fame=f.get("fame", 0), tiles=f["tiles"], t0=t0,
+                        lat_=f["at"][1], lon_=f["at"][0],
                         center=(100 * math.cos(la) * math.sin(lo), 100 * math.sin(la), -100 * math.cos(la) * math.cos(lo))))
     # Declutter: the game draws a small feature's name at a fixed minimum size (about a tile
     # high), so a dozen German ranges within a few tiles overprint each other. Place labels
-    # biggest first and drop any whose text box would overlap one already placed. Text box,
-    # in tiles (~30 km): line height E/15, character width E/30 (E = the game's
+    # pinned first, then tier 1 biggest first, then tier 2 by rank, dropping any whose text box
+    # would overlap one already placed; a tier-2 label also needs FILL_KM of empty map around
+    # it. Text box, in tiles (~30 km): line height E/15, character width E/30 (E = the game's
     # EffectiveDrawSize), words wrapped at ~12 characters at the minimum size.
+    from shapely.geometry import box as sbox
+    from shapely import affinity
     def effective(m):
-        xs, ys = [10, 25, 50, 100, 200], [15, 40, 90, 150, 200]
-        return float(np.interp(m, xs, ys))
-    def box(o):
+        return float(np.interp(m, [10, 25, 50, 100, 200], [15, 40, 90, 150, 200]))
+    def text_box(o):
         e = effective(o["size"]); lines, cur = [], ""
-        wrap = 12 * 15 / e * (e / 15)            # wrap width scales with the text: ~12 chars per line
         for w in o["name"].split():
-            if cur and len(cur) + 1 + len(w) > wrap: lines.append(cur); cur = w
+            if cur and len(cur) + 1 + len(w) > 12: lines.append(cur); cur = w
             else: cur = (cur + " " + w).strip()
         lines.append(cur)
         width = max(len(l) for l in lines) * e / 30.0 * 30.0          # km
         height = len(lines) * e / 15.0 * 30.0
         return width * 1.35, height * 1.6        # clear space around each label, not just no overlap
-    centers = []
-    for o in out:
-        cx, cy, cz = o["center"]
-        o["lat_"] = math.degrees(math.asin(cy / 100.0)); o["lon_"] = math.degrees(math.atan2(cx, -cz))
-        o["w_"], o["h_"] = box(o)
-    pinned = set(extra.get("pin", {}))                          # hand-placed labels are placed first
-    order_ = sorted(range(len(out)), key=lambda i: (out[i]["name"] not in pinned, -out[i]["size"], -int((owner == i).sum())))
-    placed, keep = [], set()
+    for o in out: o["w_"], o["h_"] = text_box(o)
+    def shape_at(o, ref):
+        dy = (o["lat_"] - ref["lat_"]) * 111.0
+        dx = (((o["lon_"] - ref["lon_"] + 180) % 360) - 180) * 111.0 * math.cos(math.radians((o["lat_"] + ref["lat_"]) / 2))
+        r = sbox(dx - o["w_"] / 2, dy - o["h_"] / 2, dx + o["w_"] / 2, dy + o["h_"] / 2)
+        return affinity.rotate(r, o["angle"], origin=(dx, dy)) if o["angle"] else r
+    def km(o, q):
+        dy = (o["lat_"] - q["lat_"]) * 111.0
+        dx = (((o["lon_"] - q["lon_"] + 180) % 360) - 180) * 111.0 * math.cos(math.radians((o["lat_"] + q["lat_"]) / 2))
+        return math.hypot(dx, dy)
+    # tier 1 biggest first; tier 2 best known first (Taiwan before Taiwan Strait)
+    order_ = sorted(range(len(out)), key=lambda i: (out[i]["name"] not in pins, out[i]["tier"],
+                                                    -out[i]["size"] if out[i]["tier"] == 1 else -out[i]["fame"], -len(out[i]["tiles"])))
+    probe = [float(v) for v in os.environ.get("LABEL_PROBE", "").split(",") if v]   # lon0,lon1,lat0,lat1
+    placed = []
     for i in order_:
-        o = out[i]; ok = True
+        o = out[i]; mine = shape_at(o, o); ok = True
         for j in placed:
             q = out[j]
-            dy = (o["lat_"] - q["lat_"]) * 111.0
-            dx = (((o["lon_"] - q["lon_"] + 180) % 360) - 180) * 111.0 * math.cos(math.radians((o["lat_"] + q["lat_"]) / 2))
-            if abs(dx) < (o["w_"] + q["w_"]) / 2 and abs(dy) < (o["h_"] + q["h_"]) / 2: ok = False; break
-        if ok: placed.append(i); keep.add(i)
-    dropped = len(out) - len(keep)
-    remap = {}
-    for i in sorted(keep): remap[i] = len(remap)
-    owner = np.array([remap.get(int(x), -1) if x >= 0 else -1 for x in owner])
-    out = [dict(out[i], uid=remap[i] + 1) for i in sorted(keep)]
-    print(f"  declutter: {dropped} overlapping labels dropped")
+            if km(o, q) > 4000: continue
+            if o["tier"] == 2 and km(o, q) < FILL_KM or mine.intersects(shape_at(q, o)): ok = False; break
+        if ok: placed.append(i)
+        if probe and probe[0] <= o["lon_"] <= probe[1] and probe[2] <= o["lat_"] <= probe[3]:
+            print(f"  probe label {o['name']} tier {o['tier']} size {o['size']:.1f} at {o['lon_']:.1f},{o['lat_']:.1f}:",
+                  "placed" if ok else f"blocked by {q['name']} ({km(o, q):.0f} km)")
+    keep = sorted(placed)
+    print(f"  declutter: {len(out) - len(keep)} labels dropped (overlap, or tier 2 near another label); "
+          f"{sum(1 for i in keep if out[i]['tier'] == 2)} tier-2 labels fill empty regions")
+    out = [out[i] for i in keep]
+    # tiles: biggest first, so smaller (more specific) shapes win the overlaps
+    owner = np.full(n, -1, np.int64)
+    for i in sorted(range(len(out)), key=lambda i: -len(out[i]["tiles"])): owner[out[i]["tiles"]] = i
+    for i, o in enumerate(out):
+        o["uid"] = i + 1
+        if not (owner == i).any(): owner[o["t0"]] = i                # every label keeps at least its centre tile
     tile_feature = np.where(owner >= 0, owner + 1, 0xFFFF).astype("<u2")
     kinds = {}
     for o in out: kinds[o["def_"]] = kinds.get(o["def_"], 0) + 1
-    print(f"labels: {len(out)} map labels", kinds)
+    print(f"labels: {len(out)} map labels ({sum(1 for o in out if o['angle'])} tilted)", kinds)
+    return out, tile_feature
+
+
+def manual_labels(lon, lat, n):
+    """The hand-curated labels in data/labels_manual.json (tools/add_labels.py adds them, the
+    player adjusts them in Worldbuilder and they are imported back). Each owns only the tile under
+    its centre, so the tile inspector shows nothing odd across a whole continent."""
+    src = ROOT / "data/labels_manual.json"
+    entries = json.load(open(src))["labels"] if src.exists() else []
+    tree = cKDTree(lonlat_to_xyz(lon, lat))
+    out, tile_feature = [], np.full(n, 0xFFFF, "<u2")
+    for i, e in enumerate(entries):
+        la, lo = math.radians(e["lat"]), math.radians(e["lon"])
+        _, t = tree.query(lonlat_to_xyz(np.array([e["lon"]]), np.array([e["lat"]]))[0])
+        if tile_feature[t] == 0xFFFF: tile_feature[t] = i + 1
+        out.append(dict(uid=i + 1, name=e["name"], def_=e["def"], size=float(e["size"]), angle=float(e.get("angle", 0)),
+                        center=(100 * math.cos(la) * math.sin(lo), 100 * math.sin(la), -100 * math.cos(la) * math.cos(lo))))
+    print(f"labels: {len(out)} hand-curated (data/labels_manual.json)")
     return out, tile_feature
 
 
@@ -1630,6 +1815,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", choices=sorted(REGIONS), default="iberia")
     ap.add_argument("--name", default=None)
+    ap.add_argument("--auto-labels", action="store_true",
+                    help="generate map labels from Natural Earth/Wikidata (off: labels are placed by hand in Worldbuilder)")
     ap.add_argument("--out", default=None, help="preset folder (default: the mod's Worldbuilder/ for the world, "
                     "else the game's own Worldbuilder presets folder)")
     args = ap.parse_args()
@@ -1843,7 +2030,10 @@ def main():
     biome_alt = np.full(n, 0xFF, np.uint8)
     for t in alt: biome_alt[t] = alt_names.index(names[int(biome_mod[t])])
     print("mod biomes (applied when loaded):", {x: int((biome_alt == i).sum()) for i, x in enumerate(alt_names)})
-    labels, tile_feature = build_labels(lon, lat, nbrs, biome, names, REGION, lonlat_to_xyz(lon, lat), dry_tiles)
+    if args.auto_labels:
+        labels, tile_feature = build_labels(lon, lat, nbrs, biome, names, REGION, lonlat_to_xyz(lon, lat), dry_tiles)
+    else:
+        labels, tile_feature = manual_labels(lon, lat, n)
     land_mask = ~np.isin(biome, [bh("Ocean"), bh("Lake")] + ([bh("SeaIce")] if have("SeaIce") else []))
     stones = stone_types(lon, lat, land_mask)
     sv, sc_ = np.unique([tuple(r) for r in stones[land_mask]], axis=0, return_counts=True)
@@ -1896,8 +2086,9 @@ def main():
             f.write("\t<features>\n")
             for o in labels:
                 cx, cy, cz = o["center"]
-                f.write(f"\t\t<li>\n\t\t\t<def>{o['def_']}</def>\n\t\t\t<uniqueID>{o['uid']}</uniqueID>\n\t\t\t<name>{escape(o['name'])}</name>\n"
+                f.write(f"\t\t<li>\n\t\t\t<def>{o['def_']}</def>\n\t\t\t<uniqueID>{o['uid']}</uniqueID>\n\t\t\t<name>{escape(o['name']).replace(chr(10), chr(92) + 'n')}</name>\n"
                         f"\t\t\t<drawCenter>({cx:.4f}, {cy:.4f}, {cz:.4f})</drawCenter>\n\t\t\t<maxDrawSizeInTiles>{o['size']:.1f}</maxDrawSizeInTiles>\n"
+                        + (f"\t\t\t<drawAngle>{-o['angle'] % 360:.1f}</drawAngle>\n" if o["angle"] else "") +   # the game turns labels clockwise
                         f"\t\t\t<layer>null</layer>\n\t\t</li>\n")
             f.write("\t</features>\n")
         else:

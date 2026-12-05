@@ -13,8 +13,9 @@ from collections import deque
 
 import numpy as np
 
-# class: 3 motorway, 2 trunk, 1 road, 0 track / off-road
-NE_CLASS = {"Major Highway": 3, "Beltway": 3, "Bypass": 3, "Secondary Highway": 2,
+# class: 3 motorway, 2 trunk, 1 road, 0 track / off-road. A highway is a dual carriageway: only
+# Natural Earth's `expressway` roads get class 3 (a "Major Highway" can be the two-lane Stuart Highway)
+NE_CLASS = {"Major Highway": 2, "Beltway": 2, "Bypass": 2, "Secondary Highway": 2,
             "Road": 1, "Unknown": 1, "Track": 0}
 ROAD_DEF = {3: "AncientAsphaltHighway", 2: "AncientAsphaltRoad", 1: "DirtRoad", 0: "DirtPath"}
 STEP_COST = {3: 1.0, 2: 1.2, 1: 1.5, 0: 1.8}
@@ -65,6 +66,7 @@ def load_road_lines(path, region):
         p, g = f["properties"], f["geometry"]
         cls = NE_CLASS.get(p.get("type"))
         if cls is None or not g: continue
+        if p.get("expressway") == 1 and cls >= 1: cls = 3
         geom = shape(g)
         if not geom.intersects(box): continue
         for ln in ([geom] if geom.geom_type == "LineString" else list(geom.geoms)):

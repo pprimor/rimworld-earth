@@ -1,0 +1,2733 @@
+{
+ "_comment": "Hand-curated map labels written into the world by build_preset.py. lon/lat = label centre, size = Worldbuilder size (1-200), angle = degrees counter-clockwise.",
+ "labels": [
+  {
+   "name": "Africa",
+   "def": "Island",
+   "lon": 18.2,
+   "lat": 7.06,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Australia",
+   "def": "Island",
+   "lon": 133.78,
+   "lat": -23.79,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "South America",
+   "def": "Island",
+   "lon": -57.53,
+   "lat": -8.57,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Europe",
+   "def": "Island",
+   "lon": 18.81,
+   "lat": 51.36,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Asia",
+   "def": "Island",
+   "lon": 87.78,
+   "lat": 43.62,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "North America",
+   "def": "Island",
+   "lon": -98.98,
+   "lat": 42.57,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Polynesia",
+   "def": "Archipelago",
+   "lon": -155.95,
+   "lat": -14.47,
+   "size": 174.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Micronesia",
+   "def": "Archipelago",
+   "lon": 158.76,
+   "lat": 8.66,
+   "size": 79.0,
+   "angle": -4.9
+  },
+  {
+   "name": "Melanesia",
+   "def": "Archipelago",
+   "lon": 155.87,
+   "lat": -11.49,
+   "size": 92.0,
+   "angle": -29.3
+  },
+  {
+   "name": "Siberia",
+   "def": "Island",
+   "lon": 112.48,
+   "lat": 62.72,
+   "size": 65.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Alaska",
+   "def": "Island",
+   "lon": -149.86,
+   "lat": 64.84,
+   "size": 28.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Central America",
+   "def": "Peninsula",
+   "lon": -87.33,
+   "lat": 13.72,
+   "size": 24.0,
+   "angle": -34.8
+  },
+  {
+   "name": "Tibetan\nPlateau",
+   "def": "MountainRange",
+   "lon": 90.3,
+   "lat": 33.5,
+   "size": 44.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Iberian\nPeninsula",
+   "def": "MountainRange",
+   "lon": -4.22,
+   "lat": 40.28,
+   "size": 22.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sahara",
+   "def": "Desert",
+   "lon": 11.07,
+   "lat": 26.45,
+   "size": 138.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gobi Desert",
+   "def": "Desert",
+   "lon": 105.22,
+   "lat": 43.0,
+   "size": 40.0,
+   "angle": 11.0
+  },
+  {
+   "name": "Arabian\nPeninsula",
+   "def": "Peninsula",
+   "lon": 46.67,
+   "lat": 22.58,
+   "size": 45.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mainland\nSoutheast\nAsia",
+   "def": "Peninsula",
+   "lon": 101.25,
+   "lat": 18.07,
+   "size": 35.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Scandinavia",
+   "def": "Peninsula",
+   "lon": 15.26,
+   "lat": 63.49,
+   "size": 26.0,
+   "angle": 63.1
+  },
+  {
+   "name": "India",
+   "def": "Peninsula",
+   "lon": 78.74,
+   "lat": 21.92,
+   "size": 76.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Amazon Basin",
+   "def": "Island",
+   "lon": -61.77,
+   "lat": -2.85,
+   "size": 74.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Congo Basin",
+   "def": "Island",
+   "lon": 20.14,
+   "lat": 0.73,
+   "size": 59.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Great Plains",
+   "def": "Island",
+   "lon": -102.46,
+   "lat": 42.24,
+   "size": 27.0,
+   "angle": -69.7
+  },
+  {
+   "name": "North European Plain",
+   "def": "Island",
+   "lon": 13.71,
+   "lat": 52.98,
+   "size": 19.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kazakh Steppe",
+   "def": "Island",
+   "lon": 68.78,
+   "lat": 52.1,
+   "size": 22.0,
+   "angle": 0.0
+  },
+  {
+   "name": "North China\nPlain",
+   "def": "Island",
+   "lon": 117.25,
+   "lat": 34.84,
+   "size": 18.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Rocky Mountains",
+   "def": "MountainRange",
+   "lon": -113.38,
+   "lat": 46.25,
+   "size": 32.0,
+   "angle": -61.0
+  },
+  {
+   "name": "Andes",
+   "def": "MountainRange",
+   "lon": -71.47,
+   "lat": -14.5,
+   "size": 47.0,
+   "angle": -35.9
+  },
+  {
+   "name": "Himalayas",
+   "def": "MountainRange",
+   "lon": 84.53,
+   "lat": 29.39,
+   "size": 29.0,
+   "angle": -17.6
+  },
+  {
+   "name": "Caucasus\nMountains",
+   "def": "MountainRange",
+   "lon": 44.9,
+   "lat": 42.7,
+   "size": 19.0,
+   "angle": -20.6
+  },
+  {
+   "name": "Ural Mountains",
+   "def": "MountainRange",
+   "lon": 58.22,
+   "lat": 59.8,
+   "size": 24.0,
+   "angle": 82.0
+  },
+  {
+   "name": "Tian Shan",
+   "def": "MountainRange",
+   "lon": 81.8,
+   "lat": 42.43,
+   "size": 21.0,
+   "angle": 11.0
+  },
+  {
+   "name": "Alps",
+   "def": "MountainRange",
+   "lon": 9.22,
+   "lat": 46.72,
+   "size": 23.0,
+   "angle": 12.8
+  },
+  {
+   "name": "Great Dividing Range",
+   "def": "MountainRange",
+   "lon": 148.05,
+   "lat": -25.77,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "British Isles",
+   "def": "Archipelago",
+   "lon": -4.34,
+   "lat": 54.01,
+   "size": 25.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Arctic Archipelago",
+   "def": "Archipelago",
+   "lon": -94.05,
+   "lat": 71.98,
+   "size": 32.0,
+   "angle": -4.2
+  },
+  {
+   "name": "New Zealand",
+   "def": "Archipelago",
+   "lon": 172.66,
+   "lat": -41.64,
+   "size": 32.0,
+   "angle": 51.9
+  },
+  {
+   "name": "Japan",
+   "def": "Archipelago",
+   "lon": 136.73,
+   "lat": 36.33,
+   "size": 44.0,
+   "angle": 24.2
+  },
+  {
+   "name": "Philippines",
+   "def": "Archipelago",
+   "lon": 122.33,
+   "lat": 11.19,
+   "size": 35.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Greater Sunda Islands",
+   "def": "Archipelago",
+   "lon": 110.41,
+   "lat": -1.24,
+   "size": 40.0,
+   "angle": 0.0
+  },
+  {
+   "name": "New Britain",
+   "def": "Archipelago",
+   "lon": 150.73,
+   "lat": -5.48,
+   "size": 6.0,
+   "angle": 22.0
+  },
+  {
+   "name": "Caroline Islands",
+   "def": "Archipelago",
+   "lon": 142.12,
+   "lat": 7.45,
+   "size": 30.0,
+   "angle": -4.1
+  },
+  {
+   "name": "Hawaiian Islands",
+   "def": "Archipelago",
+   "lon": -164.25,
+   "lat": 23.92,
+   "size": 27.0,
+   "angle": -21.3
+  },
+  {
+   "name": "Kiribati",
+   "def": "Archipelago",
+   "lon": -169.1,
+   "lat": -2.71,
+   "size": 46.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Madagascar",
+   "def": "Island",
+   "lon": 46.24,
+   "lat": -19.6,
+   "size": 33.0,
+   "angle": 73.3
+  },
+  {
+   "name": "Greenland",
+   "def": "Island",
+   "lon": -40.55,
+   "lat": 72.4,
+   "size": 25.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Florida",
+   "def": "Peninsula",
+   "lon": -81.6,
+   "lat": 28.03,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ireland",
+   "def": "Island",
+   "lon": -7.89,
+   "lat": 53.42,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Iceland",
+   "def": "Island",
+   "lon": -18.56,
+   "lat": 64.99,
+   "size": 17.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Cape Verde",
+   "def": "Archipelago",
+   "lon": -24.05,
+   "lat": 15.94,
+   "size": 11.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Fiji",
+   "def": "Archipelago",
+   "lon": 178.95,
+   "lat": -17.56,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Seychelles",
+   "def": "Archipelago",
+   "lon": 55.31,
+   "lat": -4.39,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Canary Islands",
+   "def": "Archipelago",
+   "lon": -15.96,
+   "lat": 28.49,
+   "size": 9.0,
+   "angle": 4.2
+  },
+  {
+   "name": "Antarctica",
+   "def": "Island",
+   "lon": 80.09,
+   "lat": -76.58,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mesopotamia",
+   "def": "Island",
+   "lon": 42.86,
+   "lat": 34.51,
+   "size": 18.0,
+   "angle": -35.2
+  },
+  {
+   "name": "Faroe\nIslands",
+   "def": "Archipelago",
+   "lon": -6.88,
+   "lat": 61.96,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Patagonia",
+   "def": "Island",
+   "lon": -69.55,
+   "lat": -45.21,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Baikal",
+   "def": "Lake",
+   "lon": 107.54,
+   "lat": 53.35,
+   "size": 4.0,
+   "angle": 51.1
+  },
+  {
+   "name": "Vanuatu",
+   "def": "Archipelago",
+   "lon": 167.89,
+   "lat": -16.27,
+   "size": 9.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Darien\nGap",
+   "def": "Island",
+   "lon": -77.67,
+   "lat": 8.17,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bali",
+   "def": "Island",
+   "lon": 115.13,
+   "lat": -8.33,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Newfoundland",
+   "def": "Island",
+   "lon": -56.09,
+   "lat": 48.7,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Svalbard",
+   "def": "Archipelago",
+   "lon": 17.93,
+   "lat": 78.83,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Balkans",
+   "def": "Peninsula",
+   "lon": 22.07,
+   "lat": 42.34,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Azores",
+   "def": "Archipelago",
+   "lon": -27.62,
+   "lat": 38.65,
+   "size": 20.0,
+   "angle": -24.1
+  },
+  {
+   "name": "Appalachian Mountains",
+   "def": "MountainRange",
+   "lon": -79.06,
+   "lat": 40.17,
+   "size": 30.0,
+   "angle": 42.1
+  },
+  {
+   "name": "Nova Scotia",
+   "def": "Island",
+   "lon": -64.0,
+   "lat": 44.92,
+   "size": 6.0,
+   "angle": 29.7
+  },
+  {
+   "name": "Gulf of Mexico",
+   "def": "Bay",
+   "lon": -89.97,
+   "lat": 25.51,
+   "size": 33.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Great Britain",
+   "def": "Island",
+   "lon": -1.23,
+   "lat": 52.49,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "New Caledonia",
+   "def": "Archipelago",
+   "lon": 165.79,
+   "lat": -21.25,
+   "size": 11.0,
+   "angle": -33.0
+  },
+  {
+   "name": "Borneo",
+   "def": "Island",
+   "lon": 114.2,
+   "lat": 0.87,
+   "size": 25.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Caspian Sea",
+   "def": "Sea",
+   "lon": 50.74,
+   "lat": 41.62,
+   "size": 21.0,
+   "angle": -64.6
+  },
+  {
+   "name": "Sicily",
+   "def": "Island",
+   "lon": 14.16,
+   "lat": 37.56,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Anatolia",
+   "def": "Island",
+   "lon": 35.34,
+   "lat": 39.07,
+   "size": 18.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Marshall Islands",
+   "def": "Archipelago",
+   "lon": 167.91,
+   "lat": 9.84,
+   "size": 33.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Crimean\nPeninsula",
+   "def": "Peninsula",
+   "lon": 34.33,
+   "lat": 45.27,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Hispaniola",
+   "def": "Island",
+   "lon": -71.17,
+   "lat": 19.23,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mediterranean Sea",
+   "def": "Sea",
+   "lon": 18.42,
+   "lat": 36.12,
+   "size": 36.0,
+   "angle": -13.5
+  },
+  {
+   "name": "Corsica",
+   "def": "Island",
+   "lon": 9.09,
+   "lat": 42.14,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sardinia",
+   "def": "Island",
+   "lon": 9.04,
+   "lat": 40.07,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Korean\nPeninsula",
+   "def": "Peninsula",
+   "lon": 127.19,
+   "lat": 37.88,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Galapagos\nIslands",
+   "def": "Archipelago",
+   "lon": -90.59,
+   "lat": -0.5,
+   "size": 9.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Shetland\nIslands",
+   "def": "Archipelago",
+   "lon": -0.91,
+   "lat": 60.78,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Hokkaidō",
+   "def": "Island",
+   "lon": 142.6,
+   "lat": 43.41,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Black Sea",
+   "def": "Sea",
+   "lon": 34.22,
+   "lat": 43.29,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Crete",
+   "def": "Island",
+   "lon": 24.94,
+   "lat": 35.23,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sargasso\nSea",
+   "def": "Sea",
+   "lon": -66.53,
+   "lat": 31.55,
+   "size": 56.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Socotra",
+   "def": "Island",
+   "lon": 53.97,
+   "lat": 12.58,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "New Guinea",
+   "def": "Island",
+   "lon": 140.9,
+   "lat": -5.35,
+   "size": 44.0,
+   "angle": -24.3
+  },
+  {
+   "name": "Dead\nSea",
+   "def": "Lake",
+   "lon": 35.48,
+   "lat": 31.59,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ozarks",
+   "def": "MountainRange",
+   "lon": -92.02,
+   "lat": 36.52,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Carpathian\nMountains",
+   "def": "MountainRange",
+   "lon": 23.95,
+   "lat": 47.1,
+   "size": 20.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Java",
+   "def": "Island",
+   "lon": 109.84,
+   "lat": -7.31,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Red Sea",
+   "def": "Sea",
+   "lon": 38.88,
+   "lat": 20.17,
+   "size": 22.0,
+   "angle": -61.8
+  },
+  {
+   "name": "Indian Ocean",
+   "def": "Ocean",
+   "lon": 79.59,
+   "lat": -33.65,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Drake Passage",
+   "def": "Sea",
+   "lon": -63.6,
+   "lat": -59.38,
+   "size": 21.0,
+   "angle": 17.3
+  },
+  {
+   "name": "Great Barrier Reef",
+   "def": "Island",
+   "lon": 148.21,
+   "lat": -18.17,
+   "size": 22.0,
+   "angle": -52.9
+  },
+  {
+   "name": "Aleutian Islands",
+   "def": "Archipelago",
+   "lon": -172.07,
+   "lat": 52.89,
+   "size": 16.0,
+   "angle": 12.7
+  },
+  {
+   "name": "Sakhalin",
+   "def": "Island",
+   "lon": 142.72,
+   "lat": 50.18,
+   "size": 4.0,
+   "angle": 85.0
+  },
+  {
+   "name": "Balearic Islands",
+   "def": "Archipelago",
+   "lon": 2.85,
+   "lat": 39.6,
+   "size": 8.0,
+   "angle": 26.6
+  },
+  {
+   "name": "Rhodes",
+   "def": "Island",
+   "lon": 27.92,
+   "lat": 36.2,
+   "size": 1.0,
+   "angle": 29.5
+  },
+  {
+   "name": "Atacama Desert",
+   "def": "Desert",
+   "lon": -70.05,
+   "lat": -22.87,
+   "size": 14.0,
+   "angle": 83.3
+  },
+  {
+   "name": "Sumatra",
+   "def": "Island",
+   "lon": 101.5,
+   "lat": -0.44,
+   "size": 26.0,
+   "angle": -48.4
+  },
+  {
+   "name": "Hainan\nIsland",
+   "def": "Island",
+   "lon": 109.69,
+   "lat": 19.19,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Orkney Islands",
+   "def": "Archipelago",
+   "lon": -2.94,
+   "lat": 59.05,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nTiticaca",
+   "def": "Lake",
+   "lon": -69.37,
+   "lat": -15.59,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Baltic Sea",
+   "def": "Sea",
+   "lon": 18.18,
+   "lat": 56.28,
+   "size": 12.0,
+   "angle": 9.3
+  },
+  {
+   "name": "Lapland",
+   "def": "Island",
+   "lon": 25.77,
+   "lat": 68.02,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kuril Islands",
+   "def": "Archipelago",
+   "lon": 150.96,
+   "lat": 47.07,
+   "size": 8.0,
+   "angle": 45.9
+  },
+  {
+   "name": "English Channel",
+   "def": "Sea",
+   "lon": -0.93,
+   "lat": 50.36,
+   "size": 1.0,
+   "angle": 12.0
+  },
+  {
+   "name": "North Sea",
+   "def": "Sea",
+   "lon": 2.8,
+   "lat": 56.31,
+   "size": 17.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Punjab",
+   "def": "Desert",
+   "lon": 73.92,
+   "lat": 30.93,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kyushu",
+   "def": "Island",
+   "lon": 130.89,
+   "lat": 32.65,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nVictoria",
+   "def": "Lake",
+   "lon": 32.9,
+   "lat": -1.1,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kerguelen Islands",
+   "def": "Archipelago",
+   "lon": 69.43,
+   "lat": -49.23,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Honshu",
+   "def": "Island",
+   "lon": 137.85,
+   "lat": 36.61,
+   "size": 16.0,
+   "angle": 39.1
+  },
+  {
+   "name": "Hindu Kush",
+   "def": "MountainRange",
+   "lon": 69.9,
+   "lat": 36.06,
+   "size": 21.0,
+   "angle": 20.0
+  },
+  {
+   "name": "Southern Ocean",
+   "def": "Ocean",
+   "lon": -4.59,
+   "lat": -65.22,
+   "size": 150.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Tierra del Fuego",
+   "def": "Island",
+   "lon": -68.9,
+   "lat": -54.22,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Aegean\nSea",
+   "def": "Sea",
+   "lon": 25.22,
+   "lat": 38.74,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kamchatka Peninsula",
+   "def": "Peninsula",
+   "lon": 159.72,
+   "lat": 56.54,
+   "size": 18.0,
+   "angle": 64.9
+  },
+  {
+   "name": "Pyrenees",
+   "def": "MountainRange",
+   "lon": 0.66,
+   "lat": 42.75,
+   "size": 6.0,
+   "angle": -14.1
+  },
+  {
+   "name": "Novaya Zemlya",
+   "def": "Archipelago",
+   "lon": 55.96,
+   "lat": 73.95,
+   "size": 8.0,
+   "angle": 61.8
+  },
+  {
+   "name": "Mariana\nIslands",
+   "def": "Archipelago",
+   "lon": 145.58,
+   "lat": 16.81,
+   "size": 24.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Horn of Africa",
+   "def": "Peninsula",
+   "lon": 44.49,
+   "lat": 5.63,
+   "size": 40.0,
+   "angle": 47.8
+  },
+  {
+   "name": "Arctic Ocean",
+   "def": "Ocean",
+   "lon": -172.85,
+   "lat": 84.83,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Karakoram",
+   "def": "MountainRange",
+   "lon": 77.52,
+   "lat": 35.51,
+   "size": 26.0,
+   "angle": -44.0
+  },
+  {
+   "name": "Sulawesi",
+   "def": "Island",
+   "lon": 121.1,
+   "lat": -2.01,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Vancouver Island",
+   "def": "Island",
+   "lon": -125.72,
+   "lat": 49.66,
+   "size": 4.0,
+   "angle": -39.1
+  },
+  {
+   "name": "Atlas Mountains",
+   "def": "MountainRange",
+   "lon": -1.2,
+   "lat": 33.73,
+   "size": 28.0,
+   "angle": 20.8
+  },
+  {
+   "name": "Persian Gulf",
+   "def": "Bay",
+   "lon": 52.04,
+   "lat": 26.78,
+   "size": 20.0,
+   "angle": -35.9
+  },
+  {
+   "name": "South Georgia",
+   "def": "Island",
+   "lon": -36.68,
+   "lat": -54.37,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bay of\nBengal",
+   "def": "Bay",
+   "lon": 86.55,
+   "lat": 15.0,
+   "size": 38.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Peloponnese",
+   "def": "Island",
+   "lon": 22.29,
+   "lat": 37.49,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Cascade Range",
+   "def": "MountainRange",
+   "lon": -121.88,
+   "lat": 46.12,
+   "size": 16.0,
+   "angle": 77.0
+  },
+  {
+   "name": "Hudson Bay",
+   "def": "Bay",
+   "lon": -85.03,
+   "lat": 59.52,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Chesapeake\nBay",
+   "def": "Bay",
+   "lon": -76.29,
+   "lat": 37.98,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Baffin Island",
+   "def": "Island",
+   "lon": -71.44,
+   "lat": 68.55,
+   "size": 14.0,
+   "angle": -53.5
+  },
+  {
+   "name": "Great Salt\nLake",
+   "def": "Lake",
+   "lon": -112.52,
+   "lat": 41.12,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Chatham Islands",
+   "def": "Archipelago",
+   "lon": -176.52,
+   "lat": -43.92,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Tanganyika",
+   "def": "Lake",
+   "lon": 30.03,
+   "lat": -6.25,
+   "size": 2.0,
+   "angle": -64.6
+  },
+  {
+   "name": "Adriatic Sea",
+   "def": "Sea",
+   "lon": 16.13,
+   "lat": 42.7,
+   "size": 12.0,
+   "angle": -40.5
+  },
+  {
+   "name": "Lesser Antilles",
+   "def": "Archipelago",
+   "lon": -61.39,
+   "lat": 15.92,
+   "size": 21.0,
+   "angle": -70.5
+  },
+  {
+   "name": "Sonoran\nDesert",
+   "def": "Desert",
+   "lon": -112.9,
+   "lat": 31.9,
+   "size": 11.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Caribbean Sea",
+   "def": "Sea",
+   "lon": -74.33,
+   "lat": 15.4,
+   "size": 35.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Río de la Plata",
+   "def": "Bay",
+   "lon": -56.5,
+   "lat": -35.18,
+   "size": 1.0,
+   "angle": -30.0
+  },
+  {
+   "name": "Pamir\nMountains",
+   "def": "MountainRange",
+   "lon": 73.51,
+   "lat": 38.95,
+   "size": 17.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Great\nBasin",
+   "def": "Island",
+   "lon": -116.61,
+   "lat": 39.54,
+   "size": 20.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Jutland",
+   "def": "Island",
+   "lon": 9.37,
+   "lat": 56.02,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Deccan\nPlateau",
+   "def": "MountainRange",
+   "lon": 76.99,
+   "lat": 16.53,
+   "size": 28.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Great Slave\nLake",
+   "def": "Lake",
+   "lon": -114.15,
+   "lat": 61.66,
+   "size": 4.0,
+   "angle": 28.0
+  },
+  {
+   "name": "Serengeti",
+   "def": "Island",
+   "lon": 34.87,
+   "lat": -2.09,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Arabian Sea",
+   "def": "Sea",
+   "lon": 63.89,
+   "lat": 13.26,
+   "size": 66.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ardennes",
+   "def": "MountainRange",
+   "lon": 5.06,
+   "lat": 49.98,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Zealand",
+   "def": "Island",
+   "lon": 11.89,
+   "lat": 55.56,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kalahari\nDesert",
+   "def": "Desert",
+   "lon": 20.17,
+   "lat": -23.56,
+   "size": 36.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Jan\nMayen",
+   "def": "Island",
+   "lon": -8.09,
+   "lat": 70.95,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "South Island",
+   "def": "Island",
+   "lon": 170.64,
+   "lat": -43.94,
+   "size": 16.0,
+   "angle": 50.1
+  },
+  {
+   "name": "Taklamakan",
+   "def": "Desert",
+   "lon": 83.05,
+   "lat": 39.52,
+   "size": 21.0,
+   "angle": 14.5
+  },
+  {
+   "name": "Zagros Mountains",
+   "def": "MountainRange",
+   "lon": 51.19,
+   "lat": 30.84,
+   "size": 24.0,
+   "angle": -47.7
+  },
+  {
+   "name": "Yucatán\nPeninsula",
+   "def": "Peninsula",
+   "lon": -88.91,
+   "lat": 20.14,
+   "size": 12.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Luzon",
+   "def": "Island",
+   "lon": 121.36,
+   "lat": 16.79,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gotland",
+   "def": "Island",
+   "lon": 18.37,
+   "lat": 57.79,
+   "size": 1.0,
+   "angle": 44.5
+  },
+  {
+   "name": "South\nChina\nSea",
+   "def": "Sea",
+   "lon": 114.36,
+   "lat": 13.92,
+   "size": 45.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Thar\nDesert",
+   "def": "Desert",
+   "lon": 71.81,
+   "lat": 27.46,
+   "size": 26.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Altai Mountains",
+   "def": "MountainRange",
+   "lon": 90.91,
+   "lat": 47.71,
+   "size": 22.0,
+   "angle": -35.7
+  },
+  {
+   "name": "Bay of Biscay",
+   "def": "Bay",
+   "lon": -4.09,
+   "lat": 45.07,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Negev",
+   "def": "Desert",
+   "lon": 34.89,
+   "lat": 30.68,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of California",
+   "def": "Bay",
+   "lon": -111.02,
+   "lat": 27.01,
+   "size": 14.0,
+   "angle": -54.3
+  },
+  {
+   "name": "Sea of\nAzov",
+   "def": "Sea",
+   "lon": 36.78,
+   "lat": 46.19,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nChad",
+   "def": "Lake",
+   "lon": 14.5,
+   "lat": 13.0,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lombok",
+   "def": "Island",
+   "lon": 116.3,
+   "lat": -8.59,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "North Pacific Ocean",
+   "def": "Ocean",
+   "lon": -174.87,
+   "lat": 35.07,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "South Pacific Ocean",
+   "def": "Ocean",
+   "lon": -135.42,
+   "lat": -31.36,
+   "size": 200.0,
+   "angle": 0.0
+  },
+  {
+   "name": "North Atlantic\nOcean",
+   "def": "Ocean",
+   "lon": -40.09,
+   "lat": 33.18,
+   "size": 150.0,
+   "angle": 0.0
+  },
+  {
+   "name": "South Atlantic\nOcean",
+   "def": "Ocean",
+   "lon": -14.06,
+   "lat": -28.79,
+   "size": 150.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Philippine\nSea",
+   "def": "Sea",
+   "lon": 133.6,
+   "lat": 18.5,
+   "size": 76.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Coral\nSea",
+   "def": "Sea",
+   "lon": 156.79,
+   "lat": -18.23,
+   "size": 57.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of Guinea",
+   "def": "Bay",
+   "lon": 2.34,
+   "lat": 3.57,
+   "size": 34.0,
+   "angle": -4.0
+  },
+  {
+   "name": "Tasman Sea",
+   "def": "Sea",
+   "lon": 160.65,
+   "lat": -39.5,
+   "size": 53.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bering Sea",
+   "def": "Sea",
+   "lon": -178.1,
+   "lat": 57.59,
+   "size": 20.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sea of\nOkhotsk",
+   "def": "Sea",
+   "lon": 149.78,
+   "lat": 54.37,
+   "size": 32.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of Alaska",
+   "def": "Bay",
+   "lon": -145.82,
+   "lat": 58.74,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Barents Sea",
+   "def": "Sea",
+   "lon": 42.4,
+   "lat": 74.76,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Norwegian\nSea",
+   "def": "Sea",
+   "lon": 3.04,
+   "lat": 68.19,
+   "size": 20.0,
+   "angle": 0.0
+  },
+  {
+   "name": "East China\nSea",
+   "def": "Sea",
+   "lon": 125.2,
+   "lat": 28.67,
+   "size": 26.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Greenland Sea",
+   "def": "Sea",
+   "lon": -10.87,
+   "lat": 74.45,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sea of Japan",
+   "def": "Sea",
+   "lon": 134.05,
+   "lat": 40.79,
+   "size": 26.0,
+   "angle": 43.1
+  },
+  {
+   "name": "Kara Sea",
+   "def": "Sea",
+   "lon": 74.35,
+   "lat": 75.86,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Labrador\nSea",
+   "def": "Sea",
+   "lon": -53.5,
+   "lat": 55.91,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Andaman\nSea",
+   "def": "Sea",
+   "lon": 95.43,
+   "lat": 12.4,
+   "size": 22.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Laccadive\nSea",
+   "def": "Sea",
+   "lon": 74.8,
+   "lat": 6.92,
+   "size": 26.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Solomon Sea",
+   "def": "Sea",
+   "lon": 154.3,
+   "lat": -8.62,
+   "size": 16.0,
+   "angle": -15.4
+  },
+  {
+   "name": "Mozambique Channel",
+   "def": "Sea",
+   "lon": 40.59,
+   "lat": -17.75,
+   "size": 25.0,
+   "angle": 59.5
+  },
+  {
+   "name": "Baffin Bay",
+   "def": "Bay",
+   "lon": -66.69,
+   "lat": 73.43,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Laptev Sea",
+   "def": "Sea",
+   "lon": 122.52,
+   "lat": 76.08,
+   "size": 10.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Arafura Sea",
+   "def": "Sea",
+   "lon": 136.09,
+   "lat": -8.84,
+   "size": 22.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ross Sea",
+   "def": "Sea",
+   "lon": -172.75,
+   "lat": -76.16,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Chukchi Sea",
+   "def": "Sea",
+   "lon": -171.05,
+   "lat": 69.17,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Timor Sea",
+   "def": "Sea",
+   "lon": 128.0,
+   "lat": -10.99,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Weddell Sea",
+   "def": "Sea",
+   "lon": -42.53,
+   "lat": -74.28,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Beaufort Sea",
+   "def": "Sea",
+   "lon": -137.18,
+   "lat": 72.28,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Celebes Sea",
+   "def": "Sea",
+   "lon": 121.93,
+   "lat": 3.73,
+   "size": 22.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Banda Sea",
+   "def": "Sea",
+   "lon": 126.17,
+   "lat": -5.41,
+   "size": 19.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of Aden",
+   "def": "Bay",
+   "lon": 47.07,
+   "lat": 12.68,
+   "size": 24.0,
+   "angle": 17.4
+  },
+  {
+   "name": "Yellow Sea",
+   "def": "Sea",
+   "lon": 123.37,
+   "lat": 35.74,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Java Sea",
+   "def": "Sea",
+   "lon": 111.89,
+   "lat": -5.14,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of\nThailand",
+   "def": "Bay",
+   "lon": 101.88,
+   "lat": 9.7,
+   "size": 17.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of Carpentaria",
+   "def": "Bay",
+   "lon": 139.01,
+   "lat": -14.54,
+   "size": 17.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Tyrrhenian\nSea",
+   "def": "Sea",
+   "lon": 12.18,
+   "lat": 40.13,
+   "size": 12.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Molucca Sea",
+   "def": "Sea",
+   "lon": 126.03,
+   "lat": 0.67,
+   "size": 12.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gulf of Oman",
+   "def": "Bay",
+   "lon": 58.76,
+   "lat": 24.57,
+   "size": 9.0,
+   "angle": -12.0
+  },
+  {
+   "name": "Ionian\nSea",
+   "def": "Sea",
+   "lon": 18.55,
+   "lat": 38.26,
+   "size": 11.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Balearic Sea",
+   "def": "Sea",
+   "lon": 2.19,
+   "lat": 40.56,
+   "size": 1.0,
+   "angle": 23.3
+  },
+  {
+   "name": "Flores Sea",
+   "def": "Sea",
+   "lon": 119.62,
+   "lat": -7.44,
+   "size": 9.0,
+   "angle": 0.0
+  },
+  {
+   "name": "East Siberian Sea",
+   "def": "Sea",
+   "lon": 160.0,
+   "lat": 73.3,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bismarck Sea",
+   "def": "Sea",
+   "lon": 147.37,
+   "lat": -3.59,
+   "size": 14.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sulu Sea",
+   "def": "Sea",
+   "lon": 120.14,
+   "lat": 8.54,
+   "size": 17.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sea of\nMarmara",
+   "def": "Sea",
+   "lon": 28.14,
+   "lat": 40.69,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Torres Strait",
+   "def": "Sea",
+   "lon": 142.23,
+   "lat": -9.89,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Makassar Strait",
+   "def": "Sea",
+   "lon": 118.08,
+   "lat": -1.54,
+   "size": 10.0,
+   "angle": 70.0
+  },
+  {
+   "name": "Gulf of\nMaine",
+   "def": "Bay",
+   "lon": -68.43,
+   "lat": 43.13,
+   "size": 14.0,
+   "angle": 24.5
+  },
+  {
+   "name": "Gulf of\nSt. Lawrence",
+   "def": "Bay",
+   "lon": -61.76,
+   "lat": 48.37,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Malacca Strait",
+   "def": "Sea",
+   "lon": 100.36,
+   "lat": 3.59,
+   "size": 12.0,
+   "angle": -47.2
+  },
+  {
+   "name": "White Sea",
+   "def": "Sea",
+   "lon": 37.77,
+   "lat": 65.76,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ligurian\nSea",
+   "def": "Sea",
+   "lon": 8.91,
+   "lat": 43.81,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Celtic\nSea",
+   "def": "Sea",
+   "lon": -8.0,
+   "lat": 50.0,
+   "size": 18.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bohai\nSea",
+   "def": "Sea",
+   "lon": 120.0,
+   "lat": 38.98,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Malta",
+   "def": "Island",
+   "lon": 14.37,
+   "lat": 35.91,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lofoten",
+   "def": "Island",
+   "lon": 13.74,
+   "lat": 68.51,
+   "size": 1.0,
+   "angle": 45.4
+  },
+  {
+   "name": "Normandy",
+   "def": "Island",
+   "lon": -0.08,
+   "lat": 49.15,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Brittany",
+   "def": "Island",
+   "lon": -2.89,
+   "lat": 48.19,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Massif\nCentral",
+   "def": "MountainRange",
+   "lon": 3.18,
+   "lat": 44.78,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kola Peninsula",
+   "def": "Peninsula",
+   "lon": 36.75,
+   "lat": 67.58,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Franz Josef Land",
+   "def": "Archipelago",
+   "lon": 55.43,
+   "lat": 80.72,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Cyprus",
+   "def": "Island",
+   "lon": 33.13,
+   "lat": 35.03,
+   "size": 4.0,
+   "angle": 24.7
+  },
+  {
+   "name": "Cyclades",
+   "def": "Archipelago",
+   "lon": 25.02,
+   "lat": 37.08,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ionian\nIslands",
+   "def": "Archipelago",
+   "lon": 20.68,
+   "lat": 38.34,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Po Valley",
+   "def": "Island",
+   "lon": 9.8,
+   "lat": 45.33,
+   "size": 6.0,
+   "angle": -7.0
+  },
+  {
+   "name": "IJsselmeer",
+   "def": "Lake",
+   "lon": 5.29,
+   "lat": 52.63,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Black\nForest",
+   "def": "TemperateForest",
+   "lon": 8.15,
+   "lat": 48.3,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bavarian\nForest",
+   "def": "MountainRange",
+   "lon": 12.67,
+   "lat": 49.0,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Białowieża\nForest",
+   "def": "TemperateForest",
+   "lon": 23.95,
+   "lat": 52.75,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nOnega",
+   "def": "Lake",
+   "lon": 35.33,
+   "lat": 61.83,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nLadoga",
+   "def": "Lake",
+   "lon": 31.43,
+   "lat": 60.85,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Tatra Mountains",
+   "def": "MountainRange",
+   "lon": 20.26,
+   "lat": 49.46,
+   "size": 3.0,
+   "angle": -12.8
+  },
+  {
+   "name": "Italian Peninsula",
+   "def": "Peninsula",
+   "lon": 14.0,
+   "lat": 42.0,
+   "size": 9.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Åland\nIslands",
+   "def": "Island",
+   "lon": 19.93,
+   "lat": 60.24,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Yamal\nPeninsula",
+   "def": "Peninsula",
+   "lon": 70.36,
+   "lat": 69.75,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Pontic Mountains",
+   "def": "MountainRange",
+   "lon": 38.0,
+   "lat": 40.93,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Syrian Desert",
+   "def": "Desert",
+   "lon": 40.14,
+   "lat": 32.35,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sinai\nPeninsula",
+   "def": "Desert",
+   "lon": 33.93,
+   "lat": 29.58,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Rif",
+   "def": "MountainRange",
+   "lon": -4.54,
+   "lat": 34.85,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bijagós\nIslands",
+   "def": "Archipelago",
+   "lon": -15.95,
+   "lat": 11.44,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ivory Coast",
+   "def": "Island",
+   "lon": -4.68,
+   "lat": 5.41,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gold Coast",
+   "def": "Island",
+   "lon": -0.78,
+   "lat": 5.75,
+   "size": 2.0,
+   "angle": 20.1
+  },
+  {
+   "name": "Slave Coast",
+   "def": "Island",
+   "lon": 2.86,
+   "lat": 6.6,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Nubian\nDesert",
+   "def": "Desert",
+   "lon": 33.92,
+   "lat": 21.31,
+   "size": 23.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Libyan\nDesert",
+   "def": "Desert",
+   "lon": 25.9,
+   "lat": 26.3,
+   "size": 36.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nVan",
+   "def": "Lake",
+   "lon": 43.09,
+   "lat": 38.73,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nUrmia",
+   "def": "Lake",
+   "lon": 45.34,
+   "lat": 37.84,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Rub' al Khali",
+   "def": "Desert",
+   "lon": 50.51,
+   "lat": 20.21,
+   "size": 21.0,
+   "angle": 25.9
+  },
+  {
+   "name": "Hejaz Mountains",
+   "def": "MountainRange",
+   "lon": 37.76,
+   "lat": 26.01,
+   "size": 12.0,
+   "angle": -58.0
+  },
+  {
+   "name": "Skeleton Coast",
+   "def": "Island",
+   "lon": 13.17,
+   "lat": -19.48,
+   "size": 1.0,
+   "angle": -64.0
+  },
+  {
+   "name": "Okavango\nDelta",
+   "def": "Island",
+   "lon": 22.9,
+   "lat": -19.4,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Comoros",
+   "def": "Archipelago",
+   "lon": 44.28,
+   "lat": -12.4,
+   "size": 12.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mascarene Islands",
+   "def": "Archipelago",
+   "lon": 59.64,
+   "lat": -20.0,
+   "size": 22.0,
+   "angle": 7.2
+  },
+  {
+   "name": "Lake Malawi",
+   "def": "Lake",
+   "lon": 34.7,
+   "lat": -12.21,
+   "size": 2.0,
+   "angle": -85.8
+  },
+  {
+   "name": "Kashmir\nValley",
+   "def": "Island",
+   "lon": 74.46,
+   "lat": 34.23,
+   "size": 1.0,
+   "angle": -45.0
+  },
+  {
+   "name": "Fergana Valley",
+   "def": "Island",
+   "lon": 71.62,
+   "lat": 40.65,
+   "size": 6.0,
+   "angle": 14.0
+  },
+  {
+   "name": "Taymyr Peninsula",
+   "def": "Peninsula",
+   "lon": 105.8,
+   "lat": 75.3,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Superior",
+   "def": "Lake",
+   "lon": -87.7,
+   "lat": 47.76,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake\nHuron",
+   "def": "Lake",
+   "lon": -82.22,
+   "lat": 44.95,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Michigan",
+   "def": "Lake",
+   "lon": -86.98,
+   "lat": 43.62,
+   "size": 5.0,
+   "angle": 81.0
+  },
+  {
+   "name": "Great Bear\nLake",
+   "def": "Lake",
+   "lon": -121.03,
+   "lat": 66.01,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Erie",
+   "def": "Lake",
+   "lon": -81.24,
+   "lat": 42.34,
+   "size": 6.0,
+   "angle": 21.0
+  },
+  {
+   "name": "Lake\nWinnipeg",
+   "def": "Lake",
+   "lon": -97.71,
+   "lat": 52.57,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Ontario",
+   "def": "Lake",
+   "lon": -77.9,
+   "lat": 43.67,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lake Balkhash",
+   "def": "Lake",
+   "lon": 75.54,
+   "lat": 46.26,
+   "size": 4.0,
+   "angle": 15.3
+  },
+  {
+   "name": "Namib",
+   "def": "Desert",
+   "lon": 14.71,
+   "lat": -22.7,
+   "size": 25.0,
+   "angle": -70.0
+  },
+  {
+   "name": "Malabar Coast",
+   "def": "Island",
+   "lon": 76.16,
+   "lat": 10.41,
+   "size": 1.0,
+   "angle": -66.4
+  },
+  {
+   "name": "Sri Lanka",
+   "def": "Island",
+   "lon": 80.72,
+   "lat": 7.58,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Hengduan\nMountains",
+   "def": "MountainRange",
+   "lon": 99.0,
+   "lat": 27.5,
+   "size": 23.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mekong\nDelta",
+   "def": "TemperateSwamp",
+   "lon": 105.91,
+   "lat": 10.29,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Andaman and Nicobar\nIslands",
+   "def": "Island",
+   "lon": 92.91,
+   "lat": 10.28,
+   "size": 7.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Malay Peninsula",
+   "def": "Peninsula",
+   "lon": 101.52,
+   "lat": 5.17,
+   "size": 22.0,
+   "angle": -57.6
+  },
+  {
+   "name": "Taiwan",
+   "def": "Island",
+   "lon": 120.95,
+   "lat": 23.75,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Koryak Mountains",
+   "def": "MountainRange",
+   "lon": 170.46,
+   "lat": 62.31,
+   "size": 6.0,
+   "angle": 16.0
+  },
+  {
+   "name": "Flores",
+   "def": "Island",
+   "lon": 121.47,
+   "lat": -8.62,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Tasmania",
+   "def": "Island",
+   "lon": 146.62,
+   "lat": -42.0,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Great Victoria Desert",
+   "def": "Desert",
+   "lon": 127.89,
+   "lat": -28.25,
+   "size": 11.0,
+   "angle": 0.0
+  },
+  {
+   "name": "North Island",
+   "def": "Island",
+   "lon": 175.73,
+   "lat": -38.57,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Samoan Islands",
+   "def": "Archipelago",
+   "lon": -171.11,
+   "lat": -13.92,
+   "size": 3.0,
+   "angle": -7.0
+  },
+  {
+   "name": "Solomon Islands",
+   "def": "Archipelago",
+   "lon": 160.55,
+   "lat": -8.77,
+   "size": 32.0,
+   "angle": -23.6
+  },
+  {
+   "name": "Kenai\nPeninsula",
+   "def": "Peninsula",
+   "lon": -150.3,
+   "lat": 60.39,
+   "size": 3.0,
+   "angle": 33.7
+  },
+  {
+   "name": "Yukon\nPlateau",
+   "def": "MountainRange",
+   "lon": -135.83,
+   "lat": 62.76,
+   "size": 15.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mackenzie Mountains",
+   "def": "MountainRange",
+   "lon": -128.94,
+   "lat": 63.04,
+   "size": 15.0,
+   "angle": -50.0
+  },
+  {
+   "name": "Mojave\nDesert",
+   "def": "Desert",
+   "lon": -115.47,
+   "lat": 35.01,
+   "size": 9.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Colorado\nPlateau",
+   "def": "MountainRange",
+   "lon": -109.85,
+   "lat": 37.05,
+   "size": 13.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Chihuahuan Desert",
+   "def": "Desert",
+   "lon": -104.99,
+   "lat": 29.64,
+   "size": 14.0,
+   "angle": -58.9
+  },
+  {
+   "name": "Baja California",
+   "def": "Peninsula",
+   "lon": -113.25,
+   "lat": 27.75,
+   "size": 10.0,
+   "angle": -57.4
+  },
+  {
+   "name": "James\nBay",
+   "def": "Bay",
+   "lon": -80.41,
+   "lat": 53.16,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Greater Antilles",
+   "def": "Archipelago",
+   "lon": -75.12,
+   "lat": 20.73,
+   "size": 38.0,
+   "angle": -13.8
+  },
+  {
+   "name": "Lucayan Archipelago",
+   "def": "Archipelago",
+   "lon": -75.37,
+   "lat": 23.74,
+   "size": 4.0,
+   "angle": -33.6
+  },
+  {
+   "name": "Brazilian Highlands",
+   "def": "MountainRange",
+   "lon": -45.8,
+   "lat": -17.36,
+   "size": 48.0,
+   "angle": 53.6
+  },
+  {
+   "name": "Pantanal",
+   "def": "TemperateSwamp",
+   "lon": -57.12,
+   "lat": -18.0,
+   "size": 15.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Pampas",
+   "def": "Island",
+   "lon": -61.33,
+   "lat": -34.04,
+   "size": 24.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gran Chaco",
+   "def": "Island",
+   "lon": -63.29,
+   "lat": -23.95,
+   "size": 25.0,
+   "angle": 73.7
+  },
+  {
+   "name": "Falkland\nIslands",
+   "def": "Archipelago",
+   "lon": -59.55,
+   "lat": -51.76,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Caatinga",
+   "def": "Desert",
+   "lon": -40.12,
+   "lat": -6.48,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Graham Land",
+   "def": "Island",
+   "lon": -64.16,
+   "lat": -65.91,
+   "size": 14.0,
+   "angle": 57.8
+  },
+  {
+   "name": "Karoo",
+   "def": "MountainRange",
+   "lon": 23.03,
+   "lat": -30.3,
+   "size": 31.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kyzylkum Desert",
+   "def": "Desert",
+   "lon": 63.98,
+   "lat": 43.35,
+   "size": 19.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Manchurian Plain",
+   "def": "Island",
+   "lon": 124.23,
+   "lat": 45.17,
+   "size": 14.0,
+   "angle": 63.5
+  },
+  {
+   "name": "Mongolian Plateau",
+   "def": "MountainRange",
+   "lon": 107.61,
+   "lat": 45.67,
+   "size": 23.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sichuan\nBasin",
+   "def": "Island",
+   "lon": 105.27,
+   "lat": 30.31,
+   "size": 11.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Alborz",
+   "def": "MountainRange",
+   "lon": 51.91,
+   "lat": 36.21,
+   "size": 21.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Dinaric Alps",
+   "def": "MountainRange",
+   "lon": 18.08,
+   "lat": 44.01,
+   "size": 14.0,
+   "angle": -28.6
+  },
+  {
+   "name": "Sudetes",
+   "def": "MountainRange",
+   "lon": 15.99,
+   "lat": 50.69,
+   "size": 4.0,
+   "angle": -28.2
+  },
+  {
+   "name": "Taurus Mountains",
+   "def": "MountainRange",
+   "lon": 33.19,
+   "lat": 37.02,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Wallachian Plain",
+   "def": "Island",
+   "lon": 26.25,
+   "lat": 44.5,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kathiawar",
+   "def": "Peninsula",
+   "lon": 70.84,
+   "lat": 21.79,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Lesser Sunda Islands",
+   "def": "Archipelago",
+   "lon": 121.09,
+   "lat": -8.96,
+   "size": 18.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Great Sandy Desert",
+   "def": "Desert",
+   "lon": 124.92,
+   "lat": -20.61,
+   "size": 15.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Labrador\nPeninsula",
+   "def": "Peninsula",
+   "lon": -68.73,
+   "lat": 55.05,
+   "size": 31.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Davis Strait",
+   "def": "Sea",
+   "lon": -57.66,
+   "lat": 64.49,
+   "size": 16.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Cape Breton\nIsland",
+   "def": "Island",
+   "lon": -60.74,
+   "lat": 46.14,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sudd",
+   "def": "Island",
+   "lon": 31.48,
+   "lat": 7.82,
+   "size": 12.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Cuba",
+   "def": "Island",
+   "lon": -78.43,
+   "lat": 21.9,
+   "size": 21.0,
+   "angle": -19.0
+  },
+  {
+   "name": "Ethiopian\nHighlands",
+   "def": "MountainRange",
+   "lon": 38.06,
+   "lat": 9.94,
+   "size": 22.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Brooks Range",
+   "def": "MountainRange",
+   "lon": -152.86,
+   "lat": 68.9,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Llanos",
+   "def": "Island",
+   "lon": -68.65,
+   "lat": 7.62,
+   "size": 32.0,
+   "angle": 21.9
+  },
+  {
+   "name": "Altiplano",
+   "def": "MountainRange",
+   "lon": -68.26,
+   "lat": -19.26,
+   "size": 10.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sahel",
+   "def": "Island",
+   "lon": 14.54,
+   "lat": 16.41,
+   "size": 46.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Simpson Desert",
+   "def": "Desert",
+   "lon": 137.28,
+   "lat": -25.22,
+   "size": 11.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Gibson Desert",
+   "def": "Desert",
+   "lon": 124.98,
+   "lat": -24.5,
+   "size": 10.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Nile Delta",
+   "def": "TemperateSwamp",
+   "lon": 31.06,
+   "lat": 30.94,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ryukyu Islands",
+   "def": "Archipelago",
+   "lon": 127.15,
+   "lat": 26.49,
+   "size": 16.0,
+   "angle": 42.6
+  },
+  {
+   "name": "Channel\nIslands",
+   "def": "Archipelago",
+   "lon": -2.4,
+   "lat": 49.35,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Iranian Plateau",
+   "def": "MountainRange",
+   "lon": 55.68,
+   "lat": 31.37,
+   "size": 40.0,
+   "angle": -40.0
+  },
+  {
+   "name": "Maldives",
+   "def": "Archipelago",
+   "lon": 73.3,
+   "lat": 3.5,
+   "size": 8.0,
+   "angle": 0.0
+  }
+ ]
+}

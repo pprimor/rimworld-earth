@@ -43,5 +43,24 @@ if "tileRoadOrigins" in L:
 for city, lo, la in [("Coimbra", -8.43, 40.21), ("Lisboa", -9.14, 38.72), ("Porto", -8.61, 41.15), ("Madrid", -3.70, 40.42), ("Sevilla", -5.98, 37.39), ("Zaragoza", -0.88, 41.65)]:
     if not (bbox[0] < lo < bbox[1] and bbox[2] < la < bbox[3]): continue
     ax.plot(lo, la, "k*", ms=8); ax.text(lo + 0.08, la + 0.08, city, fontsize=9)
+# map labels, drawn as the build's declutter sees them: line height E/15 tiles (E = the game's
+# effective draw size), words wrapped at ~12 characters; drawAngle is clockwise in the game
+import math
+for li in re.findall(r"<li>(.*?)</li>", txt.split("<features>")[1].split("</features>")[0] if "<features>" in txt else "", re.S):
+    nm = re.search(r"<name>(.*?)</name>", li).group(1).replace("&amp;", "&")
+    cx, cy, cz = map(float, re.search(r"<drawCenter>\((.*?)\)</drawCenter>", li).group(1).split(","))
+    la, lo = math.degrees(math.asin(cy / 100)), math.degrees(math.atan2(cx, -cz))
+    if not (bbox[0] < lo < bbox[1] and bbox[2] < la < bbox[3]): continue
+    size = float(re.search(r"<maxDrawSizeInTiles>(.*?)</maxDrawSizeInTiles>", li).group(1))
+    ang = re.search(r"<drawAngle>(.*?)</drawAngle>", li)
+    ang = -float(ang.group(1)) if ang else 0.0
+    e = float(np.interp(size, [10, 25, 50, 100, 200], [15, 40, 90, 150, 200]))
+    lines, cur = [], ""
+    for w_ in nm.split():
+        if cur and len(cur) + 1 + len(w_) > 12: lines.append(cur); cur = w_
+        else: cur = (cur + " " + w_).strip()
+    lines.append(cur)
+    ax.text(lo, la, "\n".join(lines), rotation=(ang + 180) % 360 - 180, rotation_mode="anchor", ha="center", va="center",
+            fontsize=max(4, e / 15 * 0.283 * ppd * 0.75), color="white", alpha=0.75, linespacing=1.0)
 ax.set_xlim(bbox[0], bbox[1]); ax.set_ylim(bbox[2], bbox[3]); ax.set_aspect(1 / np.cos(np.radians((bbox[2] + bbox[3]) / 2)))
 fig.savefig(out, dpi=80, bbox_inches="tight"); print(out)

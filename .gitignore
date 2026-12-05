@@ -19,3 +19,7 @@ __pycache__/
 
 # Built presets (regenerate with tools/build_preset.py and tools/render_globe.py)
 mod/Worldbuilder/
+out/
+
+# Resumable page-view download caches
+data/.*cache.json

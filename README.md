@@ -8,9 +8,24 @@ The preset uses core biomes only. Picks that need a biome mod (Realistic Planets
 prairie, cold desert, permafrost, oasis; Medieval Overhaul: Dark Forest) go in a separate layer of
 `RealEarthClimate.xml`, which the mod applies at world creation where those defs are loaded.
 
+Map labels are hand-curated in `data/labels_manual.json` (name, label type, centre, size, angle;
+a `\n` in a name is a line break). The loop:
+
+1. `uv run tools/add_labels.py --file names.txt` places new names at the geographic centre of their
+   Natural Earth shape (Wikidata's point where Natural Earth has none), tilted along long, narrow
+   shapes. Names below 30k English Wikipedia views a year are skipped unless `--all`.
+2. Build and install, then move, rotate, resize, rename, add or delete labels in game with
+   Worldbuilder's map-text editor and save the world as a preset.
+3. `uv run tools/import_labels.py <saved preset>` reads them back into `labels_manual.json`.
+
+The mod draws each label on one line unless its name has a line break (vanilla wraps at 150 px).
+`tools/label_map.py` makes a browsable reference map of every Natural Earth and Wikidata name;
+`tools/rank_names.py` ranks Natural Earth names by page views. The older automatic placement
+(`build_preset.py --auto-labels`, with `data/labels_extra.json`) is still there.
+
 Roads (`tools/roads.py`) are the modern network as the game's ancient roads: hub towns (bigger
 towns closer together) are linked to their natural neighbours along the cheapest real roads, so the
-network is connected and thinned to suit ~30 km tiles. Motorways become ancient asphalt highways,
+network is connected and thinned to suit ~30 km tiles. Expressways (dual carriageways) become ancient asphalt highways,
 trunk roads ancient asphalt roads, other roads dirt roads.
 
 ## Build
@@ -48,3 +63,4 @@ downloaded and ignored by git:
 | Rivers, lakes, coasts, regions, roads, towns | Natural Earth 10m (`ne_10m_roads`, `ne_10m_populated_places` for road hubs) | public domain |
 | Rock types `data/glim/` | GLiM, Hartmann & Moosdorf 2012, 0.5° | CC BY 3.0 |
 | Map labels `data/wikidata_labels.json` | Wikidata (`tools/fetch_wikidata_labels.py`) | CC0 |
+| Label fame `data/ne_pageviews.json`, `views` in the above | English Wikipedia page views via the Wikimedia API (`tools/fetch_pageviews.py`) | CC0 |
