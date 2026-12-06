@@ -523,6 +523,35 @@ namespace RealEarth
         }
     }
 
+    /// Realistic Planets 2 replaces the year's lowest/highest temperature with its own latitude
+    /// model, which ignores the real climate (Kyushu showed 15.6 C average, -7 to 12 C). Put the
+    /// game's own calculation back on Real Earth tiles: it walks the seasons through our real
+    /// mean and amplitude. Used by the tile tooltip and where factions settle.
+    [HarmonyPatch]
+    public static class Patch_MinMaxTemperature
+    {
+        public static System.Collections.Generic.IEnumerable<System.Reflection.MethodBase> TargetMethods()
+        {
+            yield return AccessTools.Method(typeof(GenTemperature), nameof(GenTemperature.MinTemperatureAtTile));
+            yield return AccessTools.Method(typeof(GenTemperature), nameof(GenTemperature.MaxTemperatureAtTile));
+        }
+
+        [HarmonyPriority(Priority.Last)]
+        public static void Postfix(PlanetTile tile, ref float __result, System.Reflection.MethodBase __originalMethod)
+        {
+            var c = WorldComponent_RealEarthClimate.Current;
+            if (c == null || !c.Active || !c.TryGet(tile, true, out _)) return;
+            bool min = __originalMethod.Name == nameof(GenTemperature.MinTemperatureAtTile);
+            float r = min ? float.MaxValue : float.MinValue;
+            for (int i = 0; i < 3600000; i += 27000)
+            {
+                float t = GenTemperature.GetTemperatureFromSeasonAtTile(i, tile);
+                r = min ? Mathf.Min(r, t) : Mathf.Max(r, t);
+            }
+            __result = r;
+        }
+    }
+
     [HarmonyPatch(typeof(GenTemperature), nameof(GenTemperature.OffsetFromSunCycle))]
     public static class Patch_DailyAmplitude
     {

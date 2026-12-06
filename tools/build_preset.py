@@ -942,6 +942,13 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         if rain < 300: return "Desert"
         return "AridShrubland" if rain < 1000 else "TropicalRainforest"
     if kind == "TemperateSwamp" and not have("TemperateSwamp"): return "TemperateForest"
+    # "Tropical and subtropical moist forest" also covers the subtropics with real winters
+    # (Sichuan, the Yangtze, the Himalayan foothills: coldest quarter ~5 C): temperate forest
+    # in RimWorld terms. Hong Kong, Taiwan and the tropical highlands (coldest quarter >= 12 C) stay
+    if kind == "TropicalRainforest" and cold_q < 12: return "TemperateForest"
+    # "Temperate conifer/broadleaf forest" also covers the Sayan, Altai and Khentii taiga
+    # (mean below 0 C, Koppen Dwc/Dfc): boreal forest
+    if kind == "TemperateForest" and (temp < -1 or (k[:1] == "D" and k[2:3] in ("c", "d"))): return "BorealForest"
     return kind
 
 
