@@ -104,9 +104,14 @@ namespace RealEarth
             return list.ToArray();
         }
 
+        /// Regional factions of this world: faction loadID -> "power|lands|peoples" or "raider|continent|".
+        public System.Collections.Generic.Dictionary<int, string> factionSlot = new System.Collections.Generic.Dictionary<int, string>();
+
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Collections.Look(ref factionSlot, "realEarthFactionSlot", LookMode.Value, LookMode.Value);
+            if (factionSlot == null) factionSlot = new System.Collections.Generic.Dictionary<int, string>();
             DataExposeUtility.LookByteArray(ref seasonalRaw, "realEarthSeasonal");
             DataExposeUtility.LookByteArray(ref dailyRaw, "realEarthDaily");
             DataExposeUtility.LookByteArray(ref stonesRaw, "realEarthStones");
@@ -380,8 +385,12 @@ namespace RealEarth
 
                 Compat.InvalidateGL();
 
+                step = "regional factions";
+                XmlDocument climateDoc = WorldComponent_RealEarthClimate.LoadXml(climate);
+                RegionalFactions.Assign(__instance, climateDoc);
+
                 step = "place faction bases";
-                TownPlacement.PlaceBases(__instance, preset, WorldComponent_RealEarthClimate.LoadXml(climate));
+                TownPlacement.PlaceBases(__instance, preset, climateDoc);
 
                 int withMutators = 0, riverTiles = 0;
                 var counts = new System.Collections.Generic.Dictionary<string, int>();

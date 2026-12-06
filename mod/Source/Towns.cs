@@ -14,11 +14,17 @@ namespace RealEarth
     {
         /// Rename each faction base after the real town it sits on (off: RimWorld's own names).
         public bool realTownNames;
+        /// Post-collapse powers on real lands (Factions/Factions.xml) instead of the game's own factions.
+        public bool regionalFactions = true;
+        /// Each world draws which lands survive and who holds them; off: every land, its local power.
+        public bool varyFactions = true;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref realTownNames, "realTownNames", false);
+            Scribe_Values.Look(ref regionalFactions, "regionalFactions", true);
+            Scribe_Values.Look(ref varyFactions, "varyFactions", true);
         }
     }
 
@@ -29,6 +35,7 @@ namespace RealEarth
         public RealEarthSettingsMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<RealEarthSettings>();
+            RegionalFactions.Load(content.RootDir);
         }
 
         public override string SettingsCategory() => "Real Earth";
@@ -37,9 +44,16 @@ namespace RealEarth
         {
             var list = new Listing_Standard();
             list.Begin(inRect);
-            list.CheckboxLabeled("Name faction bases after real towns", ref Settings.realTownNames,
-                "Faction bases are placed on real towns. With this on, each base also takes its town's name "
-                + "(Lisbon, Kyoto...). Applies to worlds created afterwards.");
+            list.CheckboxLabeled("Regional factions", ref Settings.regionalFactions,
+                "Post-collapse powers descended from real peoples hold real lands (Iberian Compact, Kanto Remnant...), "
+                + "their bases on their lands' towns, their people named like the peoples there. Some lands are lost. "
+                + "Applies to worlds created afterwards.");
+            list.CheckboxLabeled("Vary factions between worlds", ref Settings.varyFactions,
+                "Each world draws which lands survive and which powers hold them (the same seed gives the same draw). "
+                + "Off: every land survives, held by its own local power.");
+            list.CheckboxLabeled("Name other faction bases after real towns", ref Settings.realTownNames,
+                "Regional factions always name their bases after their towns. With this on, the other factions' bases "
+                + "take their town's name too. Applies to worlds created afterwards.");
             list.End();
         }
     }
