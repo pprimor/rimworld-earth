@@ -4,7 +4,7 @@ A RimWorld 1.7 world built from real data: a Worldbuilder preset ("Real Earth") 
 mod (`mod/`, packageId `primor.realearth`) that loads the per-tile climate ranges and stone types,
 places the map labels, and adds tile features after Worldbuilder restores the terrain.
 
-The preset uses core biomes only. Picks that need a biome mod (Realistic Planets: savanna, steppe,
+The preset uses core biomes only. Picks that need a biome mod (Realistic Planets 2: savanna, steppe,
 prairie, cold desert, permafrost, oasis; Medieval Overhaul: Dark Forest) go in a separate layer of
 `RealEarthClimate.xml`, which the mod applies at world creation where those defs are loaded.
 

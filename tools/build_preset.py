@@ -903,13 +903,13 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
                 5: "TemperateForest", 6: "BorealForest", 7: "savanna", 8: "grass", 9: "TemperateSwamp",
                 10: "grass", 11: "Tundra", 12: "med", 13: "desert", 14: "TropicalSwamp"}.get(biome_num)
     if kind is None: return None
-    if kind == "forest_steppe": return "RRP_Prairie" if have("RRP_Prairie") else "TemperateForest"
+    if kind == "forest_steppe": return "RP_Prairie" if have("RP_Prairie") else "TemperateForest"
     if kind == "grass":
         # wet mountain grassland (Southern Alps tussock, 2000+ mm): alpine above, beech forest in
         # the valleys a ~30 km tile spans; never dry scrub
         if biome_num == 10 and rain >= 1000: return "Tundra" if warm_q < 10 else "TemperateForest"
-        if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"   # Kazakh, Lower Volga, Anatolia
-        if have("RRP_Prairie"): return "RRP_Prairie"                                     # forest steppe, Pontic black earth
+        if have("RP_Steppe") and (cold_q < -6 or elev > 700): return "RP_Steppe"   # Kazakh, Lower Volga, Anatolia
+        if have("RP_Prairie"): return "RP_Prairie"                                     # forest steppe, Pontic black earth
         # no grassland biome: grass that gets enough rain for its warmth (Canterbury Plains, Pampas,
         # tallgrass prairie, western Ukraine) grows like temperate forest country; the dry steppes
         # (Central Otago, Patagonia, Mongolia, Kazakhstan) are shrubland
@@ -919,7 +919,7 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         return "AridShrubland" if rain < 520 and rain < 30.0 * (temp + 7.0) else "TemperateForest"
     if kind == "desert":
         if rain >= 250: return "AridShrubland"
-        if temp < 14: return "RRP_TemperateDesert" if have("RRP_TemperateDesert") else "Desert"
+        if temp < 14: return "RP_ColdDesert" if have("RP_ColdDesert") else "Desert"
         return "ExtremeDesert" if rain < 100 else "Desert"
     if kind == "xeric":
         # graded by rain so the coastal steppe fades through desert into the Sahara proper
@@ -927,7 +927,7 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         return "Desert" if rain >= 90 else "ExtremeDesert"
     if eco in FOREST_SAVANNA and rain >= 1300: return "TropicalRainforest"
     if kind == "savanna":
-        if have("RRP_Savanna"): return "RRP_Savanna"
+        if have("RP_Savanna"): return "RP_Savanna"
         # subtropical grassland that is humid all year (Koppen Cf: Uruguayan savanna and the campos of
         # Rio Grande do Sul, 1300-1600 mm; Espinal; humid Chaco) is temperate country. Savannas with a
         # dry season stay shrubland: the miombo of Angola and Zambia (Cw/Aw) has as much rain, but
@@ -935,7 +935,7 @@ def pick_biome_eco(eco, biome_num, kg, temp, rain, elev, warm_q, cold_q, have):
         if k.startswith("Cf") and rain >= 500 and rain >= 27.0 * (temp + 10.0): return "TemperateForest"
         return "AridShrubland"
     if kind == "dry_tropical":
-        if have("RRP_Savanna"): return "RRP_Savanna"
+        if have("RP_Savanna"): return "RP_Savanna"
         # without a savanna biome, grade by rain: the Caatinga, South Deccan and Sonoran dry
         # forests (500-850 mm) are thorn scrub, Tumbes-Piura is desert, while Indochina,
         # Madagascar and Maranhao dry forests (1300-1900 mm) are still forest
@@ -954,10 +954,10 @@ CORE_BIOMES = {"Ocean", "Lake", "SeaIce", "IceSheet", "Tundra", "BorealForest", 
 # about half closed forest, with rainforest rain (~1500 mm) around the Congo basin. Their wetter
 # tiles are forest, so the Congo forest reaches its real extent instead of stopping at the core.
 FOREST_SAVANNA = {44, 52, 58, 61, 63}
-OPTIONAL_BIOMES = ["RRP_Prairie", "RRP_Steppes", "RRP_Savanna", "RRP_TemperateDesert", "RRP_Permafrost", "RRP_Oasis",
+OPTIONAL_BIOMES = ["RP_Prairie", "RP_Steppe", "RP_Savanna", "RP_ColdDesert", "RP_Permafrost", "RP_Oasis",
                    "DankPyon_DarkForest"]   # Realistic Planets, Medieval Overhaul
-COLD_BASE = {"BorealForest", "Tundra", "RRP_Permafrost", "IceSheet"}
-DRY_BASE = {"Desert", "ExtremeDesert", "RRP_TemperateDesert"}
+COLD_BASE = {"BorealForest", "Tundra", "RP_Permafrost", "IceSheet"}
+DRY_BASE = {"Desert", "ExtremeDesert", "RP_ColdDesert"}
 
 
 def refine_biome(name, temp, wet, eco, have, cold_q=0.0, rain=1000.0, flood=None):
@@ -984,7 +984,7 @@ def refine_biome(name, temp, wet, eco, have, cold_q=0.0, rain=1000.0, flood=None
     # Tigris-Euphrates salt marsh ecoregion spans all of lower Iraq, Etosha and Makgadikgadi are pans
     if name in ("TemperateSwamp", "TropicalSwamp") and rain < 400 and flood is not None:
         return "Desert" if rain < 250 else "AridShrubland"
-    if name == "Tundra" and temp <= -4.5 and have("RRP_Permafrost"): return "RRP_Permafrost"
+    if name == "Tundra" and temp <= -4.5 and have("RP_Permafrost"): return "RP_Permafrost"
     # an ecoregion swamp (flooded grassland: the Sudd, the Pantanal) takes its climate too
     if name == "TemperateSwamp" and cold_q >= 18 and have("TropicalSwamp"): return "TropicalSwamp"
     return name
@@ -1206,7 +1206,7 @@ def place_oases(biome, edges, nbrs, is_water, swamp, rain, bh, have):
     year, fed by a large river with a floodplain or a real wetland, and not on the coast (coastal and delta
     wetlands are swamps or plain desert shore). Euphrates in Syria, the Ural through the
     Kazakh desert."""
-    if not have("RRP_Oasis"): return
+    if not have("RP_Oasis"): return
     dry = {bh(x) for x in DRY_BASE if have(x)}
     ocean = bh("Ocean")
     big_river = set()
@@ -1221,7 +1221,7 @@ def place_oases(biome, edges, nbrs, is_water, swamp, rain, bh, have):
         # away from a big river it takes a real marsh (>= 30% wetland): the Aralkum seabed and
         # seasonal floodplain blobs between the Amu and Syr Darya are not oases
         if (t in big_river and swamp[t] >= 0.16) or swamp[t] >= 0.6:
-            biome[t] = bh("RRP_Oasis"); count += 1
+            biome[t] = bh("RP_Oasis"); count += 1
     print(f"oases: {count} desert tiles with water")
 
 
@@ -1257,18 +1257,18 @@ def pick_biome_koppen(kg, temp, rain, elev, warm_q, cold_q, t_range, have):
     if k[0] in "CD" and k[2] in "cd": return "BorealForest"        # Dfc, Dfd, Cfc, Dsc...: cold short summers
     grass = k == "BSk" or (k[0] in "CD" and t_range >= 30 and rain < 20.0 * temp + 280.0)
     if grass:
-        if rain < 250: return "RRP_TemperateDesert" if have("RRP_TemperateDesert") else "Desert"   # Caspian semi-desert
+        if rain < 250: return "RP_ColdDesert" if have("RP_ColdDesert") else "Desert"   # Caspian semi-desert
         if cold_q > 2: return "AridShrubland"                      # Mediterranean semi-arid: Ebro, Murcia, Madrid
-        if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"   # Lower Volga, Anatolia
-        return "RRP_Prairie" if have("RRP_Prairie") else "AridShrubland"               # Pontic black earth
+        if have("RP_Steppe") and (cold_q < -6 or elev > 700): return "RP_Steppe"   # Lower Volga, Anatolia
+        return "RP_Prairie" if have("RP_Prairie") else "AridShrubland"               # Pontic black earth
     if k == "Csa":
         return "AridShrubland" if rain < 520 and rain < 30.0 * (temp + 7.0) else "TemperateForest"
     if k[0] in "CD": return "TemperateForest"
     if k == "BSh": return "AridShrubland"
-    if k == "BWk": return "RRP_TemperateDesert" if have("RRP_TemperateDesert") else "Desert"
+    if k == "BWk": return "RP_ColdDesert" if have("RP_ColdDesert") else "Desert"
     if k == "BWh": return "ExtremeDesert" if rain < 100 else "Desert"
     if k in ("Af", "Am"): return "TropicalRainforest"
-    if k == "Aw": return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
+    if k == "Aw": return "RP_Savanna" if have("RP_Savanna") else "AridShrubland"
     return None
 
 
@@ -1286,15 +1286,15 @@ def pick_biome(temp, rain, elev, warm_q, cold_q, t_range, have):
     if t_range >= 30 and 250 <= rain < 1.35 * arid and temp < 14:  # continental grassland
         # harsh winters or high plateau -> thin-soil steppe (Lower Volga, Anatolia, Meseta);
         # milder lowland -> fertile prairie (Hungarian plain, Ukrainian black earth)
-        if have("RRP_Steppes") and (cold_q < -6 or elev > 700): return "RRP_Steppes"
-        if have("RRP_Prairie"): return "RRP_Prairie"
+        if have("RP_Steppe") and (cold_q < -6 or elev > 700): return "RP_Steppe"
+        if have("RP_Prairie"): return "RP_Prairie"
     if cold_q >= 18:                                               # frost-free tropics (atolls, cays)
         # graded by rain like the dry tropical forests: Scorpion Reef (26 C, 643 mm) is scrubby
         # cays, not temperate forest
         if rain < 300: return "ExtremeDesert" if rain < 100 else "Desert"
-        if rain < 1000: return "RRP_Savanna" if have("RRP_Savanna") else "AridShrubland"
+        if rain < 1000: return "RP_Savanna" if have("RP_Savanna") else "AridShrubland"
         return "TropicalRainforest"
-    if rain < 150: return "ExtremeDesert" if temp > 18 else ("RRP_TemperateDesert" if temp < 14 and have("RRP_TemperateDesert") else "Desert")
+    if rain < 150: return "ExtremeDesert" if temp > 18 else ("RP_ColdDesert" if temp < 14 and have("RP_ColdDesert") else "Desert")
     if rain < 300: return "Desert"
     if rain < 520 and rain < arid: return "AridShrubland"
     if temp >= 22 and rain >= 1500: return "TropicalRainforest"
@@ -1311,9 +1311,9 @@ REGION_FEATURE = {"Desert": "Desert", "Range/mtn": "MountainRange", "Plateau": "
 MARINE_FEATURE = {"ocean": "Ocean", "sea": "Sea", "bay": "Bay", "gulf": "Bay", "sound": "Bay", "inlet": "Bay", "fjord": "Bay",
                   "lagoon": "Bay", "strait": "Sea", "channel": "Sea", "generic": "Sea"}
 BIOME_FEATURE = {"TemperateForest": "TemperateForest", "DankPyon_DarkForest": "TemperateForest", "TropicalRainforest": "TropicalRainforest",
-                 "BorealForest": "BorealForest", "AridShrubland": "AridShrubland", "RRP_Prairie": "AridShrubland",
-                 "RRP_Steppes": "AridShrubland", "RRP_Savanna": "AridShrubland", "Desert": "Desert", "ExtremeDesert": "Desert",
-                 "RRP_TemperateDesert": "Desert", "RRP_Oasis": "Desert", "Tundra": "Tundra", "RRP_Permafrost": "Tundra",
+                 "BorealForest": "BorealForest", "AridShrubland": "AridShrubland", "RP_Prairie": "AridShrubland",
+                 "RP_Steppe": "AridShrubland", "RP_Savanna": "AridShrubland", "Desert": "Desert", "ExtremeDesert": "Desert",
+                 "RP_ColdDesert": "Desert", "RP_Oasis": "Desert", "Tundra": "Tundra", "RP_Permafrost": "Tundra",
                  "IceSheet": "IceSheet", "SeaIce": "IceSheet", "TemperateSwamp": "TemperateSwamp", "TropicalSwamp": "TropicalSwamp",
                  "ColdBog": "ColdBog"}
 

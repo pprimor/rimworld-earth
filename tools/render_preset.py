@@ -21,7 +21,7 @@ for row in csv.reader(open(sorted((RW / "EarthDump").glob("tiles_*.csv"))[-1])):
     lon.append(float(row[1])); lat.append(float(row[2])); nb.append([int(x) for x in row[3].split()])
 lon, lat = np.array(lon), np.array(lat)
 m = (lon > bbox[0]) & (lon < bbox[1]) & (lat > bbox[2]) & (lat < bbox[3])
-col = {"Ocean": "#2b3a55", "TemperateForest": "#7a8a3a", "AridShrubland": "#c4996b", "Desert": "#e0c080", "BorealForest": "#3f6b4a", "Tundra": "#a9b8a8", "RRP_Steppes": "#c8bd62", "RRP_Prairie": "#a9a84a", "TemperateSwamp": "#4f7a6a", "ColdBog": "#6f8f86", "TropicalSwamp": "#2f6a5a", "RRP_Oasis": "#3fbf6f", "RRP_Permafrost": "#d8dde8", "DankPyon_DarkForest": "#1d2e22", "SeaIce": "#e8f0ff", "RRP_Savanna": "#d0b050", "TropicalRainforest": "#2a7a2a", "Lake": "#3d6fb0", "IceSheet": "#f4f8ff", "RRP_TemperateDesert": "#d8b890", "ExtremeDesert": "#f0d8a0"}
+col = {"Ocean": "#2b3a55", "TemperateForest": "#7a8a3a", "AridShrubland": "#c4996b", "Desert": "#e0c080", "BorealForest": "#3f6b4a", "Tundra": "#a9b8a8", "RP_Steppe": "#c8bd62", "RP_Prairie": "#a9a84a", "TemperateSwamp": "#4f7a6a", "ColdBog": "#6f8f86", "TropicalSwamp": "#2f6a5a", "RP_Oasis": "#3fbf6f", "RP_Permafrost": "#d8dde8", "DankPyon_DarkForest": "#1d2e22", "SeaIce": "#e8f0ff", "RP_Savanna": "#d0b050", "TropicalRainforest": "#2a7a2a", "Lake": "#3d6fb0", "IceSheet": "#f4f8ff", "RP_ColdDesert": "#d8b890", "ExtremeDesert": "#f0d8a0"}
 fig, ax = plt.subplots(figsize=(20, 15))
 ids = np.nonzero(m)[0]
 ax.set_xlim(bbox[0], bbox[1]); ax.set_ylim(bbox[2], bbox[3]); ax.set_aspect(1 / np.cos(np.radians((bbox[2] + bbox[3]) / 2)))
