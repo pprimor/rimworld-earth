@@ -88,6 +88,18 @@ def load_hubs(path, region):
     return [(x, y, name, -negpop, adm0, adm1) for _, negpop, x, y, name, adm0, adm1 in out]
 
 
+def spread_towns(hubs, places, nbrs):
+    """Base sites for the mod: the hub towns, then every other place (biggest first) whose tile is
+    neither taken nor next to a town already kept. Items are (tile, name, pop, land)."""
+    taken = set()
+    out = []
+    for t in list(hubs) + list(places):
+        if t[0] in taken: continue
+        out.append(t)
+        taken.add(t[0]); taken.update(nbrs[t[0]])
+    return out
+
+
 def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lonlat_to_xyz, cKDTree):
     """{(a, b): defName} for tile links a < b."""
     land_ids = np.asarray(land_ids)
@@ -209,5 +221,11 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
             edges[k] = max(edges.get(k, -1), grade)
     print(f"roads: {len(real)} real road links on the tiles, {len(hub_tiles)} hub towns, "
           f"{len(links)} hub links: {made} routed, {skipped} without a road")
-    towns = list(zip(hub_tiles, hub_names, hub_pop, hub_land))     # also where faction bases go (the mod)
+    # base sites for the mod: the hubs plus every other populated place, one per tile, never adjacent
+    places = []
+    for x, y, name, pop, adm0, adm1 in sorted(hubs, key=lambda h: -h[3]):
+        _, i = tree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
+        places.append((int(land_ids[i]), name, pop, land_of(adm0, adm1, x, y) or "-"))
+    towns = spread_towns(list(zip(hub_tiles, hub_names, hub_pop, hub_land)), places, nbrs)
+    print(f"roads: {len(towns)} towns for faction bases ({len(hub_tiles)} hubs + {len(towns) - len(hub_tiles)} smaller places)")
     return {k: ROAD_DEF[c] for k, c in edges.items()}, towns

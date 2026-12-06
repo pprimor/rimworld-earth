@@ -33,3 +33,13 @@ def test_hub_towns_carry_land():
     assert all(len(h) == 6 for h in hubs)
     lisbon = next(h for h in hubs if h[2] == "Lisbon")
     assert lisbon[4] == "PRT"
+
+
+def test_spread_towns_keeps_hubs_and_spaces_the_rest():
+    import roads
+    nbrs = {i: [j for j in (i - 1, i + 1) if 0 <= j < 10] for i in range(10)}   # a line of 10 tiles
+    hubs = [(0, "Hub", 5_000_000, "a")]
+    places = [(0, "SameTile", 900, "a"), (1, "NextToHub", 800, "a"), (2, "Two", 700, "a"),
+              (3, "NextToTwo", 600, "a"), (6, "Six", 500, "b")]
+    towns = roads.spread_towns(hubs, places, nbrs)
+    assert [t[1] for t in towns] == ["Hub", "Two", "Six"]
