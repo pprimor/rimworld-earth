@@ -162,8 +162,8 @@
    "angle": 0.0
   },
   {
-   "name": "Amazon Basin",
-   "def": "Island",
+   "name": "Amazon Rainforest",
+   "def": "TropicalRainforest",
    "lon": -61.77,
    "lat": -2.85,
    "size": 74.0,
@@ -268,10 +268,10 @@
   {
    "name": "Great Dividing Range",
    "def": "MountainRange",
-   "lon": 148.05,
-   "lat": -25.77,
+   "lon": 148.89,
+   "lat": -22.62,
    "size": 16.0,
-   "angle": 0.0
+   "angle": -47.1
   },
   {
    "name": "British Isles",
@@ -348,9 +348,9 @@
   {
    "name": "Kiribati",
    "def": "Archipelago",
-   "lon": -169.1,
-   "lat": -2.71,
-   "size": 46.0,
+   "lon": -171.43,
+   "lat": -2.83,
+   "size": 86.0,
    "angle": 0.0
   },
   {
@@ -566,7 +566,7 @@
    "def": "Island",
    "lon": 114.2,
    "lat": 0.87,
-   "size": 25.0,
+   "size": 35.0,
    "angle": 0.0
   },
   {
@@ -588,9 +588,9 @@
   {
    "name": "Anatolia",
    "def": "Island",
-   "lon": 35.34,
-   "lat": 39.07,
-   "size": 18.0,
+   "lon": 34.28,
+   "lat": 39.4,
+   "size": 28.0,
    "angle": 0.0
   },
   {
@@ -742,7 +742,7 @@
    "def": "Island",
    "lon": 109.84,
    "lat": -7.31,
-   "size": 6.0,
+   "size": 12.0,
    "angle": 0.0
   },
   {
@@ -823,7 +823,7 @@
    "lon": 101.5,
    "lat": -0.44,
    "size": 26.0,
-   "angle": -48.4
+   "angle": -58.0
   },
   {
    "name": "Hainan\nIsland",
@@ -834,10 +834,10 @@
    "angle": 0.0
   },
   {
-   "name": "Orkney Islands",
+   "name": "Orkney\nIslands",
    "def": "Archipelago",
-   "lon": -2.94,
-   "lat": 59.05,
+   "lon": -2.63,
+   "lat": 59.27,
    "size": 2.0,
    "angle": 0.0
   },
@@ -914,7 +914,7 @@
    "angle": 0.0
   },
   {
-   "name": "Kerguelen Islands",
+   "name": "Kerguelen\nIslands",
    "def": "Archipelago",
    "lon": 69.43,
    "lat": -49.23,
@@ -1050,10 +1050,10 @@
    "angle": -35.9
   },
   {
-   "name": "South Georgia",
+   "name": "South\nGeorgia",
    "def": "Island",
-   "lon": -36.68,
-   "lat": -54.37,
+   "lon": -36.87,
+   "lat": -54.22,
    "size": 1.0,
    "angle": 0.0
   },
@@ -1114,10 +1114,10 @@
    "angle": 0.0
   },
   {
-   "name": "Chatham Islands",
+   "name": "Chatham\nIslands",
    "def": "Archipelago",
-   "lon": -176.52,
-   "lat": -43.92,
+   "lon": -176.45,
+   "lat": -43.71,
    "size": 2.0,
    "angle": 0.0
   },
@@ -1136,14 +1136,6 @@
    "lat": 42.7,
    "size": 12.0,
    "angle": -40.5
-  },
-  {
-   "name": "Lesser Antilles",
-   "def": "Archipelago",
-   "lon": -61.39,
-   "lat": 15.92,
-   "size": 21.0,
-   "angle": -70.5
   },
   {
    "name": "Sonoran\nDesert",
@@ -1434,7 +1426,7 @@
    "angle": -4.0
   },
   {
-   "name": "Tasman Sea",
+   "name": "Tasman\nSea",
    "def": "Sea",
    "lon": 160.65,
    "lat": -39.5,
@@ -1550,7 +1542,7 @@
    "def": "Sea",
    "lon": 40.59,
    "lat": -17.75,
-   "size": 25.0,
+   "size": 22.0,
    "angle": 59.5
   },
   {
@@ -1572,8 +1564,8 @@
   {
    "name": "Arafura Sea",
    "def": "Sea",
-   "lon": 136.09,
-   "lat": -8.84,
+   "lon": 135.9,
+   "lat": -9.17,
    "size": 22.0,
    "angle": 0.0
   },
@@ -1596,8 +1588,8 @@
   {
    "name": "Timor Sea",
    "def": "Sea",
-   "lon": 128.0,
-   "lat": -10.99,
+   "lon": 127.43,
+   "lat": -10.85,
    "size": 21.0,
    "angle": 0.0
   },
@@ -1666,7 +1658,7 @@
    "angle": 0.0
   },
   {
-   "name": "Gulf of Carpentaria",
+   "name": "Gulf of\nCarpentaria",
    "def": "Bay",
    "lon": 139.01,
    "lat": -14.54,
@@ -1711,7 +1703,7 @@
    "lon": 2.19,
    "lat": 40.56,
    "size": 1.0,
-   "angle": 23.3
+   "angle": 25.3
   },
   {
    "name": "Flores Sea",
@@ -1974,14 +1966,14 @@
    "def": "Peninsula",
    "lon": 14.0,
    "lat": 42.0,
-   "size": 9.0,
-   "angle": 0.0
+   "size": 14.0,
+   "angle": -42.9
   },
   {
    "name": "Åland\nIslands",
    "def": "Island",
-   "lon": 19.93,
-   "lat": 60.24,
+   "lon": 20.1,
+   "lat": 60.35,
    "size": 1.0,
    "angle": 0.0
   },
@@ -1996,8 +1988,8 @@
   {
    "name": "Pontic Mountains",
    "def": "MountainRange",
-   "lon": 38.0,
-   "lat": 40.93,
+   "lon": 38.91,
+   "lat": 40.69,
    "size": 3.0,
    "angle": 0.0
   },
@@ -2022,7 +2014,7 @@
    "def": "MountainRange",
    "lon": -4.54,
    "lat": 34.85,
-   "size": 3.0,
+   "size": 8.0,
    "angle": 0.0
   },
   {
@@ -2156,17 +2148,17 @@
   {
    "name": "Fergana Valley",
    "def": "Island",
-   "lon": 71.62,
-   "lat": 40.65,
+   "lon": 71.26,
+   "lat": 40.8,
    "size": 6.0,
    "angle": 14.0
   },
   {
-   "name": "Taymyr Peninsula",
+   "name": "Taymyr\nPeninsula",
    "def": "Peninsula",
-   "lon": 105.8,
-   "lat": 75.3,
-   "size": 4.0,
+   "lon": 104.4,
+   "lat": 75.57,
+   "size": 14.0,
    "angle": 0.0
   },
   {
@@ -2188,8 +2180,8 @@
   {
    "name": "Lake Michigan",
    "def": "Lake",
-   "lon": -86.98,
-   "lat": 43.62,
+   "lon": -87.17,
+   "lat": 43.85,
    "size": 5.0,
    "angle": 81.0
   },
@@ -2228,10 +2220,10 @@
   {
    "name": "Lake Balkhash",
    "def": "Lake",
-   "lon": 75.54,
-   "lat": 46.26,
+   "lon": 75.49,
+   "lat": 46.52,
    "size": 4.0,
-   "angle": 15.3
+   "angle": 11.4
   },
   {
    "name": "Namib",
@@ -2326,15 +2318,15 @@
    "def": "Desert",
    "lon": 127.89,
    "lat": -28.25,
-   "size": 11.0,
+   "size": 21.0,
    "angle": 0.0
   },
   {
-   "name": "North Island",
+   "name": "North\nIsland",
    "def": "Island",
    "lon": 175.73,
    "lat": -38.57,
-   "size": 8.0,
+   "size": 18.0,
    "angle": 0.0
   },
   {
@@ -2416,14 +2408,6 @@
    "lat": 53.16,
    "size": 5.0,
    "angle": 0.0
-  },
-  {
-   "name": "Greater Antilles",
-   "def": "Archipelago",
-   "lon": -75.12,
-   "lat": 20.73,
-   "size": 38.0,
-   "angle": -13.8
   },
   {
    "name": "Lucayan Archipelago",
@@ -2554,7 +2538,7 @@
    "angle": -28.2
   },
   {
-   "name": "Taurus Mountains",
+   "name": "Taurus\nMountains",
    "def": "MountainRange",
    "lon": 33.19,
    "lat": 37.02,
@@ -2564,8 +2548,8 @@
   {
    "name": "Wallachian Plain",
    "def": "Island",
-   "lon": 26.25,
-   "lat": 44.5,
+   "lon": 25.82,
+   "lat": 44.22,
    "size": 8.0,
    "angle": 0.0
   },
@@ -2708,8 +2692,8 @@
   {
    "name": "Channel\nIslands",
    "def": "Archipelago",
-   "lon": -2.4,
-   "lat": 49.35,
+   "lon": -2.29,
+   "lat": 49.39,
    "size": 1.0,
    "angle": 0.0
   },
@@ -2727,6 +2711,238 @@
    "lon": 73.3,
    "lat": 3.5,
    "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Karakum Desert",
+   "def": "Desert",
+   "lon": 60.77,
+   "lat": 39.63,
+   "size": 14.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Bass Strait",
+   "def": "Sea",
+   "lon": 146.34,
+   "lat": -39.47,
+   "size": 3.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Jamaica",
+   "def": "Island",
+   "lon": -77.26,
+   "lat": 18.32,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Puerto\nRico",
+   "def": "Island",
+   "lon": -66.49,
+   "lat": 18.2,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Zanzibar",
+   "def": "Island",
+   "lon": 39.31,
+   "lat": -5.95,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Loess Plateau",
+   "def": "MountainRange",
+   "lon": 107.46,
+   "lat": 36.18,
+   "size": 15.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Inner Niger\nDelta",
+   "def": "TemperateSwamp",
+   "lon": -4.3,
+   "lat": 14.8,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Sierra Nevada",
+   "def": "MountainRange",
+   "lon": -119.7,
+   "lat": 37.85,
+   "size": 10.0,
+   "angle": -61.1
+  },
+  {
+   "name": "Mosquito Coast",
+   "def": "Island",
+   "lon": -83.8,
+   "lat": 13.16,
+   "size": 1.0,
+   "angle": 79.0
+  },
+  {
+   "name": "Everglades",
+   "def": "TemperateSwamp",
+   "lon": -80.7,
+   "lat": 26.0,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Kodiak\nIsland",
+   "def": "Island",
+   "lon": -153.55,
+   "lat": 57.66,
+   "size": 1.0,
+   "angle": 51.6
+  },
+  {
+   "name": "Niger\nDelta",
+   "def": "TemperateSwamp",
+   "lon": 6.28,
+   "lat": 5.24,
+   "size": 6.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Haida\nGwaii",
+   "def": "Archipelago",
+   "lon": -132.13,
+   "lat": 53.34,
+   "size": 2.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Ganges\nDelta",
+   "def": "TemperateSwamp",
+   "lon": 89.68,
+   "lat": 22.94,
+   "size": 8.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Issyk-Kul",
+   "def": "Lake",
+   "lon": 77.62,
+   "lat": 42.67,
+   "size": 1.0,
+   "angle": 10.2
+  },
+  {
+   "name": "Taihu",
+   "def": "Lake",
+   "lon": 119.96,
+   "lat": 31.28,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Dolomites",
+   "def": "MountainRange",
+   "lon": 12.16,
+   "lat": 46.61,
+   "size": 1.0,
+   "angle": 11.8
+  },
+  {
+   "name": "Death\nValley",
+   "def": "Desert",
+   "lon": -116.43,
+   "lat": 36.39,
+   "size": 4.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Mato Grosso\nPlateau",
+   "def": "MountainRange",
+   "lon": -56.46,
+   "lat": -14.03,
+   "size": 25.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Armenian\nHighlands",
+   "def": "MountainRange",
+   "lon": 44.18,
+   "lat": 40.25,
+   "size": 6.0,
+   "angle": -11.0
+  },
+  {
+   "name": "Hadhramaut",
+   "def": "MountainRange",
+   "lon": 49.13,
+   "lat": 15.39,
+   "size": 16.0,
+   "angle": 24.1
+  },
+  {
+   "name": "Blue Mountains",
+   "def": "MountainRange",
+   "lon": 150.25,
+   "lat": -33.37,
+   "size": 2.0,
+   "angle": 63.1
+  },
+  {
+   "name": "Madeira",
+   "def": "Island",
+   "lon": -16.99,
+   "lat": 32.77,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Auckland Islands",
+   "def": "Archipelago",
+   "lon": 166.09,
+   "lat": -50.88,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Prince Edward\nIslands",
+   "def": "Archipelago",
+   "lon": 37.85,
+   "lat": -46.77,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Crozet\nIslands",
+   "def": "Archipelago",
+   "lon": 51.79,
+   "lat": -46.33,
+   "size": 1.0,
+   "angle": 0.0
+  },
+  {
+   "name": "West Indies",
+   "def": "Archipelago",
+   "lon": -69.56,
+   "lat": 18.86,
+   "size": 80.0,
+   "angle": -16.1
+  },
+  {
+   "name": "Chagos\nArchipelago",
+   "def": "Archipelago",
+   "lon": 71.83,
+   "lat": -6.39,
+   "size": 5.0,
+   "angle": 0.0
+  },
+  {
+   "name": "Qinghai\nLake",
+   "def": "Lake",
+   "lon": 100.16,
+   "lat": 36.89,
+   "size": 1.0,
    "angle": 0.0
   }
  ]

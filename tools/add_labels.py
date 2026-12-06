@@ -56,14 +56,18 @@ def key(n):
 
 # a label name -> the Natural Earth names that make it up (spellings, or a group of its parts)
 ALIASES = {"Malacca Strait": ["Strait of Malacca"], "Gulf of St. Lawrence": ["Gulf of Saint Lawrence"],
-           "Kyzylkum Desert": ["Kyzyl Kum"], "Åland Islands": ["Åland"], "Lake Titicaca": ["Titicaca"],
+           "Kyzylkum Desert": ["Kyzyl Kum"], "Karakum Desert": ["Garagum Desert"], "Zanzibar": ["Zanzibar Island"], "Taihu": ["Tai Hu"], "Crozet Islands": ["Îles Crozet"], "Qinghai Lake": ["Qinghai Hu"], "Åland Islands": ["Åland"], "Lake Titicaca": ["Titicaca"],
            "Andaman and Nicobar Islands": ["Andaman Islands", "Nicobar Islands", "N. Andaman", "Middle Andaman",
                                            "S. Andaman", "South Andaman Island", "Little Andaman", "Great Nicobar", "Car Nicobar"]}
 # in neither Natural Earth nor Wikidata's list: (lon, lat, def, size)
 # Also wins over a wrong match: Natural Earth's Channel Islands are California's.
 PLACES = {"Celtic Sea": (-8.0, 50.0, "Sea", 18), "Maldives": (73.3, 3.5, "Archipelago", 8),
           "Channel Islands": (-2.4, 49.35, "Archipelago", 4),
+          "Inner Niger Delta": (-4.3, 14.8, "TemperateSwamp", 6),   # Wikidata has a point, no area
           "Iranian Plateau": (56.0, 32.5, "MountainRange", 60)}   # Wikidata's point is near Mashhad
+# names shared by several places: only shapes inside these bounds (lon0, lon1, lat0, lat1) count
+BOUNDS = {"Sierra Nevada": (-125, -114, 34, 42),    # California's, not Spain's
+          "Blue Mountains": (149, 151.5, -35, -32.5)}  # Australia's, not Jamaica's or Oregon's
 WD_DEF = {"range": "MountainRange", "desert": "Desert", "forest": "TemperateForest", "island": "Island",
           "archipelago": "Archipelago", "peninsula": "Peninsula", "plain": "Island", "plateau": "MountainRange",
           "valley": "Island", "delta": "TemperateSwamp", "wetland": "TemperateSwamp", "lake": "Lake", "sea": "Sea", "bay": "Bay"}
@@ -147,6 +151,9 @@ for fn, nk, ek, ck, qk in SOURCES:
         names = {key(p.get(nk) or ""), key(p.get(ek) or "")}
         for w in wanted:
             if key(w) in names or (names & {k for k, v in alias_of.items() if v == w}):
+                if w in BOUNDS:
+                    c, (x0, x1, y0, y1) = shape(g).representative_point(), BOUNDS[w]
+                    if not (x0 <= c.x <= x1 and y0 <= c.y <= y1): continue
                 e = found.setdefault(w, {"cls": str(p.get(ck) or "").lower(), "geoms": [], "views": 0})
                 e["geoms"].append(shape(g)); e["views"] = max(e["views"], ne_views.get(p.get(qk), 0))
 

@@ -1000,7 +1000,7 @@ CLOSED_LAKES = {"Aral": (60.0, 45.0), "Balkhash": (75.0, 46.5), "Issyk-Kul": (77
                 "Har-Us": (92.3, 48.0), "Tengiz": (69.0, 50.4), "Hamun-e-Jaz": (58.5, 27.5), "Namtso": (90.6, 30.7), "Siling": (89.0, 31.8)}
 
 
-# Tiles forced to sea (0) or land (1) after the automatic strait/pocket pass, which can open the
+# Tiles forced to sea (0), land (1) or lake (2) after the automatic strait/pocket pass, which can open the
 # right number of channels in the wrong place when both are under a tile wide. (name, lon, lat, kind)
 KIND_OVERRIDES = [
     # Gulf of Corinth opens west through Rio-Antirrio, not east across the isthmus
@@ -1015,6 +1015,26 @@ KIND_OVERRIDES = [
     # Channel Islands: Guernsey is under the island rule's share of a tile (Jersey, 22 km off
     # Cotentin, already shows as a point of the coast)
     ("Guernsey", -2.58, 49.46, 1),
+    # Jersey (22 km off Cotentin) touched the coast tile next to it; Cap de la Hague stuck out as
+    # a lone tile
+    ("Cotentin west coast, off Jersey", -1.59, 49.17, 0),
+    ("Cap de la Hague", -1.61, 49.64, 0),
+    # Orkney: the Pentland Firth is under a tile, so Hoy's tile touched Caithness. Make it sea and
+    # give the northern isles (Sanday) their tile instead
+    ("Hoy / South Ronaldsay", -3.16, 58.76, 0),
+    ("Sanday", -2.63, 59.27, 1),
+    # Lake Balkhash narrows to a few km at Saryshagan, and its east end too: under half a tile of
+    # water, so the lake came out in three pieces
+    # Florida Keys: a few hundred metres wide, so no tile of their own; Key West and the middle
+    # Keys (Marathon) as two islands off the tip of Florida
+    ("Key West", -81.71, 24.56, 1),
+    ("Marathon (middle Keys)", -81.20, 24.79, 1),
+    # Denmark: a lone tile in the Kattegat off Frederikshavn; Fyn joined Lolland (so Zealand)
+    # through Langeland's tile across the Langeland Belt
+    ("Kattegat off Frederikshavn", 10.80, 57.29, 0),
+    ("Langeland (Langeland Belt)", 10.66, 54.83, 0),
+    ("Lake Balkhash, Saryshagan strait", 76.31, 46.55, 2),
+    ("Lake Balkhash, east end", 78.39, 46.61, 2),
 ]
 
 
@@ -1885,7 +1905,7 @@ def main():
     ktree = cKDTree(lonlat_to_xyz(lon[reg_ids], lat[reg_ids]))
     for name, x, y, want in KIND_OVERRIDES:
         _, k = ktree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
-        if kind[k] != want: kind[k] = want; print(f"  {name}: tile at {lon[reg_ids[k]]:.2f},{lat[reg_ids[k]]:.2f} -> {('sea', 'land')[want]}")
+        if kind[k] != want: kind[k] = want; print(f"  {name}: tile at {lon[reg_ids[k]]:.2f},{lat[reg_ids[k]]:.2f} -> {('sea', 'land', 'lake')[want]}")
 
     # Koppen class per tile: the most common class among its land cells
     e_kg = koppen_at(elon, elat, REGION)
