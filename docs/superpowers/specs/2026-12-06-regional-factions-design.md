@@ -119,7 +119,7 @@ continental raiders only.
 ### Faction pool and the draw (user decision: variety between worlds)
 
 The table above is each region's **first candidate**. Every region has 2-3 candidates in total
-(about 65 in the pool); each new world draws **one per region**, seeded by the world seed (same
+(78 regional candidates plus 10 raider candidates in the pool); each new world draws **one per region**, seeded by the world seed (same
 seed, same factions). A setting turns the draw off, giving every region its first candidate.
 Region boundaries, base placement and people's names do not depend on the draw.
 
