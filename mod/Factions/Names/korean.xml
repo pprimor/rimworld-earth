@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Korean names, given name first as RimWorld shows them. Worn: Areum, Bitna, Hangyeol (native Korean names, unhyphenated). -->
+<people id="korean">
+  <male>Min-jun Seo-jun Do-yun Ye-jun Si-woo Ha-jun Ji-ho Joo-won Ji-hoon Hyun-woo Jun-seo Dong-hyun Sung-min Jae-won Young-ho Sang-woo Jin-woo Kyung-soo Tae-yang Min-ho Seung-hyun Jong-su Byung-chul Chul-soo Kwang-soo Myung-soo Sung-ho Yong-jun Woo-jin Hyun-jun Jae-hyun Jun-ho In-su Gun-woo Tae-hoon Eun-woo Hangyeol Do-hyun Yoon-ho Chan-woo Ho-seok</male>
+  <female>Seo-yeon Seo-yun Ji-woo Ha-eun Min-seo Ha-yoon Ji-yoo Chae-won Su-ah Ji-min Eun-ji Soo-jin Hye-jin Yeon-woo Da-eun Ye-eun Min-ji Yu-na Hae-won So-yeon Ji-hye Eun-young Mi-kyung Young-hee Sun-hee Jung-sook Myung-ja Ok-soon Mi-ra Narae Bora Seul-gi Haneul Areum Bitna Ga-eun Yoo-jin Hyo-jin Jae-eun Sae-rom Da-hye</female>
+  <last>Kim Lee Park Choi Jung Kang Cho Yoon Jang Lim Han Oh Seo Shin Kwon Hwang Ahn Song Jeon Hong Yoo Ko Moon Yang Son Bae Baek Heo Nam Shim Noh Ha Kwak Sung Cha Joo Woo Koo Min Ryu Na Jin Ji Uhm Chae Won Chun Bang Gong Hyun Ham Byun Yeom Yeo Choo Do So Seok Sun Seol Ma Gil</last>
+</people>

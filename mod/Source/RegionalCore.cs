@@ -74,6 +74,23 @@ namespace RealEarth.Core
         public Land LandById(string id) => Lands.FirstOrDefault(l => l.Id == id);
     }
 
+    /// One people's names (Factions/Names/<people>.xml): whitespace separated, "_" for a space inside a name.
+    public class NameList
+    {
+        public string Id { get; private set; }
+        public string[] Male { get; private set; }
+        public string[] Female { get; private set; }
+        public string[] Last { get; private set; }
+
+        public static NameList Parse(XmlDocument doc)
+        {
+            XmlElement root = doc.DocumentElement;
+            string[] Words(string tag) => (root.SelectSingleNode(tag)?.InnerText ?? "")
+                .Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(w => w.Replace('_', ' ')).ToArray();
+            return new NameList { Id = root.GetAttribute("id"), Male = Words("male"), Female = Words("female"), Last = Words("last") };
+        }
+    }
+
     public static class Regional
     {
         /// FNV-1a over UTF-8: the same seed text gives the same world on every machine and run.
@@ -184,6 +201,41 @@ namespace RealEarth.Core
                 q[donor]--; q[p] = 1;
             }
             return q;
+        }
+
+        /// The peoples of a power: each of its lands' peoples, weighted by the land's share of the
+        /// power's towns. Raiders have none.
+        public static Dictionary<string, double> PeopleMix(Slot slot, FactionPool pool, IReadOnlyDictionary<string, int> townsPerLand)
+        {
+            var mix = new Dictionary<string, double>();
+            if (slot.Lands.Length == 0) return mix;
+            double W(string land) => townsPerLand.TryGetValue(land, out int n) ? n : 0;
+            double total = slot.Lands.Sum(W);
+            foreach (string id in slot.Lands)
+            {
+                Land land = pool.LandById(id);
+                if (land == null) continue;
+                double share = total > 0 ? W(id) / total : 1.0 / slot.Lands.Length;
+                foreach (var kv in land.Peoples)
+                    mix[kv.Key] = (mix.TryGetValue(kv.Key, out double v) ? v : 0) + share * kv.Value;
+            }
+            double sum = mix.Values.Sum();
+            if (sum > 0) foreach (string k in mix.Keys.ToList()) mix[k] /= sum;
+            return mix;
+        }
+
+        /// A first and last name from one people, drawn by weight among the peoples that have a list.
+        public static (string first, string last)? PickName(IReadOnlyDictionary<string, double> mix, IReadOnlyDictionary<string, NameList> lists, bool female, Random rng)
+        {
+            var usable = mix.Where(kv => kv.Value > 0 && lists.TryGetValue(kv.Key, out var l)
+                && (female ? l.Female : l.Male).Length > 0 && l.Last.Length > 0).OrderBy(kv => kv.Key).ToList();
+            if (usable.Count == 0) return null;
+            double r = rng.NextDouble() * usable.Sum(kv => kv.Value);
+            var pick = usable[usable.Count - 1];
+            foreach (var kv in usable) { if (r < kv.Value) { pick = kv; break; } r -= kv.Value; }
+            NameList list = lists[pick.Key];
+            string[] firsts = female ? list.Female : list.Male;
+            return (firsts[rng.Next(firsts.Length)], list.Last[rng.Next(list.Last.Length)]);
         }
 
         /// A town line of RealEarthClimate.xml: "tile pop land name" (land "-" when unknown), or the

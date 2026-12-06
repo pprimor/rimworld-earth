@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese names, given name first as RimWorld shows them. Worn: Tatsu, Kiku, Ume (old short forms back in use). -->
+<people id="japanese">
+  <male>Haruto Sota Yuto Riku Hinata Kaito Ren Minato Yamato Takumi Daiki Shota Kenta Ryota Hiroshi Takeshi Kenji Kazuki Yuki Satoshi Makoto Naoki Shin Taro Jiro Saburo Ichiro Masato Tetsuya Koji Akira Isamu Osamu Tadashi Yoshio Hideo Kenzo Goro Shiro Hayato Kei Sora Tatsu</male>
+  <female>Himari Hina Yui Aoi Sakura Mei Yuna Rin Saki Mio Koharu Haruka Ayaka Misaki Nanami Yuka Emi Kaori Naomi Keiko Yoko Akiko Michiko Sachiko Tomoko Kumiko Noriko Chiyo Hana Kiku Fumi Momo Natsuki Kanon Shiori Asuka Midori Ume Tsubaki Chie Ai</female>
+  <last>Sato Suzuki Takahashi Tanaka Watanabe Ito Yamamoto Nakamura Kobayashi Kato Yoshida Yamada Sasaki Yamaguchi Matsumoto Inoue Kimura Hayashi Shimizu Yamazaki Mori Abe Ikeda Hashimoto Yamashita Ishikawa Nakajima Maeda Fujita Ogawa Goto Okada Hasegawa Murakami Kondo Ishii Saito Sakamoto Endo Aoki Fujii Nishimura Fukuda Ota Miura Fujiwara Okamoto Matsuda Nakagawa Nakano Harada Ono Tamura Takeuchi Kaneko Wada Nakayama Ishida Ueda Morita Hara Shibata Sakai Kudo Yokoyama</last>
+</people>

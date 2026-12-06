@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Castilian names (Spain outside Catalonia, with some Basque and Galician). Worn: Ximeno, Paco, Chelo, Ximénez, Gonçalez. -->
+<people id="castilian">
+  <male>Alejandro Daniel Pablo Hugo Álvaro Adrián David Javier Diego Mario Sergio Carlos Manuel Antonio José Francisco Juan Miguel Rafael Fernando Jorge Alberto Luis Andrés Rubén Iván Óscar Gonzalo Rodrigo Íñigo Martín Lucas Mateo Nicolás Santiago Tomás Ignacio Jaime Ramiro Sancho Pelayo Xabi Brais Iker Ximeno Paco</male>
+  <female>Lucía María Paula Laura Marta Sara Carmen Ana Isabel Pilar Elena Cristina Raquel Silvia Nuria Rocío Alba Irene Andrea Carla Claudia Sofía Julia Noelia Beatriz Inmaculada Dolores Consuelo Mercedes Ainhoa Uxía Leire Begoña Covadonga Almudena Macarena Esperanza Remedios Ximena Chelo Lola</female>
+  <last>García Fernández González Rodríguez López Martínez Sánchez Pérez Gómez Martín Jiménez Ruiz Hernández Díaz Moreno Muñoz Álvarez Romero Alonso Gutiérrez Navarro Torres Domínguez Vázquez Ramos Gil Ramírez Serrano Blanco Molina Morales Suárez Ortega Delgado Castro Ortiz Rubio Marín Sanz Núñez Iglesias Medina Garrido Cortés Castillo Santos Lozano Guerrero Cano Prieto Méndez Cruz Calvo Gallego Vidal León Herrera Márquez Peña Cabrera Etxeberria Otxoa Ximénez Gonçalez</last>
+</people>
