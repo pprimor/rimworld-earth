@@ -176,14 +176,14 @@
   <power lands="australia aotearoa" def="SettlerCivil" fallback="OutlanderCivil" name="Tasman Commonwealth"/>
 
   <!-- continental raiders -->
-  <raider continent="europe" def="Pirate" name="Baltic Corsairs"/>
-  <raider continent="europe" def="VFEP_Mercenaries" fallback="Pirate" name="Balkan Brigands"/>
-  <raider continent="asia" def="Pirate" name="Gobi Reavers"/>
-  <raider continent="asia" def="Pirate" name="Malacca Pirates"/>
-  <raider continent="africa" def="Pirate" name="Red Sea Pirates"/>
-  <raider continent="africa" def="SettlerSavage" fallback="Pirate" name="Kalahari Raiders"/>
-  <raider continent="americas" def="Pirate" name="Gulf Pirates"/>
-  <raider continent="americas" def="SettlerSavage" fallback="Pirate" name="Badlands Gangs"/>
-  <raider continent="oceania" def="Pirate" name="Coral Sea Raiders"/>
-  <raider continent="oceania" def="VFEP_Mercenaries" fallback="Pirate" name="Outback Marauders"/>
+  <raider continent="europe" home="baltic norden poland" def="Pirate" name="Baltic Corsairs"/>
+  <raider continent="europe" home="balkans danubia greece" def="VFEP_Mercenaries" fallback="Pirate" name="Balkan Brigands"/>
+  <raider continent="asia" home="mongolia inner_asia north_china" def="Pirate" name="Gobi Reavers"/>
+  <raider continent="asia" home="nusantara indochina philippines" def="Pirate" name="Malacca Pirates"/>
+  <raider continent="africa" home="nile_horn egypt arabia" def="Pirate" name="Red Sea Pirates"/>
+  <raider continent="africa" home="cape zambezi" def="SettlerSavage" fallback="Pirate" name="Kalahari Raiders"/>
+  <raider continent="americas" home="central_caribbean us_south mexico" def="Pirate" name="Gulf Pirates"/>
+  <raider continent="americas" home="us_plains us_west" def="SettlerSavage" fallback="Pirate" name="Badlands Gangs"/>
+  <raider continent="oceania" home="pacific australia" def="Pirate" name="Coral Sea Raiders"/>
+  <raider continent="oceania" home="australia" def="VFEP_Mercenaries" fallback="Pirate" name="Outback Marauders"/>
 </RealEarthFactions>

@@ -17,10 +17,14 @@ namespace RealEarth.Core
         public bool IsUnion => Lands.Length > 1;
     }
 
-    public record Raider(string Continent, string Def, string Fallback, string Name, string FallbackName);
+    /// Home: the lands its name belongs to, where its bases go first.
+    public record Raider(string Continent, string Def, string Fallback, string Name, string FallbackName, string[] Home);
 
     /// One faction a world will have: a power (its lands) or a continent's raiders (no lands).
-    public record Slot(string Def, string Name, string[] Lands, string Continent, bool UsedFallback);
+    public record Slot(string Def, string Name, string[] Lands, string Continent, bool UsedFallback, string[] Home = null)
+    {
+        public string[] Home { get; init; } = Home ?? new string[0];
+    }
 
     public record TownRecord(int Tile, float Pop, string Land, string Name);
 
@@ -54,7 +58,8 @@ namespace RealEarth.Core
                     Attr(e, "fallback"), Attr(e, "name"), Attr(e, "fallbackName") ?? Attr(e, "name")));
             var raiders = new List<Raider>();
             foreach (XmlElement e in root.SelectNodes("raider"))
-                raiders.Add(new Raider(Attr(e, "continent"), Attr(e, "def"), Attr(e, "fallback"), Attr(e, "name"), Attr(e, "fallbackName") ?? Attr(e, "name")));
+                raiders.Add(new Raider(Attr(e, "continent"), Attr(e, "def"), Attr(e, "fallback"), Attr(e, "name"), Attr(e, "fallbackName") ?? Attr(e, "name"),
+                    (Attr(e, "home") ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)));
             return new FactionPool
             {
                 Lands = lands, Powers = powers, Raiders = raiders,
@@ -112,7 +117,7 @@ namespace RealEarth.Core
             foreach (Land l in pool.Lands)
                 if (!vary || rng.NextDouble() < l.Survive) alive.Add(l.Id);
 
-            var chosen = new List<(string def, string fallback, string name, string fallbackName, string[] lands, string continent)>();
+            var chosen = new List<(string def, string fallback, string name, string fallbackName, string[] lands, string continent, string[] home)>();
             var held = new HashSet<string>();
             if (vary)
             {
@@ -123,7 +128,7 @@ namespace RealEarth.Core
                     if (!u.Lands.All(l => alive.Contains(l) && !held.Contains(l))) continue;
                     if (rng.NextDouble() >= pool.UnionChance) continue;
                     foreach (string l in u.Lands) held.Add(l);
-                    chosen.Add((u.Def, u.Fallback, u.Name, u.FallbackName, u.Lands, pool.LandById(u.Lands[0])?.Continent));
+                    chosen.Add((u.Def, u.Fallback, u.Name, u.FallbackName, u.Lands, pool.LandById(u.Lands[0])?.Continent, null));
                 }
             }
             foreach (Land l in pool.Lands)
@@ -132,13 +137,13 @@ namespace RealEarth.Core
                 Power local = pool.Powers.FirstOrDefault(p => !p.IsUnion && p.Lands[0] == l.Id);
                 if (local == null) continue;
                 held.Add(l.Id);
-                chosen.Add((local.Def, local.Fallback, local.Name, local.FallbackName, local.Lands, l.Continent));
+                chosen.Add((local.Def, local.Fallback, local.Name, local.FallbackName, local.Lands, l.Continent, null));
             }
             foreach (var group in pool.Raiders.GroupBy(r => r.Continent))
             {
                 var cands = group.ToList();
                 Raider r = vary ? cands[rng.Next(cands.Count)] : cands[0];
-                chosen.Add((r.Def, r.Fallback, r.Name, r.FallbackName, new string[0], r.Continent));
+                chosen.Add((r.Def, r.Fallback, r.Name, r.FallbackName, new string[0], r.Continent, r.Home));
             }
 
             var unique = new HashSet<string>();
@@ -149,9 +154,9 @@ namespace RealEarth.Core
                 if (usable || c.fallback == null)
                 {
                     if (oneOfAKind(c.def)) unique.Add(c.def);
-                    slots.Add(new Slot(c.def, c.name, c.lands, c.continent, false));
+                    slots.Add(new Slot(c.def, c.name, c.lands, c.continent, false, c.home));
                 }
-                else slots.Add(new Slot(c.fallback, c.fallbackName, c.lands, c.continent, true));
+                else slots.Add(new Slot(c.fallback, c.fallbackName, c.lands, c.continent, true, c.home));
             }
             return slots;
         }

@@ -95,11 +95,17 @@ namespace RealEarth
             bool regional = RegionalFactions.Pool != null;
             var landsOf = new Dictionary<Faction, HashSet<string>>();
             var continentOf = new Dictionary<Faction, string>();
+            var homeOf = new Dictionary<Faction, HashSet<string>>();
             foreach (Faction f in bases.Select(b => b.Faction).Distinct())
                 if (regional && RegionalFactions.TryGet(f, out string[] lands, out string continent, out _))
                 {
                     if (lands.Length > 0) landsOf[f] = new HashSet<string>(lands);
-                    else continentOf[f] = continent;
+                    else
+                    {
+                        continentOf[f] = continent;
+                        string[] home = RegionalFactions.HomeOf(f);
+                        if (home.Length > 0) homeOf[f] = new HashSet<string>(home);
+                    }
                 }
             if (landsOf.Count > 0) Rebalance(bases, landsOf, RegionalFactions.LandWeights(doc));
             string ContinentOfLand(string land) => land == null ? null : RegionalFactions.Pool?.LandById(land)?.Continent;
@@ -124,7 +130,10 @@ namespace RealEarth
                     Faction f = s.Faction;
                     landsOf.TryGetValue(f, out HashSet<string> myLands);
                     continentOf.TryGetValue(f, out string myContinent);
-                    bool Allowed(Town tw) => myLands != null ? tw.land != null && myLands.Contains(tw.land)
+                    homeOf.TryGetValue(f, out HashSet<string> myHome);
+                    // raiders keep to their home lands' towns, then settle next to them (as powers do)
+                    HashSet<string> keepTo = myLands ?? myHome;
+                    bool Allowed(Town tw) => keepTo != null ? tw.land != null && keepTo.Contains(tw.land)
                         : myContinent == null || ContinentOfLand(tw.land) == myContinent;
                     var options = new List<(Town town, float w)>();
                     foreach (Town tw in towns)
@@ -152,8 +161,8 @@ namespace RealEarth
                     {
                         // a power with no town left settles near one of its lands' towns, else anywhere
                         PlanetTile t = PlanetTile.Invalid;
-                        if (myLands != null)
-                            foreach (Town tw in allTowns.Where(x => x.land != null && myLands.Contains(x.land)).InRandomOrder())
+                        if (keepTo != null)
+                            foreach (Town tw in allTowns.Where(x => x.land != null && keepTo.Contains(x.land)).InRandomOrder())
                                 if (TileFinder.TryFindPassableTileWithTraversalDistance(new PlanetTile(tw.tile, surface), 1, 6, out t,
                                         x => TileFinder.IsValidTileForNewSettlement(x))) break;
                         if (!t.Valid)
@@ -165,7 +174,7 @@ namespace RealEarth
                         s.Tile = t;
                         elsewhere++;
                     }
-                    if (myLands != null) perPower[f] = (perPower.TryGetValue(f, out int n) ? n : 0) + 1;
+                    if (keepTo != null) perPower[f] = (perPower.TryGetValue(f, out int n) ? n : 0) + 1;
                     usedNames.Add(s.Name);
                     world.worldObjects.Add(s);
                 }

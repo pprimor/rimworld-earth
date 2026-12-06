@@ -113,10 +113,11 @@ namespace RealEarth
             if (name != null) p.Name = new NameTriple(name.Value.first, name.Value.first, name.Value.last);
         }
 
-        // "power|lands+...|people:w,..." or "raider|continent|"
+        // "power|lands+...|people:w,..." or "raider|continent||home+..."
         private static string Encode(Slot s, IReadOnlyDictionary<string, double> mix) =>
             (s.Lands.Length > 0 ? "power|" + string.Join("+", s.Lands) : "raider|" + s.Continent) + "|"
-            + string.Join(",", mix.Select(kv => kv.Key + ":" + kv.Value.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)));
+            + string.Join(",", mix.Select(kv => kv.Key + ":" + kv.Value.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)))
+            + (s.Home.Length > 0 ? "|" + string.Join("+", s.Home) : "");
 
         /// The faction's lands (empty for raiders and factions that are not regional) and people mix.
         public static bool TryGet(Faction f, out string[] lands, out string continent, out Dictionary<string, double> mix)
@@ -136,6 +137,15 @@ namespace RealEarth
                 if (p.Length == 2 && double.TryParse(p[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double w)) mix[p[0]] = w;
             }
             return true;
+        }
+
+        /// A raider's home lands, where its bases go first; empty for everyone else.
+        public static string[] HomeOf(Faction f)
+        {
+            var comp = WorldComponent_RealEarthClimate.Current;
+            if (f == null || comp == null || !comp.factionSlot.TryGetValue(f.loadID, out string code)) return new string[0];
+            string[] parts = code.Split('|');
+            return parts.Length > 3 ? parts[3].Split(new[] { '+' }, StringSplitOptions.RemoveEmptyEntries) : new string[0];
         }
 
         public static void NameNewPawn(Pawn pawn, Faction faction)

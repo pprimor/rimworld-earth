@@ -120,6 +120,27 @@ public class RegionalCoreTests
     }
 
     [Fact]
+    public void Draw_RaidersCarryHomeLands()
+    {
+        var p = Pool(@"<RealEarthFactions>
+            <land id='a' continent='africa' survive='1' peoples='x:1'/>
+            <raider continent='africa' home='nile_horn arabia' def='Pirate' name='Red Sea Pirates'/></RealEarthFactions>");
+        var r = Regional.Draw(p, "s", true, All, None).Single(s => s.Lands.Length == 0);
+        Assert.Equal(new[] { "nile_horn", "arabia" }, r.Home);
+    }
+
+    [Fact]
+    public void Shipped_EveryRaiderHasKnownHome()
+    {
+        var p = Shipped();
+        Assert.All(p.Raiders, r =>
+        {
+            Assert.NotEmpty(r.Home);
+            Assert.All(r.Home, h => Assert.NotNull(p.LandById(h)));
+        });
+    }
+
+    [Fact]
     public void Draw_ShippedPoolAverages25To35()
     {
         var p = Shipped();
