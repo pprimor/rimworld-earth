@@ -13,6 +13,8 @@ from collections import deque
 
 import numpy as np
 
+from lands import land_of
+
 # class: 3 motorway, 2 trunk, 1 road, 0 track / off-road. A highway is a dual carriageway: only
 # Natural Earth's `expressway` roads get class 3 (a "Major Highway" can be the two-lane Stuart Highway)
 NE_CLASS = {"Major Highway": 2, "Beltway": 2, "Bypass": 2, "Secondary Highway": 2,
@@ -75,15 +77,15 @@ def load_road_lines(path, region):
 
 
 def load_hubs(path, region):
-    """[(lon, lat, name, population)], most important first."""
+    """[(lon, lat, name, population, country ADM0_A3, province ADM1NAME)], most important first."""
     out = []
     for f in json.load(open(path))["features"]:
         p = f["properties"]
         x, y = p["LONGITUDE"], p["LATITUDE"]
         if not (region["lon"][0] <= x <= region["lon"][1] and region["lat"][0] <= y <= region["lat"][1]): continue
-        out.append((p["SCALERANK"], -(p.get("POP_MAX") or 0), x, y, p["NAME"]))
-    out.sort()
-    return [(x, y, name, -negpop) for _, negpop, x, y, name in out]
+        out.append((p["SCALERANK"], -(p.get("POP_MAX") or 0), x, y, p["NAME"], p.get("ADM0_A3") or "", p.get("ADM1NAME") or ""))
+    out.sort(key=lambda o: o[:5])
+    return [(x, y, name, -negpop, adm0, adm1) for _, negpop, x, y, name, adm0, adm1 in out]
 
 
 def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lonlat_to_xyz, cKDTree):
@@ -108,16 +110,16 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
     # 2) hub towns: biggest first, hub_spacing() tiles apart, snapped onto a real road if one is adjacent
     INF = 1 << 30
     dist = np.full(n, INF, np.int64)
-    hub_tiles, hub_names, hub_pop = [], [], []
+    hub_tiles, hub_names, hub_pop, hub_land = [], [], [], []
     reach = hub_spacing(0)
-    for x, y, name, pop in hubs:
+    for x, y, name, pop, adm0, adm1 in hubs:
         _, i = tree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
         t = int(land_ids[i])
         if not on_road[t]:
             near = [u for u in nbrs[t] if on_road[u]]
             if near: t = near[0]
         if dist[t] < hub_spacing(pop): continue
-        hub_tiles.append(t); hub_names.append(name); hub_pop.append(pop)
+        hub_tiles.append(t); hub_names.append(name); hub_pop.append(pop); hub_land.append(land_of(adm0, adm1, x, y) or "-")
         dist[t] = 0; q = deque([t])
         while q:
             a = q.popleft(); d = dist[a] + 1
@@ -139,7 +141,7 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
     per = {}
     for t in hub_tiles: per[comp[t]] = per.get(comp[t], 0) + 1
     added = 0
-    for x, y, name, pop in hubs:
+    for x, y, name, pop, adm0, adm1 in hubs:
         _, i = tree.query(lonlat_to_xyz(np.array([x]), np.array([y]))[0])
         t = int(land_ids[i])
         c = comp[t]
@@ -151,7 +153,7 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
             for u in nbrs[a]:
                 if u not in near: near.add(u); q.append((u, d + 1))
         if near & set(hub_tiles): continue
-        hub_tiles.append(t); hub_names.append(name); hub_pop.append(pop); per[c] = per.get(c, 0) + 1; added += 1
+        hub_tiles.append(t); hub_names.append(name); hub_pop.append(pop); hub_land.append(land_of(adm0, adm1, x, y) or "-"); per[c] = per.get(c, 0) + 1; added += 1
     print(f"roads: {added} extra hub towns on islands")
 
     # 3) links: relative neighbourhood graph of the hubs (a-b unless some c is closer to both)
@@ -207,5 +209,5 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
             edges[k] = max(edges.get(k, -1), grade)
     print(f"roads: {len(real)} real road links on the tiles, {len(hub_tiles)} hub towns, "
           f"{len(links)} hub links: {made} routed, {skipped} without a road")
-    towns = list(zip(hub_tiles, hub_names, hub_pop))     # also where faction bases go (the mod)
+    towns = list(zip(hub_tiles, hub_names, hub_pop, hub_land))     # also where faction bases go (the mod)
     return {k: ROAD_DEF[c] for k, c in edges.items()}, towns

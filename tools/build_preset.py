@@ -2136,7 +2136,7 @@ def main():
         f.write("\t<stoneNames>" + "".join(f"<li>{x}</li>" for x in STONES) + "</stoneNames>\n")
         f.write(f"\t<stonesDeflate>{deflate_b64(stones.tobytes())}</stonesDeflate>\n")
         # real towns (the road hubs): the mod moves the factions' bases onto them, biggest towns first
-        f.write("\t<towns>" + "".join(f"<li>{tt} {int(pop or 0)} {escape(name)}</li>" for tt, name, pop in towns) + "</towns>\n")
+        f.write("\t<towns>" + "".join(f"<li>{tt} {int(pop or 0)} {land} {escape(name)}</li>" for tt, name, pop, land in towns) + "</towns>\n")
         f.write("</realEarthClimate>\n")
 
     used = [b for b in sorted(CORE_BIOMES) if ("biome", b) in defs and (biome == bh(b)).any()]

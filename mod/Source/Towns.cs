@@ -50,7 +50,7 @@ namespace RealEarth
     /// the ancient roads lead somewhere).
     internal static class TownPlacement
     {
-        private struct Town { public int tile; public float weight; public string name; }
+        private struct Town { public int tile; public float weight; public string name; public string land; }
 
         public static void PlaceBases(World world, WorldPreset preset, XmlDocument doc)
         {
@@ -64,11 +64,10 @@ namespace RealEarth
             if (node != null)
                 foreach (XmlNode li in node.SelectNodes("li"))
                 {
-                    string[] parts = li.InnerText.Split(new[] { ' ' }, 3);
-                    if (parts.Length < 3 || !int.TryParse(parts[0], out int t) || t < 0 || t >= surface.TilesCount) continue;
-                    float.TryParse(parts[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float pop);
+                    var rec = RealEarth.Core.Regional.ParseTown(li.InnerText);
+                    if (rec == null || rec.Tile < 0 || rec.Tile >= surface.TilesCount) continue;
                     // big cities draw more bases, but small towns still get some (10 M people: x30 a 10 k town)
-                    towns.Add(new Town { tile = t, weight = Mathf.Sqrt(Mathf.Max(pop, 10000f)), name = parts[2] });
+                    towns.Add(new Town { tile = rec.Tile, weight = Mathf.Sqrt(Mathf.Max(rec.Pop, 10000f)), name = rec.Name, land = rec.Land });
                 }
 
             var bases = world.worldObjects.AllWorldObjects.OfType<Settlement>()

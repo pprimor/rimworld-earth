@@ -24,3 +24,12 @@ def test_every_populated_place_has_a_land():
     missing = {f["properties"]["ADM0_A3"] for f in feats
                if land_of(f["properties"]["ADM0_A3"], f["properties"].get("ADM1NAME") or "", f["properties"]["LONGITUDE"], f["properties"]["LATITUDE"]) is None}
     assert missing <= {"ATA"}, sorted(missing)
+
+
+def test_hub_towns_carry_land():
+    import roads
+    root = pathlib.Path(__file__).resolve().parents[2]
+    hubs = roads.load_hubs(root / "data/ne_10m_populated_places.geojson", {"lon": (-10, 5), "lat": (36, 44)})
+    assert all(len(h) == 6 for h in hubs)
+    lisbon = next(h for h in hubs if h[2] == "Lisbon")
+    assert lisbon[4] == "PRT"
