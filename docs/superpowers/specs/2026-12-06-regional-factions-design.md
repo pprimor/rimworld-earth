@@ -116,6 +116,56 @@ No regional faction is permanently hostile (user decision): TribeSavage is not u
 regions, so every region can be traded with or befriended. Permanent hostility belongs to the
 continental raiders only.
 
+### Faction pool and the draw (user decision: variety between worlds)
+
+The table above is each region's **first candidate**. Every region has 2-3 candidates in total
+(about 65 in the pool); each new world draws **one per region**, seeded by the world seed (same
+seed, same factions). A setting turns the draw off, giving every region its first candidate.
+Region boundaries, base placement and people's names do not depend on the draw.
+
+Each candidate has its own name, fallback name and type. One-of-a-kind types appear as a
+candidate in one region only, so a draw can never pick one twice. Draft alternatives (second and
+third candidates):
+
+| Region | Alternatives |
+|---|---|
+| Iberia | Castilian Crown (VFEM2_KingdomCivil / Castilian League, OutlanderCivil); Lusitanian Clans (TribeCivil) |
+| Italy and the Adriatic | Venetian Guilds (VFEM2_MerchantGuild / Venetian Towns, OutlanderCivil); Apennine Holds (SettlerRough / OutlanderRough) |
+| Greece, Anatolia, Cyprus | Anatolian Sultanate (VFEM2_KingdomCivil / Anatolian Pact, OutlanderCivil); Aegean Islanders (SettlerCivil / OutlanderCivil) |
+| Gaul | Free Cantons (SettlerCivil / OutlanderCivil); Ardennes Clans (TribeRough) |
+| British Isles | Highland Clans (VFEM2_ClanRough / TribeRough); Thames Concord (OutlanderCivil) |
+| Central Europe | Bohemian Crown (VFEM2_KingdomCivil / Bohemian Union, OutlanderCivil); Ruhr Scrappers (VFEP_Junkers / OutlanderRough) |
+| Scandinavia and the Baltic | Baltic Union (OutlanderCivil); Sami Herders (TribeCivil) |
+| Eastern Europe and European Russia | Muscovite Tsardom (VFEM2_KingdomCivil / Muscovite Union, OutlanderCivil); Cossack Hosts (TribeRough) |
+| Siberia and the Far East | Trans-Siberian Line (SettlerRough / OutlanderRough); Yakut Clans (TribeCivil) |
+| Central Asia and Mongolia | Silk Road Caravanserai (VFEM2_MerchantGuild / Silk Road Towns, OutlanderCivil); Khanate of the Steppe (VFEM2_ClanRough / TribeRough) |
+| Middle East and Arabia | Persian Satrapies (OutlanderCivil); Bedouin Tribes (TribeCivil) |
+| South Asia | Deccan Princely States (VFEM2_KingdomCivil / Deccan League, OutlanderCivil); Himalayan Clans (TribeRough) |
+| China | Yangtze Republic (SettlerCivil / OutlanderCivil); Pearl Delta Salvagers (VFEP_Junkers / OutlanderRough) |
+| Japan and Korea | Shogunate of the East (VFEM2_KingdomCivil / Eastern Shogunate, OutlanderCivil); Hanseong Compact (OutlanderCivil) |
+| Southeast Asia | Malacca Traders (VFEM2_MerchantGuild / Malacca Towns, OutlanderCivil); Mekong Settlements (SettlerCivil / OutlanderCivil) |
+| North Africa and Egypt | Maghreb Emirates (VFEM2_KingdomCivil / Maghreb Pact, OutlanderCivil); Berber Clans (TribeRough) |
+| Sahel and West Africa | Mali Revival (VFEM2_KingdomCivil / Mali Union, OutlanderCivil); Niger Delta Holds (SettlerRough / OutlanderRough) |
+| Central Africa | Kongo Kingdom (VFEM2_KingdomCivil / Kongo League, OutlanderCivil); Copperbelt Settlements (SettlerRough / OutlanderRough) |
+| East Africa and the Horn | Abyssinian Highlands (OutlanderCivil); Swahili Coast Traders (VFEM2_MerchantGuild / Swahili Towns, OutlanderCivil) |
+| Southern Africa | Zulu Nation (TribeCivil); Highveld Commandos (SettlerRough / OutlanderRough) |
+| Eastern North America | New England Commonwealth (SettlerCivil / OutlanderCivil); Appalachian Clans (TribeRough) |
+| Western North America | California Republic (OutlanderCivil); Plains Nations (TribeCivil) |
+| Mexico, Central America, Caribbean | Mexica Revival (TribeCivil); Caribbean Free Ports (OutlanderCivil) |
+| Andes and the Southern Cone | Gaucho Estancias (SettlerCivil / OutlanderCivil); Inca Restoration (VFEM2_KingdomCivil / Andean Union, OutlanderCivil) |
+| Brazil and the Amazon | Bandeirante Settlements (SettlerRough / OutlanderRough); Sao Paulo Sprawl (VFEP_Junkers / OutlanderRough) |
+| Oceania | Outback Settlers (SettlerRough / OutlanderRough); Maori and Pacific Iwi (TribeCivil) |
+
+Shared types (VFEM2_KingdomCivil, MerchantGuild, ClanRough, VFEP_Junkers) may be drawn by
+several regions in one world; only the VFEC republics are one-of-a-kind. The builder must check
+each VFE type actually tolerates several instances; if not, it is one-of-a-kind and its other
+candidates use the fallback type.
+
+The continental raiders draw too: each continent has 2 candidates (e.g. Europe: Baltic
+Corsairs / Balkan Brigands; Asia: Gobi Reavers / Malacca Pirates; Africa: Red Sea Pirates /
+Kalahari Raiders; Americas: Gulf Pirates / Badlands Gangs; Oceania: Coral Sea Raiders /
+Outback Marauders).
+
 Continental raiders (one each): Europe, Asia, Africa, Americas, Oceania; types from Pirate,
 SettlerSavage, VFEP_Mercenaries, with Pirate as the fallback. Names like "Baltic Corsairs",
 "Gobi Reavers".
@@ -169,6 +219,7 @@ Extends `TownPlacement.PlaceBases`:
 ### Settings
 
 - "Regional factions" toggle, default on. Off gives today's behaviour.
+- "Vary factions between worlds" toggle, default on. Off: every region takes its first candidate.
 - Existing "Name faction bases after real towns" stays, for non-regional factions.
 
 ## Left to the builder
