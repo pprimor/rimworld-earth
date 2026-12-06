@@ -1,0 +1,26 @@
+from lands import LANDS, land_of
+import json, pathlib
+
+def test_spot_checks():
+    assert land_of("PRT", "Lisboa", -9.1, 38.7) == "portugal"
+    assert land_of("ESP", "Cataluña", 2.17, 41.39) == "catalonia"
+    assert land_of("ESP", "Comunidad de Madrid", -3.7, 40.4) == "castile"
+    assert land_of("RUS", "", 37.6, 55.7) == "muscovy"
+    assert land_of("RUS", "", 104.3, 52.3) == "siberia_east"
+    assert land_of("USA", "", -74.0, 40.7) == "us_northeast"
+    assert land_of("USA", "", -149.9, 61.2) == "alaska"
+    assert land_of("CHN", "Xinjiang", 87.6, 43.8) == "inner_asia"
+    assert land_of("CHN", "Guangdong", 113.3, 23.1) == "south_china"
+    assert land_of("IND", "", 80.3, 13.1) == "deccan"
+    assert land_of("BRA", "", -60.0, -3.1) == "amazon"
+
+def test_ids_and_continents():
+    assert len(LANDS) == 67
+    assert {l["continent"] for l in LANDS} == {"europe", "asia", "africa", "americas", "oceania"}
+
+def test_every_populated_place_has_a_land():
+    root = pathlib.Path(__file__).resolve().parents[2]
+    feats = json.load(open(root / "data/ne_10m_populated_places.geojson"))["features"]
+    missing = {f["properties"]["ADM0_A3"] for f in feats
+               if land_of(f["properties"]["ADM0_A3"], f["properties"].get("ADM1NAME") or "", f["properties"]["LONGITUDE"], f["properties"]["LATITUDE"]) is None}
+    assert missing <= {"ATA"}, sorted(missing)
