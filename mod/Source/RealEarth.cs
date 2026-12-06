@@ -163,8 +163,8 @@ namespace RealEarth
                     stonesRaw = null; stoneNames = null;
                 }
             }
-            ApplyModBiomes(doc, surface, n);
             ModBiomeTiles = 0;
+            ApplyModBiomes(doc, surface, n);
             DeltaTiles = TileList(doc, "//deltaTiles", n);
             DryLakeTiles = TileList(doc, "//dryLakeTiles", n);
             Decode();
@@ -200,12 +200,9 @@ namespace RealEarth
             int total = 0;
             for (int i = 0; i < names.Count; i++) total += applied[i];
             ModBiomeTiles = total;
-            if (Prefs.DevMode)
-            {
-                var parts = new System.Collections.Generic.List<string>();
-                for (int i = 0; i < names.Count; i++) parts.Add(names[i] + (defs[i] == null ? " (not loaded)" : "=" + applied[i]));
-                Log.Message("[Real Earth] mod biomes: " + string.Join(", ", parts));
-            }
+            var parts = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < names.Count; i++) parts.Add(names[i] + (defs[i] == null ? " (not loaded)" : "=" + applied[i]));
+            Diag.Note("[Real Earth] mod biomes: " + string.Join(", ", parts));
         }
 
         /// Raw-deflate decode, refusing to expand past maxBytes (a crafted file could otherwise
