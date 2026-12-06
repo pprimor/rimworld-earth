@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iranian names (Persian, and Azeri, Lur and Gilaki families who use Persian names). Worn: Rostam, Esfandiar, Ardeshir, Tahmineh, Rudabeh, Pahlavan (Shahnameh names back in use). -->
+<people id="persian">
+  <male>Mohammad Ali Hossein Reza Mehdi Amir Abolfazl Amirhossein Hamid Saeed Majid Hassan Morteza Mostafa Javad Behzad Farhad Kourosh Dariush Arash Babak Kaveh Siavash Pouya Parsa Arman Aria Sina Navid Omid Hamed Masoud Mojtaba Ehsan Vahid Shahram Bahram Jamshid Kamran Payam Behnam Matin Taha Yasin Ilia Mahan Kian Afshin Rostam Esfandiar Ardeshir</male>
+  <female>Fatemeh Zahra Maryam Narges Sara Zeynab Masoumeh Somayeh Leila Mahsa Neda Shirin Parisa Nazanin Ladan Roya Mina Azadeh Elham Samira Nasrin Parvin Shahla Mahin Golnar Golnaz Setareh Yasaman Hasti Helia Rana Asal Nika Baran Mahtab Tara Parastoo Sepideh Bahareh Farzaneh Anahita Roshanak Tahmineh Rudabeh Manijeh Gordafarid</female>
+  <last>Mohammadi Hosseini Ahmadi Rezaei Moradi Karimi Jafari Rahimi Hashemi Mousavi Sadeghi Kazemi Ghasemi Ebrahimi Heidari Akbari Mohammadzadeh Hosseinzadeh Alizadeh Najafi Abbasi Rostami Salehi Shahbazi Zare Asadi Amini Bagheri Nazari Soltani Tehrani Shirazi Esfahani Tabrizi Rashidi Nouri Ghorbani Yazdani Kermani Rahmani Mirzaei Golestani Farahani Khalili Mahmoudi Sharifi Hamidi Azizi Daneshvar Behzadi Parsa Pourmohammadi Taheri Shams Bahrami Farhadi Kiani Ansari Sadri Javadi Mansouri Kamali Habibi Zamani Mehrabi Fallahi Safavi Jahangiri Khorasani Jalali Saberi Pahlavan Ardalan</last>
+</people>

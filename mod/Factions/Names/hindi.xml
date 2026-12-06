@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hindi-belt names (north India: Hindu majority, Muslim minority). Worn: Ramu, Bhola, Ghisa, Phoolmati, Kalavati, Pande, Tewari, Misra (older spellings and rural forms). -->
+<people id="hindi">
+  <male>Aarav Vivaan Aditya Arjun Sai Reyansh Krishna Ishaan Shaurya Atharv Rahul Rohit Amit Sumit Vikas Sanjay Rajesh Suresh Ramesh Mahesh Dinesh Anil Sunil Manoj Vijay Ajay Deepak Pankaj Rakesh Mukesh Ravi Ankit Abhishek Saurabh Gaurav Vikram Nikhil Harsh Kunal Aman Ayush Mohit Shubham Pradeep Ashok Shyam Mohammed Imran Salman Faizan Arif Ramu Bhola Ghisa</male>
+  <female>Aadhya Ananya Diya Saanvi Pari Anika Myra Aarohi Riya Priya Pooja Neha Anjali Kavita Sunita Anita Rekha Geeta Seema Suman Rani Sita Lakshmi Savitri Kamla Shanti Meena Usha Asha Nisha Preeti Shweta Sonam Kajal Khushi Shreya Divya Swati Ritu Jyoti Payal Tanvi Isha Nandini Radha Ayesha Fatima Nazia Shabnam Phoolmati Kalavati</female>
+  <last>Sharma Verma Gupta Singh Kumar Yadav Mishra Pandey Tiwari Shukla Dubey Tripathi Srivastava Saxena Agarwal Jain Chauhan Rathore Rajput Thakur Chaudhary Kushwaha Maurya Prajapati Joshi Bhatt Rawat Negi Bisht Malhotra Kapoor Khanna Chopra Arora Mehra Sethi Bansal Goel Mittal Garg Singhal Rastogi Awasthi Bajpai Dwivedi Chaturvedi Upadhyay Ojha Pathak Sinha Prasad Jha Mahto Paswan Ram Kashyap Nishad Pal Sahu Soni Vishwakarma Khan Ansari Qureshi Siddiqui Ahmad Rizvi Shaikh Bhardwaj Gautam Tomar Sengar Gaur Pande Tewari Misra</last>
+</people>

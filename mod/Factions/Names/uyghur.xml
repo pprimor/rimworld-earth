@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uyghur names in Uyghur Latin spelling (Xinjiang, Central Asian diaspora); last holds the father's given name, used as a surname in daily life. Worn: Satuq, Bughra, Arslan, Nazugum, Hörnisa, Hanzohre. -->
+<people id="uyghur">
+  <male>Abdurehim Abliz Ablet Ablikim Abdukerim Abdulla Abduweli Adil Alim Ayup Bilal Dawut Dilshat Ekber Ehmet Ekrem Eli Elijan Erkin Ghopur Halmurat Hesen Hoshur Ibrahim Ilham Ilyas Imin Kamil Mehmut Memet Mijit Muhemmed Mutellip Nijat Nurmemet Obul Ömer Osman Perhat Polat Qasim Qurban Rehim Rozi Sabir Shöhret Tahir Tohti Tursun Waris Yaqup Yasin Yüsüp Zunun Satuq Bughra Arslan</male>
+  <female>Gulnar Gulnisa Aynur Dilnur Mihray Rahile Patigül Ayshemgül Zulpiye Mahire Nurgül Rabiye Gulmira Dilber Mehriban Rizwangul Sajide Shahide Tajigül Zeynep Zöhre Aygül Gulbahar Meryem Arzugül Nigare Parida Muqeddes Mukerrem Pazilet Rozigül Tursungül Ayjamal Nurbiye Kamile Gulzar Amine Ayshe Halide Ezize Sebiye Peride Gulshen Dilraba Nadire Mahinur Nazugum Hörnisa Hanzohre</female>
+  <last>Tohti Dawut Memet Ehmet Hesen Abdulla Tursun Rozi Qurban Yasin Ekber Osman Niyaz Imin Hoshur Mijit Ablikim Abliz Abdukerim Abdurehim Ghopur Hamut Ismayil Jappar Kerim Mamut Nurmemet Obul Qadir Rahman Sawut Tahir Tuniyaz Turdi Ubul Waris Yaqup Yunus Zunun Abdushükür Ababekri Eysa Musa Sidiq Salam Seyit Rishit Mehmut Hamdun Nasir Muhter Erkin Ilham Alim Sabir Qasim Dilshat Perhat Shöhret Bekri Hüseyin Abbas Eli Ayup Kamil Adil Polat Rehim Mutellip Bughra</last>
+</people>

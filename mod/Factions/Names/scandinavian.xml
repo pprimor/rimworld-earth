@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scandinavian names (Denmark, Norway, Sweden, Iceland, Faroes). Worn: Halvdan, Ulf, Gorm, Ragnhild, Gunhild, Ylva, Ulfsson, Halvardsson. -->
+<people id="scandinavian">
+  <male>Oskar William Lucas Liam Noah Elias Hugo Emil Oliver Alfred Erik Anders Lars Nils Johan Magnus Henrik Mikkel Rasmus Kasper Jonas Mathias Sander Jakob Isak Axel Viktor Gustav Fredrik Ole Per Bjørn Sven Leif Gunnar Arne Knut Torbjørn Håkon Sigurd Einar Ragnar Jón Kristján Arvid Filip Halvdan Ulf Gorm Torstein</male>
+  <female>Emma Ella Alma Olivia Astrid Freja Ida Nora Ingrid Sofie Maja Saga Wilma Ebba Elsa Agnes Klara Signe Liv Sigrid Karin Kristin Anna Ingeborg Linnea Malin Hanna Frida Johanne Mette Hanne Lene Birgitta Margit Solveig Tove Siri Thea Selma Vilde Guðrún Helga Katla Ragnhild Gunhild Ylva Åsa Torunn</female>
+  <last>Hansen Johansen Olsen Larsen Andersen Pedersen Nilsen Kristiansen Jensen Karlsen Johnsen Pettersen Eriksen Berg Haugen Hagen Johannessen Andreassen Jacobsen Dahl Jørgensen Halvorsen Henriksen Lund Sørensen Nielsen Rasmussen Christensen Poulsen Madsen Thomsen Møller Mortensen Knudsen Johansson Andersson Karlsson Nilsson Eriksson Larsson Olsson Persson Svensson Gustafsson Pettersson Jonsson Lindberg Lindqvist Lindström Bergström Lundgren Sandberg Holm Nyström Ekström Sjöberg Lindgren Bakken Strand Moen Solberg Lie Vik Jónsson Sigurðsson Magnússon Bjørnstad Holmgren Ulfsson Halvardsson Ragnarsson</last>
+</people>

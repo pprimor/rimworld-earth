@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese names with diacritics, given name first as RimWorld shows them (middle name dropped). Worn: Tý, Sửu, Tèo, Cu, Cúc, Lài, Mận, Gấm (old village names back in use). -->
+<people id="vietnamese">
+  <male>Minh Anh Huy Khang Bảo Phúc Nam Long Hoàng Đức Hùng Dũng Tuấn Quân Quang Thắng Trung Tùng Sơn Hải Hiếu Hưng Khoa Khôi Kiên Lâm Lộc Lợi Nghĩa Nhân Phong Phú Quốc Tài Tâm Thành Thiện Thịnh Toàn Trí Tú Vinh Việt Vũ Cường Bình Duy Đạt Hào Tín Thông Tý Sửu Tèo Cu</male>
+  <female>Linh Lan Hương Hoa Mai Ngọc Trang Thảo Vy Nhi Ngân Hà Hằng Hạnh Hiền Huyền Loan Ly Mỹ Nga Nhung Oanh Phương Quyên Quỳnh Thanh Thu Thủy Thúy Trâm Tuyết Uyên Vân Xuân Yến An Châu Diệp Giang Khánh Kim My Nguyệt Như Tiên Trinh Diễm Cúc Lài Mận Gấm</female>
+  <last>Nguyễn Trần Lê Phạm Hoàng Huỳnh Phan Vũ Võ Đặng Bùi Đỗ Hồ Ngô Dương Lý Đào Đoàn Vương Trịnh Trương Lâm Phùng Mai Tô Tạ Hà Cao Chu Đinh Lương Lưu Quách Thái Tăng Triệu Kiều Khúc Mạc Lục Nghiêm Thân Âu Bạch Bế Bành Cù Diệp Doãn Đàm Đồng Giang Hàn Hứa Kha Khổng Lạc Lại La Lã Liêu Mã Ninh Nông Ông Phí Phó Quan Sầm Tiêu Tôn Từ Ung Văn Viên Vi Thạch Trình Đới</last>
+</people>

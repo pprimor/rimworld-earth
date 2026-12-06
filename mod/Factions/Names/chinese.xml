@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mandarin Chinese names in Pinyin, given name first as RimWorld shows them. Worn: Tiezhu, Dazhuang, Shuanzhu, Cuihua, Guizhi, Ermei, Zhuge, Shangguan (old rural names and rare compound surnames back in use). -->
+<people id="chinese">
+  <male>Wei Hao Jie Lei Tao Jun Ming Qiang Bo Peng Chao Yang Xin Haoran Yuxuan Zixuan Yichen Junjie Zhiwei Jianguo Jianjun Guoqiang Weidong Hongwei Xiaoming Zhiqiang Jianhua Yong Gang Bin Fei Kai Rui Mingyuan Tianyu Haoyu Yifan Zhenyu Junhao Siyuan Jiahao Zihao Yuhang Wenbo Xiaolong Dawei Jinlong Liang Tiezhu Dazhuang Shuanzhu</male>
+  <female>Fang Min Jing Li Yan Na Hong Xia Juan Ying Lan Mei Ting Xue Hui Yun Qian Xiaohong Lili Yingying Jingjing Xinyi Zihan Yutong Yiran Ruoxi Yuxin Shiyu Xinyu Siqi Mengyao Jiayi Yunxi Xiaoyan Guilan Xiuying Yumei Shufen Lihua Haiyan Xiaomei Yuqi Huimin Wanting Mengqi Shuang Cuihua Guizhi Ermei</female>
+  <last>Wang Li Zhang Liu Chen Yang Huang Zhao Wu Zhou Xu Sun Ma Zhu Hu Guo He Gao Lin Luo Zheng Liang Xie Song Tang Han Feng Deng Cao Peng Zeng Xiao Tian Dong Yuan Pan Yu Jiang Cai Du Ye Cheng Wei Su Lü Ding Ren Shen Yao Lu Cui Zhong Tan Fan Jin Shi Liao Jia Xia Fu Fang Bai Zou Meng Xiong Qin Qiu Hou Xue Yan Duan Lei Long Shao Wan Qian Kong Mao Ouyang Situ Zhuge Shangguan</last>
+</people>

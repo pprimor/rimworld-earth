@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Afghan and Pakistani names (Pashto, Urdu, Punjabi, Sindhi, Baloch, Dari). Many Afghans use one name, so last holds the tribe, clan or family name usually said after it. Worn: Malang, Badshah, Sher, Spogmai, Bibi, Lodhi (older forms back in use). -->
+<people id="pashto_urdu">
+  <male>Muhammad Ahmad Ali Hassan Hussain Imran Bilal Usman Hamza Abdullah Zain Ayaan Rayyan Faisal Kamran Asif Tariq Naveed Shahid Waqas Saad Fahad Haris Junaid Umar Zubair Ibrahim Yasir Arif Shoaib Gul Wali Zalmai Ajmal Mirwais Nasir Rahmatullah Hekmatullah Naqibullah Habibullah Samiullah Shafiq Rashid Aziz Sardar Dost Sher Malang Badshah</male>
+  <female>Fatima Ayesha Zainab Maryam Hira Sana Amna Mahnoor Iqra Zara Khadija Noor Rabia Saima Nazia Shazia Bushra Farah Mehwish Anum Aqsa Hina Sadia Uzma Rukhsana Nasreen Parveen Shabana Farzana Malalai Zarghuna Palwasha Laila Mursal Freshta Shabnam Roya Gulalai Spogmai Nargis Gulnaz Zarmina Sabira Bibi Shireen Marjan</female>
+  <last>Khan Ahmadzai Yusufzai Durrani Popalzai Mohmand Afridi Shinwari Wardak Stanekzai Karzai Hotak Ghilzai Malik Qureshi Butt Chaudhry Awan Raja Rana Shah Hussain Iqbal Siddiqui Sheikh Mirza Baig Abbasi Jatoi Bhutto Mengal Bugti Marri Baloch Memon Rajput Gill Cheema Bajwa Warraich Niazi Khattak Bangash Orakzai Achakzai Kakar Safi Sultani Rahimi Noori Hashimi Sadat Habibi Amiri Popal Jalali Azizi Tareen Lodhi Gandapur Marwat Swati Mughal Ansari Javed Akhtar Aslam Zaman Haqqani Safarzai Jadoon</last>
+</people>

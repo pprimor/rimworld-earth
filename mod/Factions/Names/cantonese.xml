@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cantonese names (Hong Kong, Macau, Guangdong) in common Hong Kong spellings, given name first, with a few of the English names many Hongkongers use. Worn: Ah-keung, Ah-fook, Ah-mui, Ah-ying, Vong, Chao, Ieong (old "Ah" calling names and Macau spellings). -->
+<people id="cantonese">
+  <male>Chi-keung Ka-ho Ka-lok Wai-man Tsz-hin Chun-kit Ho-yin Kin-wai Siu-ming Tai-man Wing-kin Chi-wai Man-kit Ka-chun Pak-hei Tsz-chun Yat-long Chun-hei Long-hin Hok-lam Kwok-wing Kwok-keung Wai-kit Chi-hung Kam-wing Yiu-wah Wing-hong Ka-fai Ho-lam Chun-wai Shing-yan Hon-ming Siu-lung Tak-ming Man-hon Chung-yan Ho-man Ka-wing Kin-hang Ming Kelvin Ivan Jacky Eason Alvin Kenny Ah-keung Ah-fook Ah-sing</male>
+  <female>Ka-yan Wing-yan Hoi-ying Mei-ling Siu-man Wai-ling Suet-ying Pui-yee Ka-wai Yuen-ting Hiu-tung Tsz-ching Hoi-yan Sum-yi Lok-yi Wing-sze Ching-man Man-yee Yan-ling Mei-kuen Lai-wah Yuk-ling Kit-ying Shuk-fan Sau-ling Wai-yee Pui-shan Ka-man Sze-wing Hiu-lam Tsz-yan Lok-man Yee-ting Hoi-lam Wing-lam Ka-yee Oi-lin Fung-yee Michelle Cherry Fiona Winnie Joyce Karen Ah-mui Ah-ying Ah-hing</female>
+  <last>Chan Wong Lee Cheung Lau Ho Lam Leung Ng Chow Tsang Yip Kwok Tang Mak Lai Cheng Fung Lo So Lui Tse Yeung Kwan Choi Tam Chung Chu Poon Hui Kong Siu Yu Fong Au Ma Tsui Kwong Tong Shum Mok Chiu Chau Wan Man Ko Chik Pang Hung Kam Yuen Sit Kan Tai Wu Ling Koo Sze Kot To Tin Lok Szeto Au-Yeung Mui Cheuk Fok Chui Kei Lung Vong Chao Ieong</last>
+</people>

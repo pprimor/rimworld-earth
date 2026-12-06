@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Romanian and Moldovan names. Worn: Toader, Ghiță, Ilie, Floarea, Safta, Smaranda (old village names back in use). -->
+<people id="romanian">
+  <male>Andrei Alexandru Ion Mihai Gheorghe Vasile Constantin Ioan Nicolae Ștefan Dumitru Florin Marian Cristian Daniel Adrian Gabriel Bogdan Ionuț Răzvan Radu Cătălin Sorin Mircea Vlad Lucian Ovidiu Cosmin Marius Petru Dan Silviu Tudor David Luca Matei Rareș Darius Sebastian Eduard Iulian Valentin Costel Viorel Liviu Emil Ilie Toader Ghiță</male>
+  <female>Maria Elena Ioana Ana Andreea Mihaela Cristina Gabriela Alexandra Daniela Alina Simona Ramona Mădălina Roxana Georgiana Florentina Nicoleta Larisa Diana Bianca Irina Raluca Oana Iuliana Camelia Carmen Viorica Mariana Rodica Doina Lucia Ecaterina Sofia Eva Antonia Daria Natalia Ileana Anca Corina Denisa Teodora Floarea Safta Smaranda Domnica</female>
+  <last>Popa Popescu Pop Radu Ionescu Dumitru Stoica Stan Gheorghe Matei Ciobanu Constantin Rusu Mihai Mocanu Marin Lazăr Munteanu Florea Dinu Tudor Toma Ene Ilie Moldovan Diaconu Ungureanu Lupu Neagu Cristea Dobre Barbu Nistor Vasile Georgescu Dragomir Sârbu Zamfir Preda Oprea Ion Andrei Cojocaru Bălan Petrescu Iordache Stanciu Manole Roman Șerban Avram Croitoru Bogdan Coman Voicu Enache Grigore Nedelcu Stancu Pavel Bejan Dima Ursu Ceban Rotari Țurcanu Sandu Lungu Vlad Moraru Botnaru Mihăilescu Toader Neculai</last>
+</people>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hungarian names (Hungary and Hungarian minorities nearby), given name first as RimWorld shows them. Worn: Álmos, Árpád, Bendegúz, Huba, Emese, Enikő, Kováts, Thóth (older spellings). -->
+<people id="hungarian">
+  <male>Bence Máté Levente Dominik Olivér Noel Marcell Ádám Dániel Balázs Péter László István József János Zoltán Sándor Ferenc Gábor Attila Tamás Zsolt Csaba Tibor Lajos Imre György András Mihály Miklós Gergely Krisztián Norbert Róbert Richárd Viktor Botond Zalán Barnabás Áron Benedek Kristóf Milán Dávid Márk Hunor Csongor Bálint Kornél Szabolcs Géza Béla Endre Álmos Árpád Bendegúz Huba</male>
+  <female>Hanna Anna Zoé Léna Luca Emma Boglárka Lili Mira Zsófia Jázmin Nóra Lara Hanga Réka Eszter Katalin Erzsébet Mária Ilona Éva Zsuzsanna Margit Judit Ágnes Erika Andrea Krisztina Mónika Edit Gabriella Ildikó Szilvia Tímea Anita Viktória Dóra Petra Fanni Kitti Orsolya Rita Csilla Piroska Klára Vivien Bianka Emese Enikő Csenge</female>
+  <last>Nagy Kovács Tóth Szabó Horváth Varga Kiss Molnár Németh Farkas Balogh Papp Takács Juhász Lakatos Mészáros Oláh Simon Rácz Fekete Szilágyi Török Fehér Balázs Gál Kis Szűcs Kocsis Orsós Pintér Fodor Szalai Sipos Magyar Lukács Gulyás Biró Király Katona László Jakab Bogdán Sándor Boros Fazekas Kelemen Antal Orosz Somogyi Fülöp Veres Budai Vincze Hegedűs Deák Bálint Illés Pál Vass Szőke Fábián Vörös Lengyel Bodnár Jónás Hajdu Halász Máté Székely Gáspár Kozma Pásztor Bakos Dudás Major Virág Orbán Bartha Vadász Kováts Thóth</last>
+</people>

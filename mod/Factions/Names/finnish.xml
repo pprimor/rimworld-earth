@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Finnish names (Finland, with some Finland-Swedish surnames). Worn: Ahti, Kauko, Untamo, Lempi, Impi, Kyllikki (old Finnic names back in use). -->
+<people id="finnish">
+  <male>Juhani Johannes Olavi Antero Tapani Kalevi Mikael Matti Timo Mikko Jari Juha Kari Pekka Jukka Antti Markku Heikki Ville Janne Petri Teemu Tuomas Lauri Eino Väinö Onni Leo Elias Oliver Eetu Aleksi Niko Joonas Juho Veeti Aatu Toivo Otto Leevi Paavo Ilmari Akseli Eemeli Arttu Sami Hannu Risto Seppo Pentti Ahti Kauko Untamo</male>
+  <female>Aino Helmi Sofia Olivia Ella Eevi Emma Venla Isla Lilja Aada Pihla Linnea Maria Helena Johanna Anneli Kaarina Marjatta Hannele Liisa Tuula Päivi Sari Anne Merja Minna Tiina Riitta Pirjo Satu Leena Kirsi Laura Jenni Hanna Anna Elina Saara Iida Ronja Kerttu Siiri Hilja Martta Tyyne Lempi Impi Kyllikki</female>
+  <last>Korhonen Virtanen Mäkinen Nieminen Mäkelä Hämäläinen Laine Heikkinen Koskinen Järvinen Lehtonen Lehtinen Saarinen Salminen Heinonen Niemi Heikkilä Kinnunen Salonen Turunen Salo Laitinen Tuominen Rantanen Karjalainen Jokinen Mattila Savolainen Lahtinen Ahonen Hiltunen Leinonen Miettinen Kallio Pitkänen Aaltonen Hirvonen Laaksonen Väisänen Manninen Kettunen Anttila Mustonen Kärkkäinen Toivonen Seppälä Räsänen Hakala Peltonen Ojala Vainio Rissanen Oksanen Koivisto Huttunen Lappalainen Pesonen Hyvönen Koponen Nurmi Leppänen Vuorinen Partanen Kauppinen Halonen Jääskeläinen Ikonen Lindholm Lindqvist Nyberg Holmström Eriksson Ukkonen Tapiola</last>
+</people>

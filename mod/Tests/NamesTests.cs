@@ -60,6 +60,19 @@ public class NamesTests
     }
 
     [Fact]
+    public void PickName_FemaleSurnameForm()
+    {
+        var lists = new Dictionary<string, NameList> { ["r"] = List("<people id='r'><male>Ivan</male><female>Olga</female><last>Petrov Sokolov</last><lastFemale>Petrova Sokolova</lastFemale></people>") };
+        var mix = new Dictionary<string, double> { ["r"] = 1 };
+        var rng = new Random(3);
+        for (int i = 0; i < 50; i++)
+        {
+            Assert.Contains(Regional.PickName(mix, lists, true, rng).Value.last, new[] { "Petrova", "Sokolova" });
+            Assert.Contains(Regional.PickName(mix, lists, false, rng).Value.last, new[] { "Petrov", "Sokolov" });
+        }
+    }
+
+    [Fact]
     public void PickName_NullWithoutLists()
     {
         Assert.Null(Regional.PickName(new Dictionary<string, double> { ["z"] = 1 }, new Dictionary<string, NameList>(), true, new Random(1)));
@@ -79,14 +92,37 @@ public class NamesTests
     }
 
     [Fact]
+    public void Names_AllPeoplesShipped()
+    {
+        var d = new XmlDocument();
+        d.Load(Path.Combine(NamesDir, "../Factions.xml"));
+        var pool = FactionPool.Parse(d);
+        var missing = new List<string>();
+        foreach (var land in pool.Lands)
+            Assert.InRange(land.Peoples.Values.Sum(), 0.99, 1.01);
+        foreach (string id in pool.Lands.SelectMany(l => l.Peoples.Keys).Distinct().OrderBy(x => x))
+        {
+            if (!File.Exists(Path.Combine(NamesDir, id + ".xml"))) { missing.Add(id); continue; }
+            var l = Load(id);
+            Assert.Equal(id, l.Id);
+            Assert.True(l.Male.Length >= 40, id + " male " + l.Male.Length);
+            Assert.True(l.Female.Length >= 40, id + " female " + l.Female.Length);
+            Assert.True(l.Last.Length >= 60, id + " last " + l.Last.Length);
+            Assert.True(l.LastFemale.Length == 0 || l.LastFemale.Length == l.Last.Length, id + " lastFemale does not match last");
+            Assert.True(l.Male.Distinct().Count() == l.Male.Length && l.Female.Distinct().Count() == l.Female.Length && l.Last.Distinct().Count() == l.Last.Length, id + " has duplicates");
+        }
+        Assert.True(missing.Count == 0, "missing: " + string.Join(" ", missing));
+    }
+
+    [Fact]
     public void Samples()
     {
         var rng = new Random(7);
-        foreach (string id in Pilots)
+        foreach (string id in Directory.GetFiles(NamesDir, "*.xml").Select(Path.GetFileNameWithoutExtension).OrderBy(x => x))
         {
             var lists = new Dictionary<string, NameList> { [id] = Load(id) };
             var mix = new Dictionary<string, double> { [id] = 1 };
-            output.WriteLine(id + ": " + string.Join(", ", Enumerable.Range(0, 15).Select(i => { var n = Regional.PickName(mix, lists, i % 2 == 1, rng).Value; return n.first + " " + n.last; })));
+            output.WriteLine(id + ": " + string.Join(", ", Enumerable.Range(0, 6).Select(i => { var n = Regional.PickName(mix, lists, i % 2 == 1, rng).Value; return n.first + " " + n.last; })));
         }
     }
 }

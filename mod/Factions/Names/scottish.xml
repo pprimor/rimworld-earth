@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scottish names (Lowlands, Highlands, Islands). Worn: Tam, Rab, Wullie, Eck, Effie, Senga, Jeannie, Broun, Wricht. -->
+<people id="scottish">
+  <male>Jack Noah Leo Oliver Harris Rory Lewis Finlay Callum Jamie Ewan Fraser Cameron Hamish Angus Alasdair Duncan Murray Ruaridh Struan Craig Stuart Gordon Graham Kenneth Iain Andrew James David John Robert William Thomas Alexander Daniel Ross Kyle Blair Gregor Fergus Archie Alfie Lachlan Murdo Torquil Dougal Niall Seumas Tam Rab Wullie Eck</male>
+  <female>Olivia Isla Freya Ava Emily Sophie Amelia Ella Grace Millie Lily Rosie Isabella Evie Skye Eilidh Kirsty Fiona Morag Catriona Mhairi Ailsa Iona Heather Shona Lorna Moira Rhona Elspeth Jean Margaret Agnes Aileen Kirsten Nicola Gillian Lindsay Leanne Kerry Ishbel Flora Marion Effie Jessie Senga Bella Jeannie</female>
+  <last>Smith Brown Wilson Campbell Stewart Thomson Robertson Anderson MacDonald Scott Reid Murray Taylor Clark Ross Watson Morrison Paterson Young Mitchell Walker Fraser Miller McDonald Gray Henderson Hamilton Johnston Duncan Graham Ferguson Kerr Davidson Bell Cameron Kelly Martin MacLeod Allan Grant Wallace Black Hunter Kennedy Simpson Russell MacKenzie Gordon Sinclair Munro Burns MacKay Douglas Buchanan Crawford Drummond Lindsay Maxwell Ogilvie Rennie Baird Cunningham Gillespie MacGregor Mackintosh MacLean Matheson Sutherland Urquhart McAllister Laing Mowat Galbraith Broun Wricht</last>
+</people>

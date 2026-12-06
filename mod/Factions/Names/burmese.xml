@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Burmese names (Bamar, with some Shan "Sai/Nang", Karen "Saw/Naw" and Mon "Mi" names). There are no family names: last holds the following syllables of the personal name (spaces as "_"). Worn: Bo, Maung, Nga, Ma (old prefixes used as names). -->
+<people id="burmese">
+  <male>Aung Kyaw Zaw Min Htet Thant Ye Wai Myo Tun Soe Naing Hlaing Win Thura Pyae Phyo Nay Khant Kaung Sithu Htoo Thiha Lin Tin Than Myint Hein Sai Saw Nyi Chit Thet Paing Zayar Zarni Yan Htay Kyi Ko Arkar Swan Thein Lwin Nanda Bo Maung Nga</male>
+  <female>Aye Thida Su Hnin Ei May Nandar Phyu Thandar Yadanar Nwe Mya Sandar Thuzar Shwe Cho Myat Hla Ni Wint Yin Moe Nu Khaing Thin Yamin Thiri Hsu Wutyi Ingyin Pwint Sabai Mi Naw Nang Khin Thazin Zar Yoon Nilar Hsu_Mon Phoo Mon Theingi Chaw Wah Ma</female>
+  <last>Kyaw Aung Myint Oo Htun Zaw Win Naing Lin Thu Htet Paing Hein Thant Phyo Myat Khaing Mon Thein Lwin Shwe Hlaing Ko Min Soe Nyein Thaw Wai Maung Yee Phyu Mar Moe Thi Khine Zin Hnin Nwe Ei Pyae Lay Kyi Thet Han Chit Tun Naing_Oo Ko_Ko Zaw_Win Myat_Noe Thu_Zar Aye_Chan Kyaw_Kyaw Min_Thu Htet_Aung Yan_Naing Thiri_Aung Hnin_Wai Su_Myat Lin_Lin Phyo_Wai Zar_Ni Pyae_Sone Hsu_Wai Thant_Zin Myo_Min Wint_War Ye_Htut Moe_Moe Kaung_Myat Thet_Paing Nanda_Aung</last>
+</people>

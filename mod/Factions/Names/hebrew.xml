@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hebrew names (Jewish Israelis: Mizrahi, Ashkenazi, Sephardi). Worn: Yehoshua, Elazar, Gedalya, Tzipora, Bracha, Ben_Yosef, Bar_Natan (patronymics back as surnames). -->
+<people id="hebrew">
+  <male>Noam David Ariel Yosef Eitan Lavi Uri Itai Yehuda Moshe Avraham Daniel Yonatan Omer Amit Ido Itamar Guy Tomer Yuval Oren Nadav Asaf Roi Eyal Ofer Gil Ronen Amir Shai Erez Barak Ehud Yaakov Yitzhak Shlomo Menachem Haim Eliyahu Shmuel Aharon Michael Raphael Binyamin Yair Elad Lior Dor Natan Matan Zeev Alon Yehoshua Elazar Gedalya</male>
+  <female>Tamar Noa Maya Yael Shira Avigail Sarah Rivka Rachel Leah Miriam Esther Hadas Michal Noga Talia Adi Shir Hila Ayala Orly Galit Keren Liat Inbal Dana Efrat Sivan Moran Tal Neta Chana Devorah Yehudit Naomi Ruth Batya Ilana Osnat Merav Roni Romi Agam Ella Eden Yarden Tzipora Bracha</female>
+  <last>Cohen Levi Mizrahi Peretz Biton Dahan Avraham Friedman Malka Azoulay Katz Yosef David Amar Ohayon Hadad Gabay Ben_David Shapiro Ben_Haim Ochana Golan Rosenberg Goldberg Kaplan Klein Weiss Shalom Ashkenazi Ben-Ami Segal Sharabi Edri Elbaz Vaknin Tzur Barak Carmi Galili Navon Peled Rabin Sharon Ben_Shimon Halevi Shitrit Mor Elkayam Alon Ziv Hazan Abutbul Sasson Harari Gross Zilberman Feldman Margalit Levin Rubin Stern Zohar Mazor Moyal Toledano Abergel Yehezkel Gold Ben_Yosef Bar_Natan</last>
+</people>

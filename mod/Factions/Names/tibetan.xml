@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tibetan names (Tibet, Amdo, Kham, exile communities); no inherited surnames, so last holds the second part of the two-part name as used daily. Worn: Gesar, Sengge, Lhagyal, Machik, Tsogyal, Gyalmo. -->
+<people id="tibetan">
+  <male>Tenzin Tashi Lobsang Ngawang Jampa Sonam Dorje Thupten Karma Kalsang Dawa Nyima Pasang Penpa Lhakpa Tsering Dhondup Gyaltsen Jigme Kunga Lhundup Namgyal Ngodup Norbu Palden Phuntsok Rinchen Samdup Tsewang Wangdu Yeshi Chophel Dakpa Losel Tsultrim Tenpa Topgyal Urgyen Choegyal Dhargye Gendun Gonpo Jamyang Kunchok Migmar Phurbu Sherab Wangchuk Yonten Rigzin Gesar Sengge Lhagyal</male>
+  <female>Dolma Dechen Pema Yangchen Tsering Lhamo Sonam Kunsang Choden Yangzom Dickey Pasang Dawa Lhakpa Tenzin Kalsang Norzin Tsomo Yeshi Tashi Nyima Phurbu Migmar Penpa Karma Jamyang Rigzin Ngawang Lobsang Kunga Tsewang Chime Dolkar Yudon Yangkyi Wangmo Kyizom Lhadon Palmo Tseten Namdol Zangmo Choekyi Dekyi Sangye Machik Tsogyal Gyalmo</female>
+  <last>Dolma Lhamo Tsering Dorje Gyatso Wangmo Choden Yangzom Sangmo Palmo Norbu Namgyal Phuntsok Wangdu Dhondup Rinchen Gyaltsen Tenzin Tashi Lhundup Tsomo Dolkar Yangkyi Kyizom Choedon Dekyi Wangyal Dakpa Gyalpo Sherab Jamyang Tharchin Tobgyal Samdup Topden Thinley Choephel Gelek Lodro Ngodup Tsultrim Rabten Kunga Paljor Tsewang Dawa Nyima Pasang Penpa Lhakpa Migmar Phurba Pemba Sonam Karma Lobsang Wangchuk Yeshi Gonpo Dargye Chodak Rigzin Damdul Lhundrub Zangpo Tsedup Kelden Gyurme Dhargyal Sengge</last>
+</people>

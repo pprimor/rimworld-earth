@@ -81,13 +81,15 @@ namespace RealEarth.Core
         public string[] Male { get; private set; }
         public string[] Female { get; private set; }
         public string[] Last { get; private set; }
+        /// Women's forms of Last, entry for entry (Petrov/Petrova); empty when surnames do not change.
+        public string[] LastFemale { get; private set; }
 
         public static NameList Parse(XmlDocument doc)
         {
             XmlElement root = doc.DocumentElement;
             string[] Words(string tag) => (root.SelectSingleNode(tag)?.InnerText ?? "")
                 .Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(w => w.Replace('_', ' ')).ToArray();
-            return new NameList { Id = root.GetAttribute("id"), Male = Words("male"), Female = Words("female"), Last = Words("last") };
+            return new NameList { Id = root.GetAttribute("id"), Male = Words("male"), Female = Words("female"), Last = Words("last"), LastFemale = Words("lastFemale") };
         }
     }
 
@@ -235,7 +237,10 @@ namespace RealEarth.Core
             foreach (var kv in usable) { if (r < kv.Value) { pick = kv; break; } r -= kv.Value; }
             NameList list = lists[pick.Key];
             string[] firsts = female ? list.Female : list.Male;
-            return (firsts[rng.Next(firsts.Length)], list.Last[rng.Next(list.Last.Length)]);
+            string first = firsts[rng.Next(firsts.Length)];
+            int li = rng.Next(list.Last.Length);
+            bool femaleForm = female && list.LastFemale.Length == list.Last.Length;
+            return (first, femaleForm ? list.LastFemale[li] : list.Last[li]);
         }
 
         /// A town line of RealEarthClimate.xml: "tile pop land name" (land "-" when unknown), or the
