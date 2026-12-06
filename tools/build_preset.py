@@ -1800,7 +1800,7 @@ def preset_xml(name, biomes):
 \t<saveFactions>True</saveFactions>
 \t<saveIdeologies>False</saveIdeologies>
 \t<saveTerrain>True</saveTerrain>
-\t<saveBases>True</saveBases>
+\t<saveBases>False</saveBases>
 \t<saveMapMarkers>True</saveMapMarkers>
 \t<saveMapText>True</saveMapText>
 \t<scenParts IsNull="True" />
