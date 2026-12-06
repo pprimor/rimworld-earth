@@ -14,6 +14,7 @@ What the mod adds at world creation:
 - coast, cave, mountain and river tile features from the real terrain
 - 368 hand-placed map labels: oceans, seas, gulfs, straits, islands and archipelagos, deserts, mountain ranges, plateaus and lakes
 - modern roads as ancient roads, joining real towns
+- the factions' bases on real towns, biggest first (a mod setting also names them after their town)
 
 Optional (used automatically when loaded):
 - Geological Landforms: real river deltas (with the major delta branches) and salt pans as dry lakes
