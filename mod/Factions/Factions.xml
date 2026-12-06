@@ -3,7 +3,7 @@
      and the raiders of each continent. See docs/superpowers/specs/2026-12-06-regional-factions-design.md.
      survive: chance the land is not lost; peoples: name lists by today's population share.
      A power with one land is that land's local power; with several, a union. -->
-<RealEarthFactions unionChance="0.4">
+<RealEarthFactions unionChance="0.9">
   <!-- europe -->
   <land id="portugal" continent="europe" survive="0.9" peoples="portuguese:1"/>
   <land id="castile" continent="europe" survive="0.9" peoples="castilian:1"/>
@@ -11,32 +11,32 @@
   <land id="france" continent="europe" survive="0.95" peoples="french:1"/>
   <land id="low_countries" continent="europe" survive="0.9" peoples="dutch:0.7 french:0.3"/>
   <land id="britain" continent="europe" survive="0.95" peoples="english:0.9 scottish:0.1"/>
-  <land id="ireland" continent="europe" survive="0.8" peoples="irish:1"/>
+  <land id="ireland" continent="europe" survive="0.64" peoples="irish:1"/>
   <land id="germany" continent="europe" survive="0.95" peoples="german:1"/>
   <land id="alpine" continent="europe" survive="0.85" peoples="german:0.75 french:0.15 italian:0.1"/>
   <land id="italy" continent="europe" survive="0.95" peoples="italian:1"/>
-  <land id="norden" continent="europe" survive="0.8" peoples="scandinavian:1"/>
-  <land id="baltic" continent="europe" survive="0.7" peoples="finnish:0.5 baltic:0.5"/>
+  <land id="norden" continent="europe" survive="0.64" peoples="scandinavian:1"/>
+  <land id="baltic" continent="europe" survive="0.56" peoples="finnish:0.5 baltic:0.5"/>
   <land id="poland" continent="europe" survive="0.9" peoples="polish:1"/>
   <land id="danubia" continent="europe" survive="0.85" peoples="czech:0.6 hungarian:0.4"/>
-  <land id="balkans" continent="europe" survive="0.8" peoples="south_slavic:0.45 romanian:0.45 albanian:0.1"/>
+  <land id="balkans" continent="europe" survive="0.64" peoples="south_slavic:0.45 romanian:0.45 albanian:0.1"/>
   <land id="greece" continent="europe" survive="0.85" peoples="greek:1"/>
   <land id="ruthenia" continent="europe" survive="0.85" peoples="ukrainian:1"/>
   <land id="muscovy" continent="europe" survive="0.9" peoples="russian:1"/>
   <!-- asia -->
   <land id="anatolia" continent="asia" survive="0.9" peoples="turkish:0.85 kurdish:0.15"/>
-  <land id="caucasus" continent="asia" survive="0.7" peoples="caucasian:1"/>
-  <land id="levant" continent="asia" survive="0.8" peoples="arabic:0.7 hebrew:0.3"/>
-  <land id="mesopotamia" continent="asia" survive="0.8" peoples="arabic:0.8 kurdish:0.2"/>
+  <land id="caucasus" continent="asia" survive="0.56" peoples="caucasian:1"/>
+  <land id="levant" continent="asia" survive="0.64" peoples="arabic:0.7 hebrew:0.3"/>
+  <land id="mesopotamia" continent="asia" survive="0.64" peoples="arabic:0.8 kurdish:0.2"/>
   <land id="persia" continent="asia" survive="0.85" peoples="persian:0.9 kurdish:0.1"/>
-  <land id="arabia" continent="asia" survive="0.6" peoples="arabic:1"/>
-  <land id="turan" continent="asia" survive="0.5" peoples="turkic_central:0.85 russian:0.15"/>
-  <land id="khorasan" continent="asia" survive="0.8" peoples="pashto_urdu:1"/>
+  <land id="arabia" continent="asia" survive="0.48" peoples="arabic:1"/>
+  <land id="turan" continent="asia" survive="0.4" peoples="turkic_central:0.85 russian:0.15"/>
+  <land id="khorasan" continent="asia" survive="0.64" peoples="pashto_urdu:1"/>
   <land id="hindustan" continent="asia" survive="0.95" peoples="hindi:1"/>
   <land id="deccan" continent="asia" survive="0.95" peoples="south_indian:1"/>
   <land id="bengal" continent="asia" survive="0.95" peoples="bengali:1"/>
-  <land id="mongolia" continent="asia" survive="0.35" peoples="mongolian:1"/>
-  <land id="inner_asia" continent="asia" survive="0.35" peoples="uyghur:0.45 tibetan:0.2 chinese:0.35"/>
+  <land id="mongolia" continent="asia" survive="0.28" peoples="mongolian:1"/>
+  <land id="inner_asia" continent="asia" survive="0.28" peoples="uyghur:0.45 tibetan:0.2 chinese:0.35"/>
   <land id="north_china" continent="asia" survive="0.95" peoples="chinese:1"/>
   <land id="south_china" continent="asia" survive="0.95" peoples="chinese:0.75 cantonese:0.25"/>
   <land id="korea" continent="asia" survive="0.9" peoples="korean:1"/>
@@ -44,38 +44,38 @@
   <land id="indochina" continent="asia" survive="0.85" peoples="vietnamese:0.4 thai:0.4 burmese:0.2"/>
   <land id="nusantara" continent="asia" survive="0.85" peoples="malay_indonesian:1"/>
   <land id="philippines" continent="asia" survive="0.85" peoples="filipino:1"/>
-  <land id="siberia_west" continent="asia" survive="0.4" peoples="russian:0.85 tatar:0.15"/>
-  <land id="siberia_east" continent="asia" survive="0.25" peoples="russian:0.75 siberian_native:0.25"/>
+  <land id="siberia_west" continent="asia" survive="0.32" peoples="russian:0.85 tatar:0.15"/>
+  <land id="siberia_east" continent="asia" survive="0.2" peoples="russian:0.75 siberian_native:0.25"/>
   <!-- africa -->
-  <land id="maghreb" continent="africa" survive="0.75" peoples="arabic:0.7 berber:0.3"/>
+  <land id="maghreb" continent="africa" survive="0.6" peoples="arabic:0.7 berber:0.3"/>
   <land id="egypt" continent="africa" survive="0.9" peoples="arabic:1"/>
-  <land id="sahel" continent="africa" survive="0.4" peoples="sahelian:1"/>
-  <land id="guinea_coast" continent="africa" survive="0.8" peoples="west_african:1"/>
+  <land id="sahel" continent="africa" survive="0.32" peoples="sahelian:1"/>
+  <land id="guinea_coast" continent="africa" survive="0.64" peoples="west_african:1"/>
   <land id="nigeria" continent="africa" survive="0.9" peoples="nigerian:1"/>
-  <land id="nile_horn" continent="africa" survive="0.6" peoples="horn_african:0.7 arabic:0.3"/>
-  <land id="east_africa" continent="africa" survive="0.8" peoples="east_african:1"/>
-  <land id="congo" continent="africa" survive="0.55" peoples="central_african:0.8 portuguese:0.2"/>
-  <land id="zambezi" continent="africa" survive="0.6" peoples="southern_bantu:0.8 malagasy:0.2"/>
-  <land id="cape" continent="africa" survive="0.8" peoples="southern_bantu:0.75 afrikaans:0.15 english:0.1"/>
+  <land id="nile_horn" continent="africa" survive="0.48" peoples="horn_african:0.7 arabic:0.3"/>
+  <land id="east_africa" continent="africa" survive="0.64" peoples="east_african:1"/>
+  <land id="congo" continent="africa" survive="0.44" peoples="central_african:0.8 portuguese:0.2"/>
+  <land id="zambezi" continent="africa" survive="0.48" peoples="southern_bantu:0.8 malagasy:0.2"/>
+  <land id="cape" continent="africa" survive="0.64" peoples="southern_bantu:0.75 afrikaans:0.15 english:0.1"/>
   <!-- americas -->
   <land id="us_northeast" continent="americas" survive="0.95" peoples="english:0.75 irish:0.1 italian:0.1 spanish:0.05"/>
   <land id="us_south" continent="americas" survive="0.9" peoples="english:0.7 spanish:0.3"/>
-  <land id="us_plains" continent="americas" survive="0.7" peoples="english:0.8 german:0.1 native_american:0.1"/>
+  <land id="us_plains" continent="americas" survive="0.56" peoples="english:0.8 german:0.1 native_american:0.1"/>
   <land id="us_west" continent="americas" survive="0.85" peoples="english:0.65 spanish:0.35"/>
-  <land id="alaska" continent="americas" survive="0.3" peoples="english:0.8 native_american:0.2"/>
-  <land id="canada" continent="americas" survive="0.75" peoples="english:0.7 french:0.3"/>
-  <land id="far_north" continent="americas" survive="0.2" peoples="inuit:0.6 english:0.4"/>
+  <land id="alaska" continent="americas" survive="0.24" peoples="english:0.8 native_american:0.2"/>
+  <land id="canada" continent="americas" survive="0.6" peoples="english:0.7 french:0.3"/>
+  <land id="far_north" continent="americas" survive="0.16" peoples="inuit:0.6 english:0.4"/>
   <land id="mexico" continent="americas" survive="0.9" peoples="spanish:0.9 nahuatl:0.1"/>
-  <land id="central_caribbean" continent="americas" survive="0.75" peoples="spanish:0.65 caribbean_english:0.2 maya:0.15"/>
-  <land id="gran_colombia" continent="americas" survive="0.8" peoples="spanish:1"/>
-  <land id="andes" continent="americas" survive="0.75" peoples="spanish:0.7 quechua_aymara:0.3"/>
-  <land id="plata" continent="americas" survive="0.8" peoples="spanish:0.7 italian:0.2 guarani:0.1"/>
+  <land id="central_caribbean" continent="americas" survive="0.6" peoples="spanish:0.65 caribbean_english:0.2 maya:0.15"/>
+  <land id="gran_colombia" continent="americas" survive="0.64" peoples="spanish:1"/>
+  <land id="andes" continent="americas" survive="0.6" peoples="spanish:0.7 quechua_aymara:0.3"/>
+  <land id="plata" continent="americas" survive="0.64" peoples="spanish:0.7 italian:0.2 guarani:0.1"/>
   <land id="brazil_coast" continent="americas" survive="0.95" peoples="portuguese:1"/>
-  <land id="amazon" continent="americas" survive="0.4" peoples="portuguese:0.8 amazonian:0.2"/>
+  <land id="amazon" continent="americas" survive="0.32" peoples="portuguese:0.8 amazonian:0.2"/>
   <!-- oceania -->
-  <land id="australia" continent="oceania" survive="0.7" peoples="english:1"/>
+  <land id="australia" continent="oceania" survive="0.56" peoples="english:1"/>
   <land id="aotearoa" continent="oceania" survive="0.85" peoples="english:0.8 maori:0.2"/>
-  <land id="pacific" continent="oceania" survive="0.5" peoples="melanesian:0.7 polynesian:0.3"/>
+  <land id="pacific" continent="oceania" survive="0.4" peoples="melanesian:0.7 polynesian:0.3"/>
 
   <!-- local powers -->
   <power lands="portugal" def="OutlanderCivil" name="Lusitanian Republic"/>
