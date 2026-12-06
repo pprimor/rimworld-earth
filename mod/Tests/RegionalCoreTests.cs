@@ -28,8 +28,8 @@ public class RegionalCoreTests
     {
         var p = Shipped();
         Assert.Equal(67, p.Lands.Count);
-        Assert.Equal(94, p.Powers.Count);
-        Assert.Equal(10, p.Raiders.Count);
+        Assert.Equal(188, p.Powers.Count);
+        Assert.Equal(20, p.Raiders.Count);
         Assert.Equal(0.9, p.UnionChance, 3);
         Assert.Contains("OutlanderCivil", p.AllDefs());
         Assert.Contains("VFEC_WesternRepublic", p.AllDefs());
@@ -124,6 +124,28 @@ public class RegionalCoreTests
             var slots = Regional.Draw(p, "s" + i, true, All, d => d == "VFEC_X");
             Assert.Single(slots, s => s.Def == "VFEC_X");
         }
+    }
+
+    [Fact]
+    public void Draw_PicksAmongLocalPowers()
+    {
+        var p = Pool(@"<RealEarthFactions unionChance='0'>
+            <land id='a' continent='europe' survive='1' peoples='x:1'/>
+            <power lands='a' def='OutlanderCivil' name='A1'/>
+            <power lands='a' def='TribeCivil' name='A2'/>
+            <raider continent='europe' home='a' def='Pirate' name='R'/></RealEarthFactions>");
+        var seen = Enumerable.Range(0, 60).Select(i => Regional.Draw(p, "s" + i, true, All, None).Single(s => s.Lands.Length > 0).Name).ToHashSet();
+        Assert.Equal(new HashSet<string> { "A1", "A2" }, seen);
+        Assert.Equal("A1", Regional.Draw(p, "s", false, All, None).Single(s => s.Lands.Length > 0).Name);
+    }
+
+    [Fact]
+    public void Shipped_TwoLocalPowersPerLandFourRaidersPerContinent()
+    {
+        var p = Shipped();
+        Assert.All(p.Lands, l => Assert.Equal(2, p.Powers.Count(w => !w.IsUnion && w.Lands[0] == l.Id)));
+        Assert.All(p.Raiders.GroupBy(r => r.Continent), g => Assert.Equal(4, g.Count()));
+        Assert.Equal(p.Powers.Count, p.Powers.Select(w => w.Name).Distinct().Count());
     }
 
     [Fact]

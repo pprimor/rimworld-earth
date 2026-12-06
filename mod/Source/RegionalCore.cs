@@ -134,8 +134,9 @@ namespace RealEarth.Core
             foreach (Land l in pool.Lands)
             {
                 if (!alive.Contains(l.Id) || held.Contains(l.Id)) continue;
-                Power local = pool.Powers.FirstOrDefault(p => !p.IsUnion && p.Lands[0] == l.Id);
-                if (local == null) continue;
+                var locals = pool.Powers.Where(p => !p.IsUnion && p.Lands[0] == l.Id).ToList();
+                if (locals.Count == 0) continue;
+                Power local = vary ? locals[rng.Next(locals.Count)] : locals[0];
                 held.Add(l.Id);
                 chosen.Add((local.Def, local.Fallback, local.Name, local.FallbackName, local.Lands, l.Continent, null));
             }

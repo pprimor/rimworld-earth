@@ -79,72 +79,139 @@
 
   <!-- local powers -->
   <power lands="portugal" def="OutlanderCivil" name="Lusitanian Republic"/>
+  <power lands="portugal" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Kingdom of Portucale" fallbackName="Portucale League"/>
   <power lands="castile" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Castilian Crown" fallbackName="Castilian League"/>
+  <power lands="castile" def="SettlerRough" fallback="OutlanderRough" name="Meseta Holds"/>
   <power lands="catalonia" def="OutlanderCivil" name="Catalan Guilds"/>
+  <power lands="catalonia" def="SettlerCivil" fallback="OutlanderCivil" name="Free City of Barcino"/>
   <power lands="france" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Kingdom of the Loire" fallbackName="Loire Commonwealth"/>
+  <power lands="france" def="OutlanderRough" name="Commune of the Seine"/>
   <power lands="low_countries" def="SettlerCivil" fallback="OutlanderCivil" name="Free Cities of the Delta"/>
+  <power lands="low_countries" def="OutlanderCivil" name="Polder Guilds"/>
   <power lands="britain" def="SettlerCivil" fallback="OutlanderCivil" name="Albion Settlements"/>
+  <power lands="britain" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Kingdom of Wessex" fallbackName="Wessex League"/>
   <power lands="ireland" def="TribeCivil" name="Eire Clans"/>
+  <power lands="ireland" def="OutlanderCivil" name="Free State of Erin"/>
   <power lands="germany" def="OutlanderCivil" name="Hanse of the Rhine"/>
+  <power lands="germany" def="VFEM2_KingdomRough" fallback="OutlanderRough" name="Saxon March" fallbackName="Saxon Holds"/>
   <power lands="alpine" def="SettlerCivil" fallback="OutlanderCivil" name="Free Cantons"/>
+  <power lands="alpine" def="VFEM2_CivilClan" fallback="TribeCivil" name="Alpine Valley Clans"/>
   <power lands="italy" def="VFEC_CentralRepublic" fallback="OutlanderCivil" name="Latin Concord"/>
+  <power lands="italy" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Papal States" fallbackName="Roman League"/>
   <power lands="norden" def="VFEM2_ClanRough" fallback="TribeRough" name="Northmark Clans"/>
+  <power lands="norden" def="SettlerCivil" fallback="OutlanderCivil" name="Fjord Settlements"/>
   <power lands="baltic" def="OutlanderCivil" name="Amber Coast League"/>
+  <power lands="baltic" def="TribeRough" name="Forest Brethren"/>
   <power lands="poland" def="SettlerRough" fallback="OutlanderRough" name="Vistula Holds"/>
+  <power lands="poland" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Piast Crown" fallbackName="Piast League"/>
   <power lands="danubia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Bohemian Crown" fallbackName="Danube Union"/>
+  <power lands="danubia" def="SettlerCivil" fallback="OutlanderCivil" name="Pannonian Farmsteads"/>
   <power lands="balkans" def="SettlerRough" fallback="OutlanderRough" name="Balkan Holds"/>
+  <power lands="balkans" def="VFEM2_ClanRough" fallback="TribeRough" name="Dinaric Clans"/>
   <power lands="greece" def="VFEC_EasternRepublic" fallback="OutlanderCivil" name="Aegean League"/>
+  <power lands="greece" def="OutlanderRough" name="Island Brotherhoods"/>
   <power lands="ruthenia" def="TribeRough" name="Dnieper Cossacks"/>
+  <power lands="ruthenia" def="SettlerCivil" fallback="OutlanderCivil" name="Black Earth Granaries"/>
   <power lands="muscovy" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Muscovite Tsardom" fallbackName="Muscovite Union"/>
+  <power lands="muscovy" def="SettlerRough" fallback="OutlanderRough" name="Volga Holds"/>
   <power lands="anatolia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Anatolian Sultanate" fallbackName="Anatolian Pact"/>
+  <power lands="anatolia" def="TribeCivil" name="Taurus Nomads"/>
   <power lands="caucasus" def="VFEM2_ClanRough" fallback="TribeRough" name="Mountain Princes"/>
+  <power lands="caucasus" def="OutlanderCivil" name="Tiflis Compact"/>
   <power lands="levant" def="OutlanderCivil" name="Levantine Free Ports"/>
+  <power lands="levant" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Kingdom of the Cedars" fallbackName="Cedar League"/>
   <power lands="mesopotamia" def="OutlanderCivil" name="Two Rivers Pact"/>
+  <power lands="mesopotamia" def="TribeRough" name="Marshland Tribes"/>
   <power lands="persia" def="OutlanderCivil" name="Persian Satrapies"/>
+  <power lands="persia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Shahdom of Isfahan" fallbackName="Isfahan League"/>
   <power lands="arabia" def="TribeCivil" name="Sands Confederacy"/>
+  <power lands="arabia" def="OutlanderCivil" name="Coastal Emirates"/>
   <power lands="turan" def="OutlanderCivil" name="Silk Road Caravanserai"/>
+  <power lands="turan" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Emirate of Samarkand" fallbackName="Samarkand League"/>
   <power lands="khorasan" def="TribeRough" name="Khyber Clans"/>
+  <power lands="khorasan" def="OutlanderCivil" name="Herat Bazaar Council"/>
   <power lands="hindustan" def="OutlanderCivil" name="Gangetic Union"/>
+  <power lands="hindustan" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Rajput Kingdoms" fallbackName="Rajput League"/>
   <power lands="deccan" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Deccan Princely States" fallbackName="Deccan League"/>
+  <power lands="deccan" def="TribeCivil" name="Western Ghats Villages"/>
   <power lands="bengal" def="SettlerCivil" fallback="OutlanderCivil" name="Delta Republic"/>
+  <power lands="bengal" def="TribeCivil" name="Sundarbans Folk"/>
   <power lands="mongolia" def="VFEM2_ClanRough" fallback="TribeRough" name="Khanate of the Steppe"/>
+  <power lands="mongolia" def="SettlerCivil" fallback="OutlanderCivil" name="Yurt Towns of the Tuul"/>
   <power lands="inner_asia" def="TribeCivil" name="Roof of the World"/>
+  <power lands="inner_asia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Lhasa Theocracy" fallbackName="Lhasa Council"/>
   <power lands="north_china" def="OutlanderCivil" name="Middle Kingdom Remnant"/>
+  <power lands="north_china" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Northern Dynasty" fallbackName="Northern League"/>
   <power lands="south_china" def="VFEP_Junkers" fallback="OutlanderRough" name="Pearl Delta Salvagers"/>
+  <power lands="south_china" def="OutlanderCivil" name="Yangtze Delta Republic"/>
   <power lands="korea" def="OutlanderCivil" name="Hanseong Compact"/>
+  <power lands="korea" def="SettlerRough" fallback="OutlanderRough" name="Peninsula Bunker Holds"/>
   <power lands="japan" def="SettlerCivil" fallback="OutlanderCivil" name="Kanto Remnant"/>
+  <power lands="japan" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Kansai Shogunate" fallbackName="Kansai League"/>
   <power lands="indochina" def="SettlerCivil" fallback="OutlanderCivil" name="Mekong Settlements"/>
+  <power lands="indochina" def="TribeRough" name="Annamite Hill Peoples"/>
   <power lands="nusantara" def="TribeCivil" name="Monsoon Isles"/>
+  <power lands="nusantara" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Majapahit Revival" fallbackName="Java Sea League"/>
   <power lands="philippines" def="OutlanderCivil" name="Luzon Free Ports"/>
+  <power lands="philippines" def="TribeCivil" name="Barangay Alliance"/>
   <power lands="siberia_west" def="SettlerRough" fallback="OutlanderRough" name="Trans-Siberian Line"/>
+  <power lands="siberia_west" def="TribeRough" name="Ob River Hunters"/>
   <power lands="siberia_east" def="TribeRough" name="Taiga Peoples"/>
+  <power lands="siberia_east" def="SettlerRough" fallback="OutlanderRough" name="Kolyma Camps"/>
   <power lands="maghreb" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Atlas Emirates" fallbackName="Atlas Pact"/>
+  <power lands="maghreb" def="TribeRough" name="Rif and Atlas Tribes"/>
   <power lands="egypt" def="OutlanderCivil" name="Nile Concord"/>
+  <power lands="egypt" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Pharaonic Restoration" fallbackName="Lower Nile League"/>
   <power lands="sahel" def="TribeRough" name="Sahel Clans"/>
+  <power lands="sahel" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Songhai Revival" fallbackName="Niger Bend League"/>
   <power lands="guinea_coast" def="TribeCivil" name="Gulf Coast Kin"/>
+  <power lands="guinea_coast" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Ashanti Kingdom" fallbackName="Gold Coast League"/>
   <power lands="nigeria" def="SettlerRough" fallback="OutlanderRough" name="Niger Delta Holds"/>
+  <power lands="nigeria" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Oyo Restored" fallbackName="Oyo League"/>
   <power lands="nile_horn" def="OutlanderCivil" name="Abyssinian Highlands"/>
+  <power lands="nile_horn" def="TribeRough" name="Horn Pastoralists"/>
   <power lands="east_africa" def="TribeCivil" name="Rift Federation"/>
+  <power lands="east_africa" def="SettlerCivil" fallback="OutlanderCivil" name="Rift Valley Estates"/>
   <power lands="congo" def="TribeRough" name="Congo Peoples"/>
+  <power lands="congo" def="OutlanderRough" name="Kinshasa Sprawl"/>
   <power lands="zambezi" def="TribeCivil" name="Zambezi Kin"/>
+  <power lands="zambezi" def="OutlanderCivil" name="Great Zimbabwe Council"/>
   <power lands="cape" def="SettlerCivil" fallback="OutlanderCivil" name="Cape Settlements"/>
+  <power lands="cape" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Drakensberg Kingdom" fallbackName="Drakensberg League"/>
   <power lands="us_northeast" def="VFEP_Junkers" fallback="OutlanderRough" name="Atlantic Rustbelt"/>
+  <power lands="us_northeast" def="OutlanderCivil" name="New England Commonwealth"/>
   <power lands="us_south" def="OutlanderCivil" name="Gulf States Compact"/>
+  <power lands="us_south" def="SettlerRough" fallback="OutlanderRough" name="Bayou Holdouts"/>
   <power lands="us_plains" def="TribeCivil" name="Plains Nations"/>
+  <power lands="us_plains" def="SettlerCivil" fallback="OutlanderCivil" name="Heartland Granges"/>
   <power lands="us_west" def="OutlanderCivil" name="California Republic"/>
+  <power lands="us_west" def="OutlanderRough" name="Desert Water Barons"/>
   <power lands="alaska" def="SettlerRough" fallback="OutlanderRough" name="Last Frontier"/>
+  <power lands="alaska" def="TribeCivil" name="Yukon Villages"/>
   <power lands="canada" def="SettlerCivil" fallback="OutlanderCivil" name="Laurentian Settlements"/>
+  <power lands="canada" def="OutlanderCivil" name="Ottawa Confederation"/>
   <power lands="far_north" def="TribeRough" name="Ice Peoples"/>
+  <power lands="far_north" def="SettlerRough" fallback="OutlanderRough" name="Arctic Outposts"/>
   <power lands="mexico" def="SettlerCivil" fallback="OutlanderCivil" name="Sierra Madre Pueblos"/>
+  <power lands="mexico" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Mexica Restoration" fallbackName="Anahuac League"/>
   <power lands="central_caribbean" def="OutlanderCivil" name="Caribbean Free Ports"/>
+  <power lands="central_caribbean" def="TribeCivil" name="Maroon Villages"/>
   <power lands="gran_colombia" def="OutlanderCivil" name="Bolivarian Remnant"/>
+  <power lands="gran_colombia" def="SettlerRough" fallback="OutlanderRough" name="Llanos Ranchers"/>
   <power lands="andes" def="TribeCivil" name="Andean Ayllus"/>
+  <power lands="andes" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Tawantinsuyu Restored" fallbackName="Cusco League"/>
   <power lands="plata" def="SettlerCivil" fallback="OutlanderCivil" name="Gaucho Estancias"/>
+  <power lands="plata" def="OutlanderCivil" name="River Plate Republic"/>
   <power lands="brazil_coast" def="VFEP_Junkers" fallback="OutlanderRough" name="Sao Paulo Sprawl"/>
+  <power lands="brazil_coast" def="OutlanderCivil" name="Bahia Free Republic"/>
   <power lands="amazon" def="TribeRough" name="Amazon Peoples"/>
+  <power lands="amazon" def="SettlerRough" fallback="OutlanderRough" name="Rubber Barons"/>
   <power lands="australia" def="SettlerRough" fallback="OutlanderRough" name="Outback Settlers"/>
+  <power lands="australia" def="OutlanderCivil" name="Sydney Basin Republic"/>
   <power lands="aotearoa" def="TribeCivil" name="Aotearoa Iwi"/>
+  <power lands="aotearoa" def="SettlerCivil" fallback="OutlanderCivil" name="Canterbury Settlements"/>
   <power lands="pacific" def="TribeCivil" name="Pacific Wayfinders"/>
+  <power lands="pacific" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Tongan Kingdom" fallbackName="Polynesian League"/>
 
   <!-- unions -->
   <power lands="portugal castile catalonia" def="VFEC_WesternRepublic" fallback="OutlanderCivil" name="Iberian Compact"/>
@@ -174,6 +241,33 @@
   <power lands="plata andes" def="OutlanderCivil" name="Southern Cone Pact"/>
   <power lands="brazil_coast amazon" def="OutlanderCivil" name="United Brazil"/>
   <power lands="australia aotearoa" def="SettlerCivil" fallback="OutlanderCivil" name="Tasman Commonwealth"/>
+  <power lands="castile catalonia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Spanish Crown" fallbackName="Spanish League"/>
+  <power lands="portugal castile" def="OutlanderCivil" name="Western Iberian Pact"/>
+  <power lands="france alpine" def="OutlanderCivil" name="Rhone Republic"/>
+  <power lands="germany low_countries" def="OutlanderCivil" name="Rhineland Union"/>
+  <power lands="germany poland baltic" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Teutonic Order" fallbackName="Baltic March"/>
+  <power lands="italy alpine" def="OutlanderCivil" name="Lombard League"/>
+  <power lands="danubia balkans" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Danubian Monarchy" fallbackName="Danubian Pact"/>
+  <power lands="greece anatolia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Byzantine Revival" fallbackName="Aegean-Anatolian Pact"/>
+  <power lands="ruthenia poland" def="OutlanderCivil" name="Intermarium Pact"/>
+  <power lands="muscovy siberia_west" def="SettlerRough" fallback="OutlanderRough" name="Ural Union"/>
+  <power lands="levant egypt" def="OutlanderCivil" name="Sinai Accord"/>
+  <power lands="arabia nile_horn" def="OutlanderCivil" name="Red Sea Concord"/>
+  <power lands="turan khorasan" def="VFEM2_ClanRough" fallback="TribeRough" name="Turkestan Hordes"/>
+  <power lands="hindustan bengal" def="OutlanderCivil" name="Ganges Confederation"/>
+  <power lands="khorasan hindustan" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Mughal Revival" fallbackName="Indus-Ganges Pact"/>
+  <power lands="north_china mongolia" def="VFEM2_KingdomRough" fallback="OutlanderRough" name="Yuan Restoration" fallbackName="Northern Steppe Pact"/>
+  <power lands="south_china indochina" def="OutlanderCivil" name="Lingnan Compact"/>
+  <power lands="korea north_china" def="OutlanderCivil" name="Manchurian Pact"/>
+  <power lands="indochina nusantara" def="OutlanderCivil" name="Southeast Sea Concord"/>
+  <power lands="siberia_east mongolia" def="SettlerRough" fallback="OutlanderRough" name="Baikal Pact"/>
+  <power lands="maghreb sahel" def="TribeCivil" name="Trans-Saharan Caravans"/>
+  <power lands="guinea_coast nigeria" def="SettlerCivil" fallback="OutlanderCivil" name="Bight of Benin Union"/>
+  <power lands="congo zambezi" def="OutlanderRough" name="Copperbelt Union"/>
+  <power lands="nigeria sahel" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Sokoto Caliphate" fallbackName="Hausa League"/>
+  <power lands="us_south mexico" def="OutlanderCivil" name="Rio Grande Republic"/>
+  <power lands="canada us_northeast" def="OutlanderCivil" name="Great Lakes Republic"/>
+  <power lands="gran_colombia central_caribbean" def="OutlanderCivil" name="Caribbean Federation"/>
 
   <!-- continental raiders -->
   <raider continent="europe" home="baltic norden poland" def="Pirate" name="Baltic Corsairs"/>
@@ -186,4 +280,14 @@
   <raider continent="americas" home="us_plains us_west" def="SettlerSavage" fallback="Pirate" name="Badlands Gangs"/>
   <raider continent="oceania" home="pacific australia" def="Pirate" name="Coral Sea Raiders"/>
   <raider continent="oceania" home="australia" def="VFEP_Mercenaries" fallback="Pirate" name="Outback Marauders"/>
+  <raider continent="europe" home="britain france low_countries" def="Pirate" name="Channel Wreckers"/>
+  <raider continent="europe" home="danubia ruthenia" def="VFEM2_ClanSavage" fallback="Pirate" name="Carpathian Wolves"/>
+  <raider continent="asia" home="arabia mesopotamia persia" def="Pirate" name="Gulf Raiders"/>
+  <raider continent="asia" home="siberia_west siberia_east" def="SettlerSavage" fallback="Pirate" name="Taiga Marauders"/>
+  <raider continent="africa" home="maghreb egypt" def="Pirate" name="Barbary Corsairs"/>
+  <raider continent="africa" home="congo east_africa" def="Pirate" name="Congo River Pirates"/>
+  <raider continent="americas" home="central_caribbean gran_colombia" def="Pirate" name="Spanish Main Buccaneers"/>
+  <raider continent="americas" home="plata andes" def="SettlerSavage" fallback="Pirate" name="Pampas Outlaws"/>
+  <raider continent="oceania" home="pacific aotearoa" def="Pirate" name="South Seas Reavers"/>
+  <raider continent="oceania" home="australia" def="SettlerSavage" fallback="Pirate" name="Nullarbor Gangs"/>
 </RealEarthFactions>
