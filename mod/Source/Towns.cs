@@ -84,10 +84,25 @@ namespace RealEarth
                     towns.Add(new Town { tile = rec.Tile, weight = Mathf.Sqrt(Mathf.Max(rec.Pop, 10000f)), name = rec.Name, land = rec.Land });
                 }
 
+            var allTowns = towns.ToList();
             var bases = world.worldObjects.AllWorldObjects.OfType<Settlement>()
                 .Where(s => s.Faction != null && !s.Faction.IsPlayer && s.Tile.Layer == surface).ToList();
             Diag.Note($"[Real Earth] {world.worldObjects.AllWorldObjects.Count} world objects, {bases.Count} faction bases to place, {towns.Count} towns; population {world.info.overallPopulation}");
             if (bases.Count == 0) return;
+
+            // Regional factions: powers keep to the towns of their lands, raiders to their continent,
+            // and each power's share of bases follows its lands' towns.
+            bool regional = RegionalFactions.Pool != null;
+            var landsOf = new Dictionary<Faction, HashSet<string>>();
+            var continentOf = new Dictionary<Faction, string>();
+            foreach (Faction f in bases.Select(b => b.Faction).Distinct())
+                if (regional && RegionalFactions.TryGet(f, out string[] lands, out string continent, out _))
+                {
+                    if (lands.Length > 0) landsOf[f] = new HashSet<string>(lands);
+                    else continentOf[f] = continent;
+                }
+            if (landsOf.Count > 0) Rebalance(bases, landsOf, RegionalFactions.LandWeights(doc));
+            string ContinentOfLand(string land) => land == null ? null : RegionalFactions.Pool?.LandById(land)?.Continent;
 
             // Take them all off the map first so their random-world tiles don't block real ones
             var oldTile = new Dictionary<Settlement, PlanetTile>();
@@ -96,7 +111,8 @@ namespace RealEarth
             bool rename = RealEarthSettingsMod.Settings?.realTownNames ?? false;
             var usedNames = new HashSet<string>(world.worldObjects.AllWorldObjects.OfType<Settlement>().Select(s => s.Name));
             var usedTowns = new HashSet<int>();
-            int atTowns = 0, elsewhere = 0, lost = 0, renamed = 0;
+            int atTowns = 0, elsewhere = 0, lost = 0, renamed = 0, outside = 0;
+            var perPower = new Dictionary<Faction, int>();
             Rand.PushState(GenText.StableStringHash(world.info?.seedString ?? "RealEarth") ^ 0x70A5);
             try
             {
@@ -106,10 +122,14 @@ namespace RealEarth
                 foreach (Settlement s in bases.InRandomOrder().ToList())
                 {
                     Faction f = s.Faction;
+                    landsOf.TryGetValue(f, out HashSet<string> myLands);
+                    continentOf.TryGetValue(f, out string myContinent);
+                    bool Allowed(Town tw) => myLands != null ? tw.land != null && myLands.Contains(tw.land)
+                        : myContinent == null || ContinentOfLand(tw.land) == myContinent;
                     var options = new List<(Town town, float w)>();
                     foreach (Town tw in towns)
                     {
-                        if (usedTowns.Contains(tw.tile)) continue;
+                        if (usedTowns.Contains(tw.tile) || !Allowed(tw)) continue;
                         float w = tw.weight * BaseWeight(f, surface, tw.tile);
                         if (w > 0f) options.Add((tw, w));
                     }
@@ -125,16 +145,27 @@ namespace RealEarth
                     {
                         usedTowns.Add(town.tile);
                         s.Tile = new PlanetTile(town.tile, surface);
-                        if (rename && !usedNames.Contains(town.name)) { s.Name = town.name; renamed++; }
+                        if ((rename || myLands != null) && !usedNames.Contains(town.name)) { s.Name = town.name; renamed++; }
                         atTowns++;
                     }
                     else
                     {
-                        PlanetTile t = TileFinder.RandomSettlementTileFor(surface, f);
+                        // a power with no town left settles near one of its lands' towns, else anywhere
+                        PlanetTile t = PlanetTile.Invalid;
+                        if (myLands != null)
+                            foreach (Town tw in allTowns.Where(x => x.land != null && myLands.Contains(x.land)).InRandomOrder())
+                                if (TileFinder.TryFindPassableTileWithTraversalDistance(new PlanetTile(tw.tile, surface), 1, 6, out t,
+                                        x => TileFinder.IsValidTileForNewSettlement(x))) break;
+                        if (!t.Valid)
+                        {
+                            t = TileFinder.RandomSettlementTileFor(surface, f);
+                            if (myLands != null && t.Valid) outside++;
+                        }
                         if (!t.Valid) { lost++; continue; }
                         s.Tile = t;
                         elsewhere++;
                     }
+                    if (myLands != null) perPower[f] = (perPower.TryGetValue(f, out int n) ? n : 0) + 1;
                     usedNames.Add(s.Name);
                     world.worldObjects.Add(s);
                 }
@@ -143,9 +174,37 @@ namespace RealEarth
 
             int moved = MoveStrandedObjects(world, surface, oldTile);
             Diag.Note($"[Real Earth] faction bases: {atTowns} at real towns, {elsewhere} elsewhere on the real land"
+                + (outside > 0 ? $", {outside} of regional powers outside their lands" : "")
                 + (lost > 0 ? $", {lost} with no room (removed)" : "")
                 + (renamed > 0 ? $", {renamed} named after their town" : "")
                 + (moved > 0 ? $"; {moved} faction objects moved off the water" : "") + ".");
+            foreach (var kv in perPower.OrderByDescending(kv => kv.Value))
+                Diag.Note($"[Real Earth]   {kv.Key.Name}: {kv.Value} bases");
+        }
+
+        /// Give each regional power its share of the bases (by its lands' town weight); the bases of
+        /// the other factions are not touched. Ownership moves from powers over their share to those under.
+        private static void Rebalance(List<Settlement> bases, Dictionary<Faction, HashSet<string>> landsOf, Dictionary<string, int> landWeights)
+        {
+            var byFaction = bases.GroupBy(b => b.Faction).ToDictionary(g => g.Key, g => g.ToList());
+            var current = byFaction.ToDictionary(kv => kv.Key.loadID, kv => kv.Value.Count);
+            foreach (Faction f in landsOf.Keys) if (!current.ContainsKey(f.loadID)) current[f.loadID] = 0;
+            var quotas = RealEarth.Core.Regional.Quotas(bases.Count, current,
+                landsOf.ToDictionary(kv => kv.Key.loadID, kv => kv.Value.ToArray()), landWeights);
+            var spare = new List<Settlement>();
+            foreach (Faction f in landsOf.Keys)
+                if (byFaction.TryGetValue(f, out var mine) && mine.Count > quotas[f.loadID])
+                    spare.AddRange(mine.Skip(quotas[f.loadID]));
+            foreach (Faction f in landsOf.Keys)
+            {
+                int have = byFaction.TryGetValue(f, out var mine) ? mine.Count : 0;
+                for (; have < quotas[f.loadID] && spare.Count > 0; have++)
+                {
+                    Settlement s = spare[spare.Count - 1];
+                    spare.RemoveAt(spare.Count - 1);
+                    s.SetFaction(f);
+                }
+            }
         }
 
         /// The game's own preference for a faction's base on a tile: the biome's settlement weight
