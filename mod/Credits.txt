@@ -1,5 +1,7 @@
 Real Earth: credits and data sources
 
+Real Earth itself (code, preset and map labels) is under the MIT licence; see LICENSE.txt.
+
 The world is built from the data below. Each source keeps its own licence; the CC BY sources
 require this attribution. The tiles hold values derived from them (averaged per ~30 km tile), not
 the original datasets.

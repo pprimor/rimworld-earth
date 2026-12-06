@@ -42,7 +42,7 @@ checks (each named river must reach its real mouth).
 
 Mod: `cd mod/Source && dotnet build -c Release` builds `mod/1.7/Assemblies/RealEarth.dll` (.NET 10,
 against the 1.7 game in `RimWorld.app/Contents/MacOS`). Install by copying `mod/About`, `mod/1.7`,
-`mod/Worldbuilder` and `mod/Credits.txt` into `<RimWorld>/Mods/RealEarth/` (1.7 reads local mods
+`mod/Worldbuilder`, `mod/Credits.txt` and `mod/LICENSE.txt` into `<RimWorld>/Mods/RealEarth/` (1.7 reads local mods
 there; copies, not links; restart the game). That folder is also what gets uploaded. 1.6 is not
 supported: its DLL was a .NET 4.8 build that the current source no longer targets.
 
@@ -64,3 +64,7 @@ downloaded and ignored by git:
 | Rock types `data/glim/` | GLiM, Hartmann & Moosdorf 2012, 0.5° | CC BY 3.0 |
 | Map labels `data/wikidata_labels.json` | Wikidata (`tools/fetch_wikidata_labels.py`) | CC0 |
 | Label fame `data/ne_pageviews.json`, `views` in the above | English Wikipedia page views via the Wikimedia API (`tools/fetch_pageviews.py`) | CC0 |
+
+## Licence
+
+The mod is MIT (`mod/LICENSE.txt`). Each data source keeps its own licence: see the table above and `mod/Credits.txt`.

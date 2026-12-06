@@ -12,13 +12,14 @@ What the mod adds at world creation:
 - each tile's real seasonal and daily temperature range
 - the real rock types (from the GLiM lithology map)
 - coast, cave, mountain and river tile features from the real terrain
-- map labels for oceans, seas, deserts, mountain ranges and big lakes
+- 368 hand-placed map labels: oceans, seas, gulfs, straits, islands and archipelagos, deserts, mountain ranges, plateaus and lakes
 - modern roads as ancient roads, joining real towns
 
-Optional:
+Optional (used automatically when loaded):
 - Geological Landforms: real river deltas (with the major delta branches) and salt pans as dry lakes
 - Realistic Planets 2: savanna, steppe, prairie, cold desert, permafrost and oasis tiles
-- Medieval Overhaul: old-growth forests as Dark Forest
+- Medieval Overhaul: old-growth forests as Dark Forest, and clay where the ground is unconsolidated sediment
+Realistic Planets 2 and Medieval Overhaul do not run on 1.7 yet; Real Earth picks them up once they do. Without them those tiles get the closest core biome.
 
 Data: NOAA ETOPO1, WorldClim 2, Beck et al. Koppen-Geiger, RESOLVE Ecoregions 2017, GLWD v2, NSIDC Sea Ice Index, GLiM, Natural Earth, Wikidata. Full citations and licences in Credits.txt.</description>
   <modDependencies>
