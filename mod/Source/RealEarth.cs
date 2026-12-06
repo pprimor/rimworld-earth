@@ -387,7 +387,8 @@ namespace RealEarth
 
                 step = "regional factions";
                 XmlDocument climateDoc = WorldComponent_RealEarthClimate.LoadXml(climate);
-                RegionalFactions.Assign(__instance, climateDoc);
+                try { RegionalFactions.Assign(__instance, climateDoc); }
+                catch (Exception e) { Diag.Error("[Real Earth] regional factions: could not name the factions: " + e); }
 
                 step = "place faction bases";
                 TownPlacement.PlaceBases(__instance, preset, climateDoc);

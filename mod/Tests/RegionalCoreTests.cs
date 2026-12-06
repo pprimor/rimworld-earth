@@ -36,6 +36,13 @@ public class RegionalCoreTests
     }
 
     [Fact]
+    public void Shipped_NoHiddenOrBaselessDefs()
+    {
+        // VFEM2_MerchantGuild is hidden with settlementGenerationWeight 0: such a power never shows up
+        Assert.DoesNotContain("VFEM2_MerchantGuild", Shipped().AllDefs());
+    }
+
+    [Fact]
     public void Draw_SameSeedSameResult()
     {
         var p = Shipped();

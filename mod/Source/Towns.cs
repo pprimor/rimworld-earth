@@ -96,7 +96,7 @@ namespace RealEarth
             var landsOf = new Dictionary<Faction, HashSet<string>>();
             var continentOf = new Dictionary<Faction, string>();
             var homeOf = new Dictionary<Faction, HashSet<string>>();
-            foreach (Faction f in bases.Select(b => b.Faction).Distinct())
+            foreach (Faction f in Find.FactionManager.AllFactionsListForReading.Where(x => !x.IsPlayer))
                 if (regional && RegionalFactions.TryGet(f, out string[] lands, out string continent, out _))
                 {
                     if (lands.Length > 0) landsOf[f] = new HashSet<string>(lands);
@@ -133,23 +133,28 @@ namespace RealEarth
                     homeOf.TryGetValue(f, out HashSet<string> myHome);
                     // raiders keep to their home lands' towns, then settle next to them (as powers do)
                     HashSet<string> keepTo = myLands ?? myHome;
-                    bool Allowed(Town tw) => keepTo != null ? tw.land != null && keepTo.Contains(tw.land)
-                        : myContinent == null || ContinentOfLand(tw.land) == myContinent;
-                    var options = new List<(Town town, float w)>();
-                    foreach (Town tw in towns)
+                    bool OnContinent(Town tw) => myContinent == null || ContinentOfLand(tw.land) == myContinent;
+                    bool Allowed(Town tw) => keepTo != null ? tw.land != null && keepTo.Contains(tw.land) : OnContinent(tw);
+                    bool TryTown(Func<Town, bool> allowed, out Town picked)
                     {
-                        if (usedTowns.Contains(tw.tile) || !Allowed(tw)) continue;
-                        float w = tw.weight * BaseWeight(f, surface, tw.tile);
-                        if (w > 0f) options.Add((tw, w));
+                        picked = default;
+                        var options = new List<(Town town, float w)>();
+                        foreach (Town tw in towns)
+                        {
+                            if (usedTowns.Contains(tw.tile) || !allowed(tw)) continue;
+                            float w = tw.weight * BaseWeight(f, surface, tw.tile);
+                            if (w > 0f) options.Add((tw, w));
+                        }
+                        while (options.Count > 0)
+                        {
+                            var pick = options.RandomElementByWeight(o => o.w);
+                            options.Remove(pick);
+                            if (TileFinder.IsValidTileForNewSettlement(new PlanetTile(pick.town.tile, surface))) { picked = pick.town; return true; }
+                            usedTowns.Add(pick.town.tile);   // a base placed off-town took its spot
+                        }
+                        return false;
                     }
-                    bool found = false; Town town = default;
-                    while (options.Count > 0 && !found)
-                    {
-                        var pick = options.RandomElementByWeight(o => o.w);
-                        options.Remove(pick);
-                        if (TileFinder.IsValidTileForNewSettlement(new PlanetTile(pick.town.tile, surface))) { town = pick.town; found = true; }
-                        else usedTowns.Add(pick.town.tile);   // a base placed off-town took its spot
-                    }
+                    bool found = TryTown(Allowed, out Town town);
                     if (found)
                     {
                         usedTowns.Add(town.tile);
@@ -161,14 +166,22 @@ namespace RealEarth
                     {
                         // a power with no town left settles near one of its lands' towns, else anywhere
                         PlanetTile t = PlanetTile.Invalid;
+                        bool near = false;
                         if (keepTo != null)
                             foreach (Town tw in allTowns.Where(x => x.land != null && keepTo.Contains(x.land)).InRandomOrder())
-                                if (TileFinder.TryFindPassableTileWithTraversalDistance(new PlanetTile(tw.tile, surface), 1, 6, out t,
-                                        x => TileFinder.IsValidTileForNewSettlement(x))) break;
-                        if (!t.Valid)
+                                if (TileFinder.TryFindPassableTileWithTraversalDistance(new PlanetTile(tw.tile, surface), 1, 6, out PlanetTile nt,
+                                        x => TileFinder.IsValidTileForNewSettlement(x))) { t = nt; near = true; break; }
+                        // a raider whose home is full takes a town elsewhere on its continent
+                        if (!near && myHome != null && TryTown(OnContinent, out Town ct))
+                        {
+                            usedTowns.Add(ct.tile);
+                            t = new PlanetTile(ct.tile, surface);
+                            near = true;
+                        }
+                        if (!near)
                         {
                             t = TileFinder.RandomSettlementTileFor(surface, f);
-                            if (myLands != null && t.Valid) outside++;
+                            if (keepTo != null && t.Valid) outside++;
                         }
                         if (!t.Valid) { lost++; continue; }
                         s.Tile = t;
@@ -183,10 +196,12 @@ namespace RealEarth
 
             int moved = MoveStrandedObjects(world, surface, oldTile);
             Diag.Note($"[Real Earth] faction bases: {atTowns} at real towns, {elsewhere} elsewhere on the real land"
-                + (outside > 0 ? $", {outside} of regional powers outside their lands" : "")
+                + (outside > 0 ? $", {outside} of regional factions outside their lands and continent" : "")
                 + (lost > 0 ? $", {lost} with no room (removed)" : "")
                 + (renamed > 0 ? $", {renamed} named after their town" : "")
                 + (moved > 0 ? $"; {moved} faction objects moved off the water" : "") + ".");
+            foreach (Faction f in landsOf.Keys.Concat(homeOf.Keys).Where(f => !perPower.ContainsKey(f)))
+                Diag.Error($"[Real Earth]   {f.Name}: no bases");
             foreach (var kv in perPower.OrderByDescending(kv => kv.Value))
                 Diag.Note($"[Real Earth]   {kv.Key.Name}: {kv.Value} bases");
         }

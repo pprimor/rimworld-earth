@@ -80,12 +80,12 @@
   <!-- local powers -->
   <power lands="portugal" def="OutlanderCivil" name="Lusitanian Republic"/>
   <power lands="castile" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Castilian Crown" fallbackName="Castilian League"/>
-  <power lands="catalonia" def="VFEM2_MerchantGuild" fallback="OutlanderCivil" name="Catalan Guilds" fallbackName="Catalan Towns"/>
+  <power lands="catalonia" def="OutlanderCivil" name="Catalan Guilds"/>
   <power lands="france" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Kingdom of the Loire" fallbackName="Loire Commonwealth"/>
   <power lands="low_countries" def="SettlerCivil" fallback="OutlanderCivil" name="Free Cities of the Delta"/>
   <power lands="britain" def="SettlerCivil" fallback="OutlanderCivil" name="Albion Settlements"/>
   <power lands="ireland" def="TribeCivil" name="Eire Clans"/>
-  <power lands="germany" def="VFEM2_MerchantGuild" fallback="OutlanderCivil" name="Hanse of the Rhine" fallbackName="Rhine Towns"/>
+  <power lands="germany" def="OutlanderCivil" name="Hanse of the Rhine"/>
   <power lands="alpine" def="SettlerCivil" fallback="OutlanderCivil" name="Free Cantons"/>
   <power lands="italy" def="VFEC_CentralRepublic" fallback="OutlanderCivil" name="Latin Concord"/>
   <power lands="norden" def="VFEM2_ClanRough" fallback="TribeRough" name="Northmark Clans"/>
@@ -98,11 +98,11 @@
   <power lands="muscovy" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Muscovite Tsardom" fallbackName="Muscovite Union"/>
   <power lands="anatolia" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Anatolian Sultanate" fallbackName="Anatolian Pact"/>
   <power lands="caucasus" def="VFEM2_ClanRough" fallback="TribeRough" name="Mountain Princes"/>
-  <power lands="levant" def="VFEM2_MerchantGuild" fallback="OutlanderCivil" name="Levantine Free Ports"/>
+  <power lands="levant" def="OutlanderCivil" name="Levantine Free Ports"/>
   <power lands="mesopotamia" def="OutlanderCivil" name="Two Rivers Pact"/>
   <power lands="persia" def="OutlanderCivil" name="Persian Satrapies"/>
   <power lands="arabia" def="TribeCivil" name="Sands Confederacy"/>
-  <power lands="turan" def="VFEM2_MerchantGuild" fallback="OutlanderCivil" name="Silk Road Caravanserai" fallbackName="Silk Road Towns"/>
+  <power lands="turan" def="OutlanderCivil" name="Silk Road Caravanserai"/>
   <power lands="khorasan" def="TribeRough" name="Khyber Clans"/>
   <power lands="hindustan" def="OutlanderCivil" name="Gangetic Union"/>
   <power lands="deccan" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Deccan Princely States" fallbackName="Deccan League"/>
@@ -162,11 +162,11 @@
   <power lands="hindustan deccan bengal" def="OutlanderCivil" name="Bharat Union"/>
   <power lands="north_china south_china" def="OutlanderCivil" name="Celestial Remnant"/>
   <power lands="korea japan" def="SettlerCivil" fallback="OutlanderCivil" name="Eastern Sea Compact"/>
-  <power lands="nusantara philippines" def="VFEM2_MerchantGuild" fallback="OutlanderCivil" name="Spice Islands League" fallbackName="Spice Islands"/>
+  <power lands="nusantara philippines" def="OutlanderCivil" name="Spice Islands League"/>
   <power lands="siberia_west siberia_east" def="SettlerRough" fallback="OutlanderRough" name="Siberian Line"/>
   <power lands="maghreb egypt" def="OutlanderCivil" name="Maghreb and Nile Pact"/>
   <power lands="sahel guinea_coast" def="VFEM2_KingdomCivil" fallback="OutlanderCivil" name="Mali Revival" fallbackName="Mali Union"/>
-  <power lands="east_africa nile_horn" def="VFEM2_MerchantGuild" fallback="OutlanderCivil" name="Swahili League" fallbackName="Swahili Towns"/>
+  <power lands="east_africa nile_horn" def="OutlanderCivil" name="Swahili League"/>
   <power lands="cape zambezi" def="TribeCivil" name="Southern Kin"/>
   <power lands="us_northeast us_plains us_south" def="OutlanderCivil" name="Atlantic Union"/>
   <power lands="us_west alaska" def="OutlanderCivil" name="Pacific States"/>
