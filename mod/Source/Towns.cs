@@ -194,7 +194,7 @@ namespace RealEarth
             }
             finally { Rand.PopState(); }
 
-            int moved = MoveStrandedObjects(world, surface, oldTile);
+            int moved = MoveStrandedObjects(world, surface, oldTile, allTowns);
             Diag.Note($"[Real Earth] faction bases: {atTowns} at real towns, {elsewhere} elsewhere on the real land"
                 + (outside > 0 ? $", {outside} of regional factions outside their lands and continent" : "")
                 + (lost > 0 ? $", {lost} with no room (removed)" : "")
@@ -245,7 +245,7 @@ namespace RealEarth
         /// Other generated world objects of the factions (traders' caravans and the like) were
         /// placed on the random world too; any now at sea or on impassable ground goes to one of
         /// its faction's bases.
-        private static int MoveStrandedObjects(World world, SurfaceLayer surface, Dictionary<Settlement, PlanetTile> oldTile)
+        private static int MoveStrandedObjects(World world, SurfaceLayer surface, Dictionary<Settlement, PlanetTile> oldTile, List<Town> towns)
         {
             int moved = 0;
             foreach (WorldObject o in world.worldObjects.AllWorldObjects.ToList())
@@ -255,8 +255,17 @@ namespace RealEarth
                 if (!tile.WaterCovered && tile.hilliness != Hilliness.Impassable) continue;
                 Settlement home = world.worldObjects.AllWorldObjects.OfType<Settlement>()
                     .Where(s => s.Faction == o.Faction).RandomElementWithFallback();
-                if (home == null) continue;
-                o.Tile = home.Tile;
+                if (home != null) o.Tile = home.Tile;
+                else
+                {
+                    // a faction with no bases (VFE Medieval's travelling merchant guild): the nearest real town
+                    PlanetTile from = o.Tile;
+                    var near = towns.Select(t => new PlanetTile(t.tile, surface))
+                        .Where(t => !surface[t.tileId].WaterCovered)
+                        .OrderBy(t => Find.WorldGrid.ApproxDistanceInTiles(from, t)).Take(1).ToList();
+                    if (near.Count == 0) continue;
+                    o.Tile = near[0];
+                }
                 moved++;
             }
             return moved;
