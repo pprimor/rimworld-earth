@@ -207,4 +207,5 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
             edges[k] = max(edges.get(k, -1), grade)
     print(f"roads: {len(real)} real road links on the tiles, {len(hub_tiles)} hub towns, "
           f"{len(links)} hub links: {made} routed, {skipped} without a road")
-    return {k: ROAD_DEF[c] for k, c in edges.items()}
+    towns = list(zip(hub_tiles, hub_names, hub_pop))     # also where faction bases go (the mod)
+    return {k: ROAD_DEF[c] for k, c in edges.items()}, towns

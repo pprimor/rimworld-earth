@@ -26,6 +26,30 @@ namespace RealEarth
         }
     }
 
+    /// Real Earth's own report of the last world it set up, also in <SaveData>/RealEarth.log
+    /// (1.7 keeps no log file of its own), so a problem can be read back without dev mode.
+    internal static class Diag
+    {
+        private static string Path => System.IO.Path.Combine(GenFilePaths.SaveDataFolderPath, "RealEarth.log");
+
+        public static void Start()
+        {
+            try { File.WriteAllText(Path, $"Real Earth {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { }
+        }
+
+        public static void Note(string msg)
+        {
+            Log.Message(msg);
+            try { File.AppendAllText(Path, msg + "\n"); } catch { }
+        }
+
+        public static void Error(string msg)
+        {
+            Log.Error(msg);
+            try { File.AppendAllText(Path, "ERROR " + msg + "\n"); } catch { }
+        }
+    }
+
     /// Map labels break where their name has a line break: saved as \n in the world file (the
     /// game turns it into a break on load), or typed as \n into Worldbuilder's name field (shown
     /// as a break right away). Only map labels are wrapped at Threshold, so other text is untouched.
@@ -97,12 +121,18 @@ namespace RealEarth
             TileDump.TryDump();
         }
 
-        public void LoadFrom(string climateXmlPath, SurfaceLayer surface)
+        /// A preset can come from anyone: no DTDs or external entities.
+        public static XmlDocument LoadXml(string path)
         {
-            // A preset can come from anyone: no DTDs or external entities.
             var doc = new XmlDocument { XmlResolver = null };
             var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
-            using (XmlReader reader = XmlReader.Create(climateXmlPath, settings)) doc.Load(reader);
+            using (XmlReader reader = XmlReader.Create(path, settings)) doc.Load(reader);
+            return doc;
+        }
+
+        public void LoadFrom(string climateXmlPath, SurfaceLayer surface)
+        {
+            var doc = LoadXml(climateXmlPath);
             int n = int.Parse(doc.SelectSingleNode("//tilesCount").InnerText);
             if (n != surface.TilesCount)
             {
@@ -283,6 +313,7 @@ namespace RealEarth
                 if (dir == null) return;
                 string climate = Path.Combine(dir, ClimateFile);
                 if (!File.Exists(climate)) return;
+                Diag.Start();
 
                 // Look the component up directly: GetComponent<T> is rewritten by Performance
                 // Optimizer and is not safe this early in world creation.
@@ -349,6 +380,9 @@ namespace RealEarth
 
                 Compat.InvalidateGL();
 
+                step = "place faction bases";
+                TownPlacement.PlaceBases(__instance, preset, WorldComponent_RealEarthClimate.LoadXml(climate));
+
                 int withMutators = 0, riverTiles = 0;
                 var counts = new System.Collections.Generic.Dictionary<string, int>();
                 foreach (Tile t in surface.Tiles)
@@ -363,12 +397,12 @@ namespace RealEarth
                 }
                 if (Prefs.DevMode)
                     Log.Message("[Real Earth] river tiles: " + riverTiles + "; features: " + string.Join(", ", System.Linq.Enumerable.Select(counts, kv => kv.Key + "=" + kv.Value)));
-                Log.Message($"[Real Earth] '{preset.name}' loaded: real climate {(comp.Active ? "on" : "OFF")}, {labels} map labels, "
+                Diag.Note($"[Real Earth] '{preset.name}' loaded: real climate {(comp.Active ? "on" : "OFF")}, {labels} map labels, "
                     + $"{WorldComponent_RealEarthClimate.ModBiomeTiles} tiles with mod biomes, {deltas} river deltas, {dryLakes} dry lakes, tile features on {withMutators} tiles.");
             }
             catch (Exception e)
             {
-                Log.Error($"[Real Earth] failed at step '{step}': {e}");
+                Diag.Error($"[Real Earth] failed at step '{step}': {e}");
             }
         }
     }

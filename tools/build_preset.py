@@ -1824,6 +1824,8 @@ def preset_xml(name, biomes):
 \t\t<persistentRandomValue>1543835476</persistentRandomValue>
 \t\t<overallRainfall>Normal</overallRainfall>
 \t\t<overallTemperature>Normal</overallTemperature>
+\t\t<overallPopulation>Normal</overallPopulation>
+\t\t<landmarkDensity>Normal</landmarkDensity>
 \t\t<initialMapSize>(250, 1, 250)</initialMapSize>
 \t\t<factions IsNull="True" />
 \t</worldInfo>
@@ -2059,9 +2061,9 @@ def main():
     sv, sc_ = np.unique([tuple(r) for r in stones[land_mask]], axis=0, return_counts=True)
     print("stones (top combos):", [("+".join(STONES[i] for i in r if i != 255), int(c)) for r, c in sorted(zip(sv.tolist(), sc_), key=lambda x: -x[1])[:8]])
     import roads as roads_mod
-    road_edges = {}
+    road_edges, towns = {}, []
     if (ROOT / "data/ne_10m_roads.geojson").exists():
-        road_edges = roads_mod.build_roads(roads_mod.load_road_lines(ROOT / "data/ne_10m_roads.geojson", REGION),
+        road_edges, towns = roads_mod.build_roads(roads_mod.load_road_lines(ROOT / "data/ne_10m_roads.geojson", REGION),
                                            roads_mod.load_hubs(ROOT / "data/ne_10m_populated_places.geojson", REGION),
                                            lon, lat, nbrs, ~is_water & in_region, land_ids, trace_tiles, lonlat_to_xyz, cKDTree)
         print("road links:", {d: sum(1 for v in road_edges.values() if v == d) for d in roads_mod.ROAD_DEF.values()},
@@ -2126,6 +2128,8 @@ def main():
         f.write(f"\t<biomesDeflate>{deflate_b64(biome_alt.tobytes())}</biomesDeflate>\n")
         f.write("\t<stoneNames>" + "".join(f"<li>{x}</li>" for x in STONES) + "</stoneNames>\n")
         f.write(f"\t<stonesDeflate>{deflate_b64(stones.tobytes())}</stonesDeflate>\n")
+        # real towns (the road hubs): the mod moves the factions' bases onto them, biggest towns first
+        f.write("\t<towns>" + "".join(f"<li>{tt} {int(pop or 0)} {escape(name)}</li>" for tt, name, pop in towns) + "</towns>\n")
         f.write("</realEarthClimate>\n")
 
     used = [b for b in sorted(CORE_BIOMES) if ("biome", b) in defs and (biome == bh(b)).any()]
