@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Source/RegionalCore.cs" Link="RegionalCore.cs" />
+    <Compile Include="../Source/FaunaCore.cs" Link="FaunaCore.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />

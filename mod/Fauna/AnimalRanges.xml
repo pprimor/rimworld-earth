@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where wild animals live on the real Earth. race = ThingDef defName; continents from:
+     europe asia africa americas oceania antarctica (south of 60S); hemisphere = north|south.
+     A race not listed (pets, farm animals, fantasy creatures) may appear wherever its biome allows. -->
+<RealEarthFauna>
+  <!-- Core -->
+  <animal race="Alpaca" continents="americas"/>
+  <animal race="Bear_Grizzly" continents="americas europe asia"/>
+  <animal race="Bear_Polar" continents="americas europe asia" hemisphere="north"/>
+  <animal race="Bison" continents="americas europe"/>
+  <animal race="Capybara" continents="americas"/>
+  <animal race="Caribou" continents="americas europe asia"/>
+  <animal race="Cassowary" continents="oceania"/>
+  <animal race="Chinchilla" continents="americas"/>
+  <animal race="Cobra" continents="asia africa"/>
+  <animal race="Cougar" continents="americas"/>
+  <animal race="Deer" continents="europe asia americas"/>
+  <animal race="Dromedary" continents="africa asia oceania"/>
+  <animal race="Elephant" continents="africa asia"/>
+  <animal race="Elk" continents="americas europe asia"/>
+  <animal race="Emu" continents="oceania"/>
+  <animal race="Fox_Arctic" continents="americas europe asia" hemisphere="north"/>
+  <animal race="Fox_Fennec" continents="africa asia"/>
+  <animal race="Gazelle" continents="africa asia"/>
+  <animal race="Ibex" continents="europe asia africa"/>
+  <animal race="Iguana" continents="americas"/>
+  <animal race="Lynx" continents="europe asia americas"/>
+  <animal race="Megasloth" continents="americas"/>
+  <animal race="Monkey" continents="africa asia americas"/>
+  <animal race="Ostrich" continents="africa"/>
+  <animal race="Panther" continents="africa asia americas"/>
+  <animal race="Raccoon" continents="americas"/>
+  <animal race="Rhinoceros" continents="africa asia"/>
+  <animal race="Snowhare" continents="americas europe asia"/>
+  <animal race="Turkey" continents="americas"/>
+  <animal race="WildBoar" continents="europe asia africa"/>
+  <animal race="Wolf_Arctic" continents="americas europe asia" hemisphere="north"/>
+  <animal race="Wolf_Timber" continents="americas europe asia"/>
+  <animal race="Yak" continents="asia"/>
+  <!-- Medieval Overhaul (its fantasy creatures and farm breeds stay everywhere) -->
+  <animal race="DankPyon_NorthernBoar" continents="europe asia"/>
+  <animal race="DankPyon_Hyena" continents="africa asia"/>
+  <animal race="DankPyon_LargeCobraForest" continents="asia africa"/>
+  <animal race="DankPyon_LargeCobraCave" continents="asia africa"/>
+  <!-- ReGrowth 2 (its prehistoric and fantasy animals stay everywhere: switch them off in its settings) -->
+  <animal race="RG_Dodo" continents="africa"/>
+  <animal race="RG_KiwiBird" continents="oceania"/>
+  <!-- Vanilla Animals Expanded -->
+  <animal race="AEXP_Alligator" continents="americas asia"/>
+  <animal race="AEXP_Anaconda" continents="americas"/>
+  <animal race="AEXP_ArcticCoyote" continents="americas" hemisphere="north"/>
+  <animal race="AEXP_Badger" continents="europe asia americas africa"/>
+  <animal race="AEXP_Beaver" continents="americas europe asia"/>
+  <animal race="AEXP_BlackBear" continents="americas asia"/>
+  <animal race="AEXP_Camel" continents="asia"/>
+  <animal race="AEXP_Cheetah" continents="africa asia"/>
+  <animal race="AEXP_Coyote" continents="americas"/>
+  <animal race="AEXP_Crocodile" continents="africa asia oceania americas"/>
+  <animal race="AEXP_DesertTortoise" continents="americas"/>
+  <animal race="AEXP_GilaMonster" continents="americas"/>
+  <animal race="AEXP_Giraffe" continents="africa"/>
+  <animal race="AEXP_Gorilla" continents="africa"/>
+  <animal race="AEXP_Hedgehog" continents="europe asia africa"/>
+  <animal race="AEXP_Hippopotamus" continents="africa"/>
+  <animal race="AEXP_Hyena" continents="africa asia"/>
+  <animal race="AEXP_IndianElephant" continents="asia"/>
+  <animal race="AEXP_Jaguar" continents="americas"/>
+  <animal race="AEXP_Kangaroo" continents="oceania"/>
+  <animal race="AEXP_Koala" continents="oceania"/>
+  <animal race="AEXP_Lemur" continents="africa"/>
+  <animal race="AEXP_Lion" continents="africa asia"/>
+  <animal race="AEXP_Mandrill" continents="africa"/>
+  <animal race="AEXP_MegaWolverine" continents="americas europe asia"/>
+  <animal race="AEXP_Moose" continents="americas europe asia"/>
+  <animal race="AEXP_Muskox" continents="americas europe asia" hemisphere="north"/>
+  <animal race="AEXP_Otter" continents="europe asia africa americas"/>
+  <animal race="AEXP_Penguin" continents="antarctica oceania africa americas" hemisphere="south"/>
+  <animal race="AEXP_Platypus" continents="oceania"/>
+  <animal race="AEXP_Porcupine" continents="americas europe asia africa"/>
+  <animal race="AEXP_Rattlesnake" continents="americas"/>
+  <animal race="AEXP_RedPanda" continents="asia"/>
+  <animal race="AEXP_Tapir" continents="americas asia"/>
+  <animal race="AEXP_Tiger" continents="asia"/>
+  <animal race="AEXP_Walrus" continents="americas europe asia" hemisphere="north"/>
+  <animal race="AEXP_Wildebeest" continents="africa"/>
+  <animal race="AEXP_Zebra" continents="africa"/>
+  <!-- Vanilla Animals Expanded - Endangered -->
+  <animal race="AEXP_AfricanWildDog" continents="africa"/>
+  <animal race="AEXP_BlackFootedFerret" continents="americas"/>
+  <animal race="AEXP_BlackRhino" continents="africa"/>
+  <animal race="AEXP_Bonobo" continents="africa"/>
+  <animal race="AEXP_Moa" continents="oceania"/>
+  <animal race="AEXP_Panda" continents="asia"/>
+  <animal race="AEXP_Pangolin" continents="africa"/>
+  <animal race="AEXP_Quagga" continents="africa"/>
+  <animal race="AEXP_RockhopperPenguin" continents="antarctica oceania africa americas" hemisphere="south"/>
+  <animal race="AEXP_TasmanianDevil" continents="oceania"/>
+  <animal race="AEXP_Thylacine" continents="oceania"/>
+</RealEarthFauna>

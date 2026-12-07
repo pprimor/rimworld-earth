@@ -42,7 +42,7 @@ checks (each named river must reach its real mouth).
 
 Mod: `cd mod/Source && dotnet build -c Release` builds `mod/1.7/Assemblies/RealEarth.dll` (.NET 10,
 against the 1.7 game in `RimWorld.app/Contents/MacOS`). Install by copying `mod/About`, `mod/1.7`,
-`mod/Factions`, `mod/Worldbuilder`, `mod/Credits.txt` and `mod/LICENSE.txt` into `<RimWorld>/Mods/RealEarth/` (1.7 reads local mods
+`mod/Factions`, `mod/Fauna`, `mod/Worldbuilder`, `mod/Credits.txt` and `mod/LICENSE.txt` into `<RimWorld>/Mods/RealEarth/` (1.7 reads local mods
 there; copies, not links; restart the game). That folder is also what gets uploaded. 1.6 is not
 supported: its DLL was a .NET 4.8 build that the current source no longer targets.
 
