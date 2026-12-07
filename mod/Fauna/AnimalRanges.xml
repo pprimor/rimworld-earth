@@ -96,4 +96,10 @@
   <animal race="AEXP_RockhopperPenguin" continents="antarctica oceania africa americas" hemisphere="south"/>
   <animal race="AEXP_TasmanianDevil" continents="oceania"/>
   <animal race="AEXP_Thylacine" continents="oceania"/>
+  <!-- Vanilla Animals Expanded - Royal Animals (angora rabbit, quail, crane and megachicken stay everywhere) -->
+  <animal race="VAERoy_Orangutan" continents="asia"/>
+  <animal race="VAERoy_RoyalTiger" continents="asia"/>
+  <animal race="VAERoy_Peacock" continents="asia africa"/>
+  <animal race="VAERoy_Pheasant" continents="europe asia americas"/>
+  <animal race="VAERoy_Swan" continents="europe asia americas oceania"/>
 </RealEarthFauna>
