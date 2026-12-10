@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where wild plants grow on the real Earth (native ranges). def = plant ThingDef defName;
+     continents from: europe asia africa americas oceania antarctica (south of 60S);
+     hemisphere = north|south. A plant not listed (grass, bushes, palms, cypress, fictional plants
+     such as healroot, ambrosia or witchwood) may grow wherever its biome allows. A map never loses
+     all of its trees: if none of its biome's trees is native there, it keeps them all. -->
+<RealEarthFlora>
+  <!-- Core -->
+  <plant def="Plant_Clivia" continents="africa" hemisphere="south"/>
+  <plant def="Plant_Rafflesia" continents="asia"/>
+  <plant def="Plant_TreeCecropia" continents="americas"/>
+  <plant def="Plant_TreeTeak" continents="asia"/>
+  <plant def="Plant_Alocasia" continents="asia oceania"/>
+  <plant def="Plant_Agave" continents="americas"/>
+  <plant def="Plant_SaguaroCactus" continents="americas" hemisphere="north"/>
+  <plant def="Plant_PincushionCactus" continents="americas"/>
+  <plant def="Plant_TreeDrago" continents="africa asia" hemisphere="north"/>
+  <plant def="Plant_TreeBamboo" continents="asia africa americas oceania"/>
+  <plant def="Plant_Lotus" continents="asia oceania americas"/>
+  <plant def="Plant_Fireweed" continents="europe asia americas" hemisphere="north"/>
+  <plant def="Plant_TreeBirch" continents="europe asia americas" hemisphere="north"/>
+  <plant def="Plant_TreeMaple" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="Plant_TreeOak" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="Plant_TreePine" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="Plant_TreePoplar" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="Plant_TreeWillow" continents="europe asia africa americas"/>
+
+  <!-- ReGrowth 2 -->
+  <plant def="RG_Plant_Bromeliad" continents="americas"/>
+  <plant def="RG_Plant_Plumeria" continents="americas"/>
+  <plant def="RG_Plant_TigerLily" continents="asia"/>
+  <plant def="RG_FlowerCactus" continents="americas"/>
+  <plant def="RG_Plant_TreeAspenRed" continents="europe asia americas" hemisphere="north"/>
+  <plant def="RG_Plant_TreeAspenYellow" continents="europe asia americas" hemisphere="north"/>
+  <plant def="RG_Plant_TreeWhiteWillow" continents="europe asia africa" hemisphere="north"/>
+  <plant def="RG_Plant_BlueTreePine" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="RG_Plant_OrangeTreePine" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="RG_Plant_LargeTreePine" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="RG_Tree_TundraTreePine" continents="europe asia americas" hemisphere="north"/>
+  <plant def="RG_Plant_TundraCotton" continents="europe asia americas" hemisphere="north"/>
+  <plant def="RG_Plant_Raspberry" continents="europe asia americas" hemisphere="north"/>
+  <plant def="RG_Plant_TemperateIvy" continents="europe asia africa" hemisphere="north"/>
+
+  <!-- Medieval Overhaul -->
+  <plant def="DankPyon_GreatOak" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="DankPyon_GreatFir" continents="europe asia americas africa" hemisphere="north"/>
+  <plant def="DankPyon_Plant_PoppyWild" continents="europe asia africa" hemisphere="north"/>
+  <plant def="DankPyon_Plant_FlyAgaricWild" continents="europe asia americas" hemisphere="north"/>
+  <!-- Vanilla Plants Expanded (+ Succulents): fruit trees and succulents it adds to biomes -->
+  <plant def="VCE_OrangeTree" continents="asia"/>
+  <plant def="VCE_BananaTree" continents="asia oceania"/>
+  <plant def="VCE_AppleTree" continents="europe asia americas" hemisphere="north"/>
+  <plant def="VCE_CherryTree" continents="europe asia americas" hemisphere="north"/>
+  <plant def="VCE_PeachTree" continents="asia"/>
+  <plant def="VCE_PearTree" continents="europe asia africa" hemisphere="north"/>
+  <plant def="VCE_PlumTree" continents="europe asia americas" hemisphere="north"/>
+  <plant def="VCE_BearBerryBush" continents="europe asia americas" hemisphere="north"/>
+  <plant def="VCE_Opuntia" continents="americas"/>
+  <plant def="VCE_Plant_AloeVera" continents="africa asia"/>
+  <plant def="VCE_Plant_BunnyEarsCactus" continents="americas" hemisphere="north"/>
+  <plant def="VCE_Plant_Echeveria" continents="americas"/>
+  <plant def="VCE_Plant_FairyWashboard" continents="africa" hemisphere="south"/>
+  <plant def="VCE_Plant_JadePlant" continents="africa" hemisphere="south"/>
+  <plant def="VCE_Plant_PeyotePlant" continents="americas" hemisphere="north"/>
+  <plant def="VCE_Plant_PincushionPlant" continents="americas"/>
+  <plant def="VCE_Plant_SnakePlant" continents="africa"/>
+</RealEarthFlora>

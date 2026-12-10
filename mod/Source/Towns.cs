@@ -37,6 +37,7 @@ namespace RealEarth
             Settings = GetSettings<RealEarthSettings>();
             RegionalFactions.Load(content.RootDir);
             RealEarthFauna.Load(content.RootDir);
+            RealEarthFlora.Load(content.RootDir);
         }
 
         public override string SettingsCategory() => "Real Earth";

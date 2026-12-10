@@ -13,12 +13,15 @@ namespace RealEarth.Core
         public IReadOnlyDictionary<string, Range> All => ranges;
         private readonly Dictionary<string, Range> ranges = new Dictionary<string, Range>();
 
-        public static FaunaRanges Parse(XmlDocument doc)
+        public static FaunaRanges Parse(XmlDocument doc) => Parse(doc, "animal", "race");
+
+        /// The same format for any kind of def: plants are &lt;plant def="..."/&gt; (Flora/PlantRanges.xml).
+        public static FaunaRanges Parse(XmlDocument doc, string element, string key)
         {
             var r = new FaunaRanges();
-            foreach (XmlElement e in doc.DocumentElement.SelectNodes("animal"))
+            foreach (XmlElement e in doc.DocumentElement.SelectNodes(element))
             {
-                string race = e.GetAttribute("race");
+                string race = e.GetAttribute(key);
                 if (race.Length == 0) continue;
                 var continents = new HashSet<string>(e.GetAttribute("continents").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
                 string hemi = e.GetAttribute("hemisphere");
