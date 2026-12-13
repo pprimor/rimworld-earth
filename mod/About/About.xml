@@ -24,11 +24,10 @@ Optional (used automatically when loaded):
 - Geological Landforms: real river deltas (with the major delta branches) and salt pans as dry lakes
 - Realistic Planets 2: savanna, steppe, prairie, cold desert, permafrost and oasis tiles
 - Medieval Overhaul: old-growth forests as Dark Forest, and clay where the ground is unconsolidated sediment
-Without them those tiles get the closest core biome.
+Without them those tiles get the closest core biome. With Realistic Planets 2, Real Earth keeps the real seasonal temperature range in place of its latitude model.
 Vanilla Factions Expanded - Classical and Vanilla Factions Expanded - Pirates give some powers and raiders their fitting types; without them they use the core ones.
 
-Mod settings: "Regional factions" off keeps the factions you chose, as before. "Vary factions between worlds" off gives every land its own power in every world.
- With Realistic Planets 2, Real Earth keeps the real seasonal temperature range in place of its latitude model.
+Mod settings: "Regional factions" off keeps the factions you chose, as before. "Vary factions between worlds" off gives every land its own power in every world. "Native animals" and "Native plants" off give each biome its full list of animals or plants everywhere; they work on existing saves too.
 
 Data: NOAA ETOPO1, WorldClim 2, Beck et al. Koppen-Geiger, RESOLVE Ecoregions 2017, GLWD v2, NSIDC Sea Ice Index, GLiM, Natural Earth, Wikidata. Full citations and licences in Credits.txt.</description>
   <modDependencies>
