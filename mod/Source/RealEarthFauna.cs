@@ -81,9 +81,11 @@ namespace RealEarth
             catch (Exception e) { towns.Clear(); Log.Error("[Real Earth] could not read the towns for animal ranges: " + e); }
         }
 
+        public static bool AnimalsOn => RealEarthSettingsMod.Settings?.nativeAnimals ?? true;
+
         public static bool Allowed(PawnKindDef kind, PlanetTile tile)
         {
-            if (kind?.race == null) return true;
+            if (kind?.race == null || !AnimalsOn) return true;
             string continent = ContinentOf(tile);
             if (continent == null) return true;
             return Ranges.Allowed(kind.race.defName, continent, Find.WorldGrid.LongLatOf(tile).y);
@@ -155,7 +157,7 @@ namespace RealEarth
         public static void Postfix(ref IEnumerable<PawnKindDef> __result)
         {
             PlanetTile? tile = RealEarthFauna.Context;
-            if (!tile.HasValue || !tile.Value.Valid || RealEarthFauna.ContinentOf(tile.Value) == null) return;
+            if (!tile.HasValue || !tile.Value.Valid || !RealEarthFauna.AnimalsOn || RealEarthFauna.ContinentOf(tile.Value) == null) return;
             PlanetTile t = tile.Value;
             __result = __result.Where(k => RealEarthFauna.Allowed(k, t)).ToList();
         }

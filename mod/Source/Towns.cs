@@ -18,6 +18,10 @@ namespace RealEarth
         public bool regionalFactions = true;
         /// Each world draws which lands survive and who holds them; off: every land, its local power.
         public bool varyFactions = true;
+        /// Wild animals keep to their real continents (Fauna/AnimalRanges.xml).
+        public bool nativeAnimals = true;
+        /// Wild plants keep to their real continents (Flora/PlantRanges.xml).
+        public bool nativePlants = true;
 
         public override void ExposeData()
         {
@@ -25,6 +29,8 @@ namespace RealEarth
             Scribe_Values.Look(ref realTownNames, "realTownNames", false);
             Scribe_Values.Look(ref regionalFactions, "regionalFactions", true);
             Scribe_Values.Look(ref varyFactions, "varyFactions", true);
+            Scribe_Values.Look(ref nativeAnimals, "nativeAnimals", true);
+            Scribe_Values.Look(ref nativePlants, "nativePlants", true);
         }
     }
 
@@ -42,20 +48,41 @@ namespace RealEarth
 
         public override string SettingsCategory() => "Real Earth";
 
+        private const float Indent = 12f;
+
         public override void DoSettingsWindowContents(Rect inRect)
         {
             var list = new Listing_Standard();
             list.Begin(inRect);
+            list.Label("New worlds");
             list.CheckboxLabeled("Regional factions", ref Settings.regionalFactions,
                 "Post-collapse powers descended from real peoples hold real lands (Iberian Compact, Kanto Remnant...), "
                 + "their bases on their lands' towns, their people named like the peoples there. Some lands are lost. "
                 + "Applies to worlds created afterwards.");
+            // Only means something with regional factions on: shown greyed out and indented under it.
+            list.Indent();
+            list.ColumnWidth -= Indent;
+            bool wasEnabled = GUI.enabled;
+            GUI.enabled = Settings.regionalFactions;
             list.CheckboxLabeled("Vary factions between worlds", ref Settings.varyFactions,
                 "Each world draws which lands survive and which powers hold them (the same seed gives the same draw). "
-                + "Off: every land survives, held by its own local power.");
+                + "Off: every land survives, held by its own local power. Needs regional factions. "
+                + "Applies to worlds created afterwards.");
+            GUI.enabled = wasEnabled;
+            list.ColumnWidth += Indent;
+            list.Outdent();
             list.CheckboxLabeled("Name other faction bases after real towns", ref Settings.realTownNames,
                 "Regional factions always name their bases after their towns. With this on, the other factions' bases "
                 + "take their town's name too. Applies to worlds created afterwards.");
+
+            list.Gap();
+            list.Label("Wildlife (existing saves too)");
+            list.CheckboxLabeled("Native animals", ref Settings.nativeAnimals,
+                "Wild animals, herd migrations and manhunter packs keep to the animals of the map's real continent. "
+                + "Off: each biome's full animal list everywhere. Takes effect immediately.");
+            list.CheckboxLabeled("Native plants", ref Settings.nativePlants,
+                "Wild plants keep to the plants of the map's real continent (a map never loses all its trees). "
+                + "Off: each biome's full plant list everywhere. Takes effect on maps generated or loaded afterwards.");
             list.End();
         }
     }

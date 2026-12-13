@@ -31,6 +31,7 @@ namespace RealEarth
         public static void Filter(Map map, Dictionary<ThingDef, float> commonalities)
         {
             if (Ranges == null || map == null || commonalities == null) return;
+            if (!(RealEarthSettingsMod.Settings?.nativePlants ?? true)) return;
             if (filtered.TryGetValue(commonalities, out _)) return;
             filtered.Add(commonalities, null);
 
