@@ -2122,7 +2122,8 @@ def main():
             f.write("\t</features>\n")
         else:
             f.write("\t<features />\n")
-        f.write("\t<landmarks />\n\t<rockTypeOverrides />\n</terrainData>\n")
+        # No <landmarks>: an empty element makes the game log "Cannot fill dictionary because there are no keys".
+        f.write("\t<rockTypeOverrides />\n</terrainData>\n")
 
     with open(out_dir / "RealEarthClimate.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8"?>\n<realEarthClimate>\n')
