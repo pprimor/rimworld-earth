@@ -1,4 +1,4 @@
-"""The 67 lands of the regional factions (docs/superpowers/specs/2026-12-06-regional-factions-design.md):
+"""The 67 lands of the regional factions (docs/regional-factions.md):
 which land a town belongs to, from its country (Natural Earth ADM0_A3), province (ADM1NAME) and
 position. Survival chances, peoples and powers live in mod/Factions/Factions.xml."""
 

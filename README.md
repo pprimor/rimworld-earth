@@ -4,6 +4,20 @@ A RimWorld 1.7 world built from real data: a Worldbuilder preset ("Real Earth") 
 mod (`mod/`, packageId `primor.realearth`) that loads the per-tile climate ranges and stone types,
 places the map labels, and adds tile features after Worldbuilder restores the terrain.
 
+**Just want to play it?** Subscribe on the
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855647317). You don't
+need anything in this repo.
+
+**Here to see how it's made?** The Python in `tools/` samples real elevation, climate, ecosystem,
+rock and wetland maps onto RimWorld's ~30 km tiles and writes a Worldbuilder preset.
+`tools/build_preset.py` does most of the work. The companion mod (`mod/`) adds what a preset can't
+hold, such as per-tile temperature ranges, stone types, labels and regional factions. The scripts
+run with [uv](https://docs.astral.sh/uv/), which installs each script's own dependencies.
+The raw datasets are too big to keep in git, so a full build needs them downloaded first: see
+[Data](#data). The tile grid comes from a small helper mod (`helper/`) that dumps it from the
+running game. The regional factions are described in [docs/regional-factions.md](docs/regional-factions.md).
+This is a personal project, so expect rough edges.
+
 The preset uses core biomes only. Picks that need a biome mod (Realistic Planets 2: savanna, steppe,
 prairie, cold desert, permafrost, oasis; Medieval Overhaul: Dark Forest) go in a separate layer of
 `RealEarthClimate.xml`, which the mod applies at world creation where those defs are loaded.
@@ -67,4 +81,4 @@ downloaded and ignored by git:
 
 ## Licence
 
-The mod is MIT (`mod/LICENSE.txt`). Each data source keeps its own licence: see the table above and `mod/Credits.txt`.
+Code, preset and map labels are MIT (`LICENSE`, also shipped as `mod/LICENSE.txt`). Each data source keeps its own licence: see the table above and `mod/Credits.txt`.

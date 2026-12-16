@@ -12,7 +12,7 @@ decomp/
 # Build outputs and tooling
 **/obj/
 **/bin/
-*/1.7/Assemblies/*.dll
+*/*/Assemblies/*.dll
 tools/.bin/
 __pycache__/
 .DS_Store

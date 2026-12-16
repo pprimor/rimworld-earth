@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Real Earth regional factions: the lands a world may keep, the powers that may hold them,
-     and the raiders of each continent. See docs/superpowers/specs/2026-12-06-regional-factions-design.md.
+     and the raiders of each continent. See docs/regional-factions.md.
      survive: chance the land is not lost; peoples: name lists by today's population share.
      A power with one land is that land's local power; with several, a union. -->
 <RealEarthFactions unionChance="0.9">
