@@ -62,3 +62,19 @@ def test_nearest_land_fills_unknown_country():
 def test_names_are_escaped():
     from xml.sax.saxutils import escape
     assert escape("A & B <x>") == "A &amp; B &lt;x&gt;"
+
+
+def test_natural_earth_places_already_in_towns_are_left_out():
+    import roads
+    towns = [(5, "Hub", 1000, "a")]          # the hub, snapped onto a road tile
+    places = [(6, "Hub", 1000, "a"), (7, "Other", 10, "a")]
+    assert [p[1] for p in roads.not_in_towns(places, towns)] == ["Other"]
+
+
+def test_geonames_copies_of_a_natural_earth_town_are_dropped():
+    import numpy as np, roads
+    lon = np.array([0.0, 0.0, 0.0])
+    lat = np.array([0.0, 0.4, 2.0])          # tile 1 ~44 km from tile 0, tile 2 ~222 km
+    ne = [(0, "Ankara", 3_500_000, "anatolia")]
+    extra = [(1, "Ankara", 3_000_000, "anatolia"), (2, "Ankara", 5000, "anatolia"), (1, "Polatlı", 90000, "anatolia")]
+    assert [(p[0], p[1]) for p in roads.drop_copies(extra, ne, lon, lat)] == [(2, "Ankara"), (1, "Polatlı")]

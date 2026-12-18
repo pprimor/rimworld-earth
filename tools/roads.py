@@ -112,6 +112,26 @@ def more_towns(towns, places):
     return out
 
 
+def not_in_towns(places, towns):
+    """Natural Earth places that are not already one of `towns` (a hub snapped onto a road tile
+    sits on another tile than its own record: match by name and population, not tile)."""
+    have = {(t[1], t[2]) for t in towns}
+    return [p for p in places if (p[1], p[2]) not in have]
+
+
+def drop_copies(extra, sites, lon, lat, km=60.0):
+    """GeoNames places minus the copies of a Natural Earth site: same name (case ignored) on a
+    tile within `km` of the site's tile. Items (tile, name, pop, land); lon/lat by tile id."""
+    by_name = {}
+    for s in sites:
+        by_name.setdefault(s[1].casefold(), []).append(s[0])
+    cos_max = np.cos(km / 6371.0)
+    def near(a, b):
+        la, lb, d = np.radians(lat[a]), np.radians(lat[b]), np.radians(lon[a] - lon[b])
+        return np.sin(la) * np.sin(lb) + np.cos(la) * np.cos(lb) * np.cos(d) >= cos_max
+    return [p for p in extra if not any(near(p[0], t) for t in by_name.get(p[1].casefold(), ()))]
+
+
 def nearest_land(places, ref):
     """Places (tile, name, pop, land, lon, lat) whose land is "-" take the land of the nearest
     reference point (lon, lat, land) that has one; the others are kept as they are."""
@@ -270,7 +290,9 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
             if di > 0.0075: continue   # chord on the unit sphere: ~48 km
             extra.append((int(land_ids[i]), name, pop, land_of(adm0, adm1, x, y) or "-", x, y))
         extra = [p[:4] for p in nearest_land(extra, ref)]
-    more = more_towns(towns, places + extra)
-    n_ne = sum(1 for _ in more_towns(towns, places))
+    ne_rest = not_in_towns(places, towns)
+    extra = drop_copies(extra, towns + ne_rest, lon, lat)
+    more = more_towns(towns, ne_rest + extra)
+    n_ne = sum(1 for _ in more_towns(towns, ne_rest))
     print(f"roads: {len(more)} more towns ({n_ne} Natural Earth, {len(more) - n_ne} GeoNames)")
     return {k: ROAD_DEF[c] for k, c in edges.items()}, towns, more
