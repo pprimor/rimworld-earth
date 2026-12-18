@@ -2068,11 +2068,17 @@ def main():
     sv, sc_ = np.unique([tuple(r) for r in stones[land_mask]], axis=0, return_counts=True)
     print("stones (top combos):", [("+".join(STONES[i] for i in r if i != 255), int(c)) for r, c in sorted(zip(sv.tolist(), sc_), key=lambda x: -x[1])[:8]])
     import roads as roads_mod
-    road_edges, towns = {}, []
+    road_edges, towns, more_towns = {}, [], []
     if (ROOT / "data/ne_10m_roads.geojson").exists():
-        road_edges, towns = roads_mod.build_roads(roads_mod.load_road_lines(ROOT / "data/ne_10m_roads.geojson", REGION),
+        import geonames
+        gn_dir = ROOT / "data/geonames"
+        gn = geonames.load_places(gn_dir, REGION) if (gn_dir / "cities1000.txt").exists() else []
+        if not gn: print("GeoNames towns skipped (run tools/fetch_geonames.py)")
+        road_edges, towns, more_towns = roads_mod.build_roads(roads_mod.load_road_lines(ROOT / "data/ne_10m_roads.geojson", REGION),
                                            roads_mod.load_hubs(ROOT / "data/ne_10m_populated_places.geojson", REGION),
-                                           lon, lat, nbrs, ~is_water & in_region, land_ids, trace_tiles, lonlat_to_xyz, cKDTree)
+                                           lon, lat, nbrs, ~is_water & in_region, land_ids, trace_tiles, lonlat_to_xyz, cKDTree,
+                                           extra_places=gn)
+        print("towns in portugal:", sum(1 for t in towns + more_towns if t[3] == "portugal"))
         print("road links:", {d: sum(1 for v in road_edges.values() if v == d) for d in roads_mod.ROAD_DEF.values()},
               f"tiles with a road: {len({t for k in road_edges for t in k})} of {len(land_ids)} land")
     road_def_hash = {k[1]: v for k, v in defs.items() if k[0] == "road"}
@@ -2138,6 +2144,8 @@ def main():
         f.write(f"\t<stonesDeflate>{deflate_b64(stones.tobytes())}</stonesDeflate>\n")
         # real towns (the road hubs): the mod moves the factions' bases onto them, biggest towns first
         f.write("\t<towns>" + "".join(f"<li>{tt} {int(pop or 0)} {land} {escape(name)}</li>" for tt, name, pop, land in towns) + "</towns>\n")
+        # every other real town, one per tile: more base sites (not counted in the lands' weights)
+        f.write("\t<moreTowns>" + "".join(f"<li>{tt} {int(pop or 0)} {land} {escape(name)}</li>" for tt, name, pop, land in more_towns) + "</moreTowns>\n")
         f.write("</realEarthClimate>\n")
 
     used = [b for b in sorted(CORE_BIOMES) if ("biome", b) in defs and (biome == bh(b)).any()]

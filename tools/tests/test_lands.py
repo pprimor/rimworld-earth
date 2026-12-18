@@ -43,3 +43,22 @@ def test_spread_towns_keeps_hubs_and_spaces_the_rest():
               (3, "NextToTwo", 600, "a"), (6, "Six", 500, "b")]
     towns = roads.spread_towns(hubs, places, nbrs)
     assert [t[1] for t in towns] == ["Hub", "Two", "Six"]
+
+
+def test_more_towns_one_per_tile_and_not_on_towns():
+    import roads
+    towns = [(0, "Hub", 5_000_000, "a")]
+    places = [(0, "OnHub", 900, "a"), (1, "NextToHub", 800, "a"), (1, "SameTile", 700, "a"), (2, "Two", 600, "a")]
+    assert [t[1] for t in roads.more_towns(towns, places)] == ["NextToHub", "Two"]
+
+
+def test_nearest_land_fills_unknown_country():
+    import roads
+    ref = [(21.17, 42.67, "balkans"), (-9.1, 38.7, "portugal")]
+    out = roads.nearest_land([(5, "Prizren", 85000, "-", 20.74, 42.21), (6, "Tomar", 19000, "portugal", -8.4, 39.6)], ref)
+    assert [p[3] for p in out] == ["balkans", "portugal"]
+
+
+def test_names_are_escaped():
+    from xml.sax.saxutils import escape
+    assert escape("A & B <x>") == "A &amp; B &lt;x&gt;"

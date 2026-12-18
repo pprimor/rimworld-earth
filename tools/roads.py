@@ -100,7 +100,37 @@ def spread_towns(hubs, places, nbrs):
     return out
 
 
-def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lonlat_to_xyz, cKDTree):
+def more_towns(towns, places):
+    """More base sites: every place (in the given order, biggest first) on a tile that holds
+    neither one of `towns` nor an earlier place. Neighbouring tiles are fine. Items (tile, name, pop, land)."""
+    taken = {t[0] for t in towns}
+    out = []
+    for p in places:
+        if p[0] in taken: continue
+        out.append(p)
+        taken.add(p[0])
+    return out
+
+
+def nearest_land(places, ref):
+    """Places (tile, name, pop, land, lon, lat) whose land is "-" take the land of the nearest
+    reference point (lon, lat, land) that has one; the others are kept as they are."""
+    ref = [r for r in ref if r[2] and r[2] != "-"]
+    if not ref: return list(places)
+    def xyz(lo, la):
+        lo, la = np.radians(lo), np.radians(la)
+        return np.column_stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)])
+    rx = xyz(np.array([r[0] for r in ref]), np.array([r[1] for r in ref]))
+    out = []
+    for p in places:
+        if p[3] == "-":
+            i = int(np.argmax(rx @ xyz(np.array([p[4]]), np.array([p[5]]))[0]))
+            p = p[:3] + (ref[i][2],) + p[4:]
+        out.append(p)
+    return out
+
+
+def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lonlat_to_xyz, cKDTree, extra_places=()):
     """{(a, b): defName} for tile links a < b."""
     land_ids = np.asarray(land_ids)
     tile_xyz = lonlat_to_xyz(lon, lat)
@@ -228,4 +258,19 @@ def build_roads(lines, hubs, lon, lat, nbrs, is_land, land_ids, trace_tiles, lon
         places.append((int(land_ids[i]), name, pop, land_of(adm0, adm1, x, y) or "-"))
     towns = spread_towns(list(zip(hub_tiles, hub_names, hub_pop, hub_land)), places, nbrs)
     print(f"roads: {len(towns)} towns for faction bases ({len(hub_tiles)} hubs + {len(towns) - len(hub_tiles)} smaller places)")
-    return {k: ROAD_DEF[c] for k, c in edges.items()}, towns
+
+    # more base sites: the other Natural Earth places, then GeoNames towns (within ~1.5 tiles of
+    # land), one per tile; a GeoNames town of a country lands.py doesn't know takes the land of the
+    # nearest Natural Earth place
+    ref = [(x, y, land_of(adm0, adm1, x, y) or "-") for x, y, name, pop, adm0, adm1 in hubs]
+    extra = []
+    if len(extra_places):
+        d, idx = tree.query(lonlat_to_xyz(np.array([p[0] for p in extra_places]), np.array([p[1] for p in extra_places])))
+        for (x, y, name, pop, adm0, adm1), di, i in zip(extra_places, d, idx):
+            if di > 0.0075: continue   # chord on the unit sphere: ~48 km
+            extra.append((int(land_ids[i]), name, pop, land_of(adm0, adm1, x, y) or "-", x, y))
+        extra = [p[:4] for p in nearest_land(extra, ref)]
+    more = more_towns(towns, places + extra)
+    n_ne = sum(1 for _ in more_towns(towns, places))
+    print(f"roads: {len(more)} more towns ({n_ne} Natural Earth, {len(more) - n_ne} GeoNames)")
+    return {k: ROAD_DEF[c] for k, c in edges.items()}, towns, more
