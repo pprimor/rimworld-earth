@@ -29,8 +29,10 @@ def test_regions_land_where_natural_earth_puts_them():
 
 
 def test_load_places_real_file_portugal():
-    import pathlib
+    import pathlib, pytest
     root = pathlib.Path(__file__).resolve().parents[2]
+    if not (root / "data/geonames/cities1000.txt").exists():
+        pytest.skip("GeoNames not downloaded (uv run tools/fetch_geonames.py)")
     places = geonames.load_places(root / "data/geonames", {"lon": (-10, -6), "lat": (36.9, 42.2)})
     assert len([p for p in places if p[4] == "PRT"]) > 300
     assert [p[3] for p in places] == sorted((p[3] for p in places), reverse=True)
