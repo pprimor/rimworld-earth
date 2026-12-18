@@ -244,4 +244,40 @@ public class RegionalCoreTests
         Assert.Null(t.Land);
         Assert.Equal("Sao Tome", t.Name);
     }
+
+    [Fact]
+    public void WeightedDraw_FollowsWeights()
+    {
+        var d = new WeightedDraw(new[] { 10, 20 }, new[] { 1f, 3f });
+        var rng = new System.Random(1);
+        int twenty = Enumerable.Range(0, 4000).Count(_ => d.Draw(() => (float)rng.NextDouble(), _ => true) == 20);
+        Assert.InRange(twenty, 2800, 3200);
+    }
+
+    [Fact]
+    public void WeightedDraw_SkipsZeroWeightAndRejected()
+    {
+        var d = new WeightedDraw(new[] { 1, 2, 3 }, new[] { 0f, 5f, 1f });
+        Assert.Equal(2, d.Count);
+        var rng = new System.Random(2);
+        Assert.Equal(3, d.Draw(() => (float)rng.NextDouble(), t => t != 2));
+    }
+
+    [Fact]
+    public void WeightedDraw_FindsTheLastFreeItemInABigPool()
+    {
+        var items = Enumerable.Range(0, 100_000).ToArray();
+        var d = new WeightedDraw(items, items.Select(_ => 1f).ToArray());
+        var rng = new System.Random(3);
+        Assert.Equal(77_777, d.Draw(() => (float)rng.NextDouble(), t => t == 77_777));
+        Assert.Equal(-1, d.Draw(() => (float)rng.NextDouble(), _ => false));
+    }
+
+    [Fact]
+    public void WeightedDraw_EmptyPool()
+    {
+        var d = new WeightedDraw(new int[0], new float[0]);
+        Assert.Equal(0, d.Count);
+        Assert.Equal(-1, d.Draw(() => 0.5f, _ => true));
+    }
 }

@@ -10,6 +10,55 @@ using System.Xml;
 // Unit-tested in mod/Tests (they compile this file alone), so no RimWorld or Unity types here.
 namespace RealEarth.Core
 {
+    /// A weighted random draw over a big, fixed pool (tens of thousands of towns): binary search over
+    /// cumulative weights, retried until `accept` takes the item; after `tries` refusals, a weighted
+    /// random pass over the rest so a nearly full pool still finds its last free item, or -1.
+    public sealed class WeightedDraw
+    {
+        private readonly int[] items;
+        private readonly float[] weights;
+        private readonly double[] cumulative;
+
+        public WeightedDraw(IReadOnlyList<int> items, IReadOnlyList<float> weights)
+        {
+            var it = new List<int>();
+            var w = new List<float>();
+            for (int i = 0; i < items.Count; i++)
+                if (weights[i] > 0f) { it.Add(items[i]); w.Add(weights[i]); }
+            this.items = it.ToArray();
+            this.weights = w.ToArray();
+            cumulative = new double[this.items.Length];
+            double sum = 0;
+            for (int i = 0; i < cumulative.Length; i++) { sum += this.weights[i]; cumulative[i] = sum; }
+        }
+
+        public int Count => items.Length;
+
+        public int Draw(Func<float> uniform01, Func<int, bool> accept, int tries = 64)
+        {
+            if (items.Length == 0) return -1;
+            double total = cumulative[cumulative.Length - 1];
+            var refused = new HashSet<int>();
+            for (int n = 0; n < tries; n++)
+            {
+                int i = Array.BinarySearch(cumulative, uniform01() * total);
+                if (i < 0) i = ~i;
+                if (i >= items.Length) i = items.Length - 1;
+                if (refused.Contains(i)) continue;
+                if (accept(items[i])) return items[i];
+                refused.Add(i);
+            }
+            // weighted random order of the rest (key u^(1/w), largest first)
+            var rest = new List<(double key, int i)>();
+            for (int i = 0; i < items.Length; i++)
+                if (!refused.Contains(i)) rest.Add((Math.Pow(Math.Max(uniform01(), 1e-12), 1.0 / weights[i]), i));
+            rest.Sort((a, b) => b.key.CompareTo(a.key));
+            foreach (var r in rest)
+                if (accept(items[r.i])) return items[r.i];
+            return -1;
+        }
+    }
+
     public record Land(string Id, string Continent, double Survive, IReadOnlyDictionary<string, double> Peoples);
 
     public record Power(string[] Lands, string Def, string Fallback, string Name, string FallbackName)
