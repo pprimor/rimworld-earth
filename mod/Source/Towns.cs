@@ -102,21 +102,32 @@ namespace RealEarth
             if (preset.saveBases && preset.savedSettlementsData != null && preset.savedSettlementsData.Count > 0) return;
 
             SurfaceLayer surface = world.grid.Surface;
-            var towns = new List<Town>();
-            XmlNode node = doc.SelectSingleNode("//towns");
-            if (node != null)
-                foreach (XmlNode li in node.SelectNodes("li"))
-                {
-                    var rec = RealEarth.Core.Regional.ParseTown(li.InnerText);
-                    if (rec == null || rec.Tile < 0 || rec.Tile >= surface.TilesCount) continue;
-                    // big cities draw more bases, but small towns still get some (10 M people: x30 a 10 k town)
-                    towns.Add(new Town { tile = rec.Tile, weight = Mathf.Sqrt(Mathf.Max(rec.Pop, 10000f)), name = rec.Name, land = rec.Land });
-                }
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            List<Town> ReadTowns(string element)
+            {
+                var list = new List<Town>();
+                XmlNode node = doc.SelectSingleNode("//" + element);
+                if (node != null)
+                    foreach (XmlNode li in node.SelectNodes("li"))
+                    {
+                        var rec = RealEarth.Core.Regional.ParseTown(li.InnerText);
+                        if (rec == null || rec.Tile < 0 || rec.Tile >= surface.TilesCount) continue;
+                        // big cities draw more bases, but small towns still get some (1 M people: x30 a 1 k town)
+                        list.Add(new Town { tile = rec.Tile, weight = Mathf.Sqrt(Mathf.Max(rec.Pop, 1000f)), name = rec.Name, land = rec.Land });
+                    }
+                return list;
+            }
+            // <towns>: the hub towns and the bigger places, spaced; <moreTowns>: every other real town, one per tile
+            var mainTowns = ReadTowns("towns");
+            var moreTowns = ReadTowns("moreTowns");
+            var towns = mainTowns.Concat(moreTowns).ToList();
+            var townAt = new Dictionary<int, Town>();
+            foreach (Town tw in towns) if (!townAt.ContainsKey(tw.tile)) townAt[tw.tile] = tw;
 
-            var allTowns = towns.ToList();
+            var allTowns = towns;
             var bases = world.worldObjects.AllWorldObjects.OfType<Settlement>()
                 .Where(s => s.Faction != null && !s.Faction.IsPlayer && s.Tile.Layer == surface).ToList();
-            Diag.Note($"[Real Earth] {world.worldObjects.AllWorldObjects.Count} world objects, {bases.Count} faction bases to place, {towns.Count} towns; population {world.info.overallPopulation}");
+            Diag.Note($"[Real Earth] {world.worldObjects.AllWorldObjects.Count} world objects, {bases.Count} faction bases to place, {towns.Count} towns ({mainTowns.Count} + {moreTowns.Count}); population {world.info.overallPopulation}");
             if (bases.Count == 0) return;
 
             // Regional factions: powers keep to the towns of their lands, raiders to their continent,
@@ -151,9 +162,23 @@ namespace RealEarth
             Rand.PushState(GenText.StableStringHash(world.info?.seedString ?? "RealEarth") ^ 0x70A5);
             try
             {
-                // The game's full check scans every world object, so run it once per town up front
-                // (nothing is placed yet) and again only on the town actually drawn.
-                towns = towns.Where(tw => TileFinder.IsValidTileForNewSettlement(new PlanetTile(tw.tile, surface))).ToList();
+                // ~100k towns: each faction draws from its own weighted pool, built once; the game's
+                // settlement check (it scans every world object) runs only on the towns drawn.
+                var pools = new Dictionary<(int, bool), RealEarth.Core.WeightedDraw>();
+                var baseWeights = new Dictionary<FactionDef, Dictionary<int, float>>();
+                float CachedBaseWeight(Faction f, int tile)
+                {
+                    if (!baseWeights.TryGetValue(f.def, out var byTile)) baseWeights[f.def] = byTile = new Dictionary<int, float>();
+                    if (!byTile.TryGetValue(tile, out float w)) byTile[tile] = w = BaseWeight(f, surface, tile);
+                    return w;
+                }
+                bool FreeTown(int tile)
+                {
+                    if (usedTowns.Contains(tile)) return false;
+                    if (TileFinder.IsValidTileForNewSettlement(new PlanetTile(tile, surface))) return true;
+                    usedTowns.Add(tile);   // a base placed off-town (or next to it) took its spot
+                    return false;
+                }
                 foreach (Settlement s in bases.InRandomOrder().ToList())
                 {
                     Faction f = s.Faction;
@@ -164,26 +189,21 @@ namespace RealEarth
                     HashSet<string> keepTo = myLands ?? myHome;
                     bool OnContinent(Town tw) => myContinent == null || ContinentOfLand(tw.land) == myContinent;
                     bool Allowed(Town tw) => keepTo != null ? tw.land != null && keepTo.Contains(tw.land) : OnContinent(tw);
-                    bool TryTown(Func<Town, bool> allowed, out Town picked)
+                    bool TryTown(Func<Town, bool> allowed, bool continentWide, out Town picked)
                     {
                         picked = default;
-                        var options = new List<(Town town, float w)>();
-                        foreach (Town tw in towns)
+                        if (!pools.TryGetValue((f.loadID, continentWide), out var pool))
                         {
-                            if (usedTowns.Contains(tw.tile) || !allowed(tw)) continue;
-                            float w = tw.weight * BaseWeight(f, surface, tw.tile);
-                            if (w > 0f) options.Add((tw, w));
+                            var sel = towns.Where(allowed).ToList();
+                            pools[(f.loadID, continentWide)] = pool = new RealEarth.Core.WeightedDraw(
+                                sel.Select(tw => tw.tile).ToList(), sel.Select(tw => tw.weight * CachedBaseWeight(f, tw.tile)).ToList());
                         }
-                        while (options.Count > 0)
-                        {
-                            var pick = options.RandomElementByWeight(o => o.w);
-                            options.Remove(pick);
-                            if (TileFinder.IsValidTileForNewSettlement(new PlanetTile(pick.town.tile, surface))) { picked = pick.town; return true; }
-                            usedTowns.Add(pick.town.tile);   // a base placed off-town took its spot
-                        }
-                        return false;
+                        int tile = pool.Draw(() => Rand.Value, FreeTown);
+                        if (tile < 0) return false;
+                        picked = townAt[tile];
+                        return true;
                     }
-                    bool found = TryTown(Allowed, out Town town);
+                    bool found = TryTown(Allowed, false, out Town town);
                     if (found)
                     {
                         usedTowns.Add(town.tile);
@@ -201,7 +221,7 @@ namespace RealEarth
                                 if (TileFinder.TryFindPassableTileWithTraversalDistance(new PlanetTile(tw.tile, surface), 1, 6, out PlanetTile nt,
                                         x => TileFinder.IsValidTileForNewSettlement(x))) { t = nt; near = true; break; }
                         // a raider whose home is full takes a town elsewhere on its continent
-                        if (!near && myHome != null && TryTown(OnContinent, out Town ct))
+                        if (!near && myHome != null && TryTown(OnContinent, true, out Town ct))
                         {
                             usedTowns.Add(ct.tile);
                             t = new PlanetTile(ct.tile, surface);
@@ -223,12 +243,12 @@ namespace RealEarth
             }
             finally { Rand.PopState(); }
 
-            int moved = MoveStrandedObjects(world, surface, oldTile, allTowns);
+            int moved = MoveStrandedObjects(world, surface, oldTile, mainTowns);
             Diag.Note($"[Real Earth] faction bases: {atTowns} at real towns, {elsewhere} elsewhere on the real land"
                 + (outside > 0 ? $", {outside} of regional factions outside their lands and continent" : "")
                 + (lost > 0 ? $", {lost} with no room (removed)" : "")
                 + (renamed > 0 ? $", {renamed} named after their town" : "")
-                + (moved > 0 ? $"; {moved} faction objects moved off the water" : "") + ".");
+                + (moved > 0 ? $"; {moved} faction objects moved off the water" : "") + $"; in {clock.ElapsedMilliseconds} ms.");
             foreach (Faction f in landsOf.Keys.Concat(homeOf.Keys).Where(f => !perPower.ContainsKey(f)))
                 Diag.Error($"[Real Earth]   {f.Name}: no bases");
             foreach (var kv in perPower.OrderByDescending(kv => kv.Value))

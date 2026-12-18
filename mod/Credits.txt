@@ -40,6 +40,9 @@ Rock types
 Rivers, lakes, coastlines, regions, roads and towns
   Natural Earth, 1:10m. Public domain. naturalearthdata.com
 
+Towns for faction bases
+  GeoNames (geonames.org), cities1000. CC BY 4.0.
+
 Map labels
   Wikidata. CC0.
 

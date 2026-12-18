@@ -41,6 +41,8 @@ Roads (`tools/roads.py`) are the modern network as the game's ancient roads: hub
 towns closer together) are linked to their natural neighbours along the cheapest real roads, so the
 network is connected and thinned to suit ~30 km tiles. Expressways (dual carriageways) become ancient asphalt highways,
 trunk roads ancient asphalt roads, other roads dirt roads.
+Faction bases go on real towns: the hub towns, then every other Natural Earth place and every
+GeoNames town of 1,000+ people, one per tile, so each world puts them on different towns.
 
 ## Build
 
@@ -75,6 +77,7 @@ downloaded and ignored by git:
 | Wetlands `data/glwd/world.npz` | GLWD v2, Lehner et al. 2025 (aggregated by `tools/aggregate_glwd.py`; the raw grid may not be redistributed whole) | CC BY 4.0 |
 | Sea ice `data/seaice*/` | NSIDC Sea Ice Index G02135 v4 | NSIDC terms |
 | Rivers, lakes, coasts, regions, roads, towns | Natural Earth 10m (`ne_10m_roads`, `ne_10m_populated_places` for road hubs) | public domain |
+| Base towns `data/geonames/` | GeoNames `cities1000` (`tools/fetch_geonames.py`) | CC BY 4.0 |
 | Rock types `data/glim/` | GLiM, Hartmann & Moosdorf 2012, 0.5° | CC BY 3.0 |
 | Map labels `data/wikidata_labels.json` | Wikidata (`tools/fetch_wikidata_labels.py`) | CC0 |
 | Label fame `data/ne_pageviews.json`, `views` in the above | English Wikipedia page views via the Wikimedia API (`tools/fetch_pageviews.py`) | CC0 |
