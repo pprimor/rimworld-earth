@@ -414,6 +414,66 @@ namespace RealEarth
         }
     }
 
+    /// A Real Earth preset is the whole planet on the standard grid: its tile ids only fit a world
+    /// at the preset's coverage and scale. Worldbuilder's planet editor (Configure planet) lets the
+    /// player lower either; world generation then fails on tiles past the end of the smaller grid
+    /// and the game drops back to the editor. Keep both at the preset's values while it is selected.
+    [HarmonyPatch(typeof(Page_CreateWorldParams), nameof(Page_CreateWorldParams.DoWindowContents))]
+    public static class Patch_PinRealEarthGrid
+    {
+        private static WorldPreset checkedPreset;
+        private static bool checkedIsRealEarth;
+        private static float lastMessage = -10f;
+
+        /// The selected Worldbuilder preset, if it is a Real Earth one (its climate file sits beside its terrain).
+        private static WorldPreset SelectedRealEarth()
+        {
+            WorldPreset p = WorldPresetManager.CurrentlyLoadedPreset;
+            if (p == null) return null;
+            if (!ReferenceEquals(p, checkedPreset))
+            {
+                checkedPreset = p;
+                string terrain = p.TerrainDataFilePath;
+                string dir = string.IsNullOrEmpty(terrain) ? null : Path.GetDirectoryName(terrain);
+                checkedIsRealEarth = p.saveTerrain && dir != null && File.Exists(Path.Combine(dir, Patch_RestoreWorld.ClimateFile));
+            }
+            return checkedIsRealEarth ? p : null;
+        }
+
+        private static void Pin(ref float planetCoverage)
+        {
+            WorldPreset preset = SelectedRealEarth();
+            if (preset?.worldInfo == null) return;
+            bool changed = false;
+            float coverage = preset.worldInfo.planetCoverage;
+            if (Mathf.Abs(planetCoverage - coverage) > 0.001f)
+            {
+                planetCoverage = coverage;
+                if (World_ExposeData_Patch.worldGenerationData != null)
+                    World_ExposeData_Patch.worldGenerationData.planetCoverage = coverage;
+                changed = true;
+            }
+            var surface = PlanetLayerSettingsDefOf.Surface.settings;
+            if (surface.subdivisions != preset.myLittlePlanetSubcount)
+            {
+                surface.subdivisions = preset.myLittlePlanetSubcount;
+                changed = true;
+            }
+            if (changed && Time.realtimeSinceStartup - lastMessage > 3f)
+            {
+                lastMessage = Time.realtimeSinceStartup;
+                Messages.Message("Real Earth is the whole planet tile for tile, so its coverage and scale can't be changed.",
+                    MessageTypeDefOf.RejectInput, historical: false);
+            }
+        }
+
+        // Before Worldbuilder draws the page (so its preview and Generate see the pinned values)
+        // and after (so a slider moved this frame snaps back before its preview starts).
+        [HarmonyPriority(Priority.First)]
+        public static void Prefix(ref float ___planetCoverage) => Pin(ref ___planetCoverage);
+        public static void Postfix(ref float ___planetCoverage) => Pin(ref ___planetCoverage);
+    }
+
     internal static class Compat
     {
         private static System.Reflection.MethodInfo glInvalidate;

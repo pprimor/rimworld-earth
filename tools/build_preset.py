@@ -1775,7 +1775,7 @@ def deflate_b64(raw: bytes) -> str:
 PRESET_DESCRIPTION = (
     "Earth, tile for tile. Coastlines, mountains, climate, rivers, lakes and roads come from real "
     "elevation, climate and map data, so every tile sits where it does on the real planet, with its "
-    "real seasons.\n\nThe land is real; the factions are RimWorld's.")
+    "real seasons.\n\nThe factions are what is left of the world after the collapse: regional powers in the old lands, raiders on every continent.")
 
 
 def preset_dir(name, for_world):
